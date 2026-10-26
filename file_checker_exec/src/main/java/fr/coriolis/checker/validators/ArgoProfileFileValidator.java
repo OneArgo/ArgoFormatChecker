@@ -999,36 +999,9 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 		// ...........MAIN LOOP: over each profile in the file.............
 		for (int profNum = 0; profNum < nProf; profNum++) {
 
-			boolean fatalError = false;
-			
 			String[] stParam = arFile.readStringArr("STATION_PARAMETERS", profNum);
-			
-			
-			
-			// check optional PARAMETER_ONBOARD_CORRECTION
-			// =======
-			// CK_0300
-			// =======
-			String[] stParamOnboardCorrection = arFile.readStringArr("PARAMETER_ONBOARD_CORRECTION", profNum);
-			if (stParamOnboardCorrection != null) {
-				for (int paramNum = 0; paramNum < nParam; paramNum++) {
-					String paramOnboardCorrection = stParamOnboardCorrection[paramNum].trim();
-					if (paramOnboardCorrection != null && !paramOnboardCorrection.isEmpty()) {
-						SkosConcept paramOnboardCorrectionTableEntry = ArgoNVSReferenceTable.PARAMETER_ONBOARD_CORRECTION_TABLE.getConceptMembersByAltLabelMap()
-						.get(paramOnboardCorrection);
-						if (paramOnboardCorrectionTableEntry != null) {
-							if (paramOnboardCorrectionTableEntry.isDeprecated()) {
-								validationResult.addWarning("PARAMETER_ONBOARD_CORRECTION : '" + paramOnboardCorrection + "' Status: " + SkosConcept.DEPRECATED_CONCEPT);
-							}
-						} else {
-							validationResult.addError("PARAMETER_ONBOARD_CORRECTION : '" + paramOnboardCorrection + "' Status: "
-									+ SkosConcept.INVALID_ALTLABEL_MESSAGE + " (not in Reference table 43)");
-						}
-					}
-				}
-			}
 
-
+			boolean fatalError = false;
 
 			// ................check DATA_MODE.................
 
