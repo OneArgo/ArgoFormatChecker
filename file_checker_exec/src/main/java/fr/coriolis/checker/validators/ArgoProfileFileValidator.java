@@ -1608,8 +1608,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					inf++;
 				}
 
-				SkosConcept qcFlagsTableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-						.get(String.valueOf(prm_qc[k]));
+				SkosConcept qcFlagsTableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+						.get(prm_qc[k]);
 
 				// =======
 				// CK_0073
@@ -2002,7 +2002,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 						// ========
 						// ..check the per level QC flag
 						SkosConcept qcFlagsTableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE
-								.getConceptMembersByAltLabelMap().get(String.valueOf(prm_adj_qc[k]));
+								.getConceptMembersByAltLabelCharMap().get(prm_adj_qc[k]);
 
 						if (qcFlagsTableEntry != null) {
 							// ========
@@ -2249,8 +2249,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			char profileQCFillValue = ' ';
 
 			SkosConcept tableEntry;
-			tableEntry = ArgoNVSReferenceTable.PROF_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-					.get(String.valueOf(profQC));
+			tableEntry = ArgoNVSReferenceTable.PROF_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+					.get(profQC);
 			// =======
 			// CK_0058
 			// =======
@@ -2393,8 +2393,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			Character ch;
 			ch = juldQC.charAt(n);
 
-			tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-					.get(String.valueOf(ch));
+			tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+					.get(ch);
 
 			// =======
 			// CK_0052
@@ -2417,8 +2417,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			// CK_0055
 			// =======
 			ch = posQC.charAt(n);
-			tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-					.get(String.valueOf(ch));
+			tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+					.get(ch);
 			if (tableEntry != null) {
 				// =======
 				// CK_0175

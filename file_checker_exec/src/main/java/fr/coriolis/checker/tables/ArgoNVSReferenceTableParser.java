@@ -115,6 +115,13 @@ public class ArgoNVSReferenceTableParser {
 				// conceptMember);
 				collection.getConceptMembersByAltLabelMap().put(conceptMember.getAltLabel(), conceptMember);
 				collection.getConceptMembersByPrefLabelMap().put(conceptMember.getPrefLabel(), conceptMember);
+				// ..also index single-character altLabels (QC flags, status codes, ...) by
+				// ..Character, so hot validation loops can look them up without allocating
+				// ..a String via String.valueOf(char) for every data point.
+				String altLabel = conceptMember.getAltLabel();
+				if (altLabel != null && altLabel.length() == 1) {
+					collection.getConceptMembersByAltLabelCharMap().put(altLabel.charAt(0), conceptMember);
+				}
 			}
 		}
 

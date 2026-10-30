@@ -936,8 +936,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 				// =======
 				// CK_0227
 				// =======
-				tableEntry = ArgoNVSReferenceTable.MEASUREMENT_CODE_ID_TABLE.getConceptMembersByAltLabelMap()
-						.get(String.valueOf(m_code[n]));
+				tableEntry = ArgoNVSReferenceTable.MEASUREMENT_CODE_ID_TABLE.getConceptMembersByAltLabelCharMap()
+						.get(m_code[n]);
 				if (tableEntry != null) {
 					// =======
 					// CK_0228
@@ -1000,8 +1000,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 		for (int n = 0; n < nMeasure; n++) {
 
 			if (juld_qc[n] != ' ') {
-				tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-						.get(String.valueOf(juld_qc[n]));
+				tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+						.get(juld_qc[n]);
 				// =======
 				// CK_0229
 				// =======
@@ -1018,8 +1018,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 			}
 
 			if (juld_status[n] != ' ') {
-				tableEntry = ArgoNVSReferenceTable.STATUS_TABLE.getConceptMembersByAltLabelMap()
-						.get(String.valueOf(juld_status[n]));
+				tableEntry = ArgoNVSReferenceTable.STATUS_TABLE.getConceptMembersByAltLabelCharMap()
+						.get(juld_status[n]);
 				// =======
 				// CK_0231
 				// =======
@@ -1185,8 +1185,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 
 			for (int n = 0; n < nMeasure; n++) {
 				if (juld_adj_qc[n] != ' ') {
-					tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-							.get(String.valueOf(juld_adj_qc[n]));
+					tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+							.get(juld_adj_qc[n]);
 					// =======
 					// CK_0238
 					// =======
@@ -1204,8 +1204,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 				}
 
 				if (juld_adj_status[n] != ' ') {
-					tableEntry = ArgoNVSReferenceTable.STATUS_TABLE.getConceptMembersByAltLabelMap()
-							.get(String.valueOf(juld_adj_status[n]));
+					tableEntry = ArgoNVSReferenceTable.STATUS_TABLE.getConceptMembersByAltLabelCharMap()
+							.get(juld_adj_status[n]);
 					// =======
 					// CK_0240
 					// =======
@@ -1683,8 +1683,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 			String g = arFile.readString(varName, true); // ..true -> include any NULLs
 
 			for (int n = 0; n < nCycle; n++) {
-				SkosConcept tableEntry = ArgoNVSReferenceTable.GROUNDED_TABLE.getConceptMembersByAltLabelMap()
-						.get(String.valueOf(g.charAt(n)));
+				SkosConcept tableEntry = ArgoNVSReferenceTable.GROUNDED_TABLE.getConceptMembersByAltLabelCharMap()
+						.get(g.charAt(n));
 				// =======
 				// CK_0289
 				// =======
@@ -2169,8 +2169,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 				}
 
 				if (prm_qc != null) {
-					tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-							.get(String.valueOf(prm_qc[n]));
+					tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+							.get(prm_qc[n]);
 					// =======
 					// CK_0261
 					// =======
@@ -2441,8 +2441,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 
 					if (prm_adj_qc[n] != ' ') {
 
-						tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-								.get(String.valueOf(prm_adj_qc[n]));
+						tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+								.get(prm_adj_qc[n]);
 						// =======
 						// CK_0272
 						// =======
@@ -2751,8 +2751,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 
 		for (int n = 0; n < nMeasure; n++) {
 			if (pos_qc[n] != ' ') {
-				tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
-						.get(String.valueOf(pos_qc[n]));
+				tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap()
+						.get(pos_qc[n]);
 				// =======
 				// CK_0248
 				// =======
@@ -2786,8 +2786,8 @@ public class ArgoTrajectoryFileValidator extends ArgoFileValidator {
 				// =======
 				// CK_0250
 				// =======
-				tableEntry = ArgoNVSReferenceTable.POSITION_ACCURACY_TABLE.getConceptMembersByAltLabelMap()
-						.get(String.valueOf(pos_acc[n]));
+				tableEntry = ArgoNVSReferenceTable.POSITION_ACCURACY_TABLE.getConceptMembersByAltLabelCharMap()
+						.get(pos_acc[n]);
 				if (tableEntry != null) {
 					// =======
 					// CK_0251
