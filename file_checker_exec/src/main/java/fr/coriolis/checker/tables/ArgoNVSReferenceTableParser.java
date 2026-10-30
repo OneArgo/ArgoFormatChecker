@@ -78,7 +78,7 @@ public class ArgoNVSReferenceTableParser {
 	 */
 	private SkosCollection readCollection(JsonNode node) throws IOException, JsonParseException, JsonMappingException {
 		if (node.has("@type") && node.get("@type").asText().equals("skos:Collection")) {
-			return objectMapper.readValue(node.toString(), SkosCollection.class);
+			return objectMapper.treeToValue(node, SkosCollection.class);
 		}
 		return null;
 	}
@@ -93,7 +93,7 @@ public class ArgoNVSReferenceTableParser {
 	 */
 	private SkosConcept readConcepts(JsonNode node) throws JsonParseException, JsonMappingException, IOException {
 		if (node.has("@type") && node.get("@type").asText().equals("skos:Concept")) {
-			return objectMapper.readValue(node.toString(), SkosConcept.class);
+			return objectMapper.treeToValue(node, SkosConcept.class);
 		}
 		return null;
 	}
@@ -115,6 +115,13 @@ public class ArgoNVSReferenceTableParser {
 				// conceptMember);
 				collection.getConceptMembersByAltLabelMap().put(conceptMember.getAltLabel(), conceptMember);
 				collection.getConceptMembersByPrefLabelMap().put(conceptMember.getPrefLabel(), conceptMember);
+				// ..also index single-character altLabels (QC flags, status codes, ...) by
+				// ..Character, so hot validation loops can look them up without allocating
+				// ..a String via String.valueOf(char) for every data point.
+				String altLabel = conceptMember.getAltLabel();
+				if (altLabel != null && altLabel.length() == 1) {
+					collection.getConceptMembersByAltLabelCharMap().put(altLabel.charAt(0), conceptMember);
+				}
 			}
 		}
 

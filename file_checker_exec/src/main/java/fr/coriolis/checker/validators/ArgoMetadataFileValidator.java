@@ -401,7 +401,7 @@ public class ArgoMetadataFileValidator extends ArgoFileValidator {
 		ch = getChar(name);
 		log.debug("{}: '{}'", name, ch);
 
-		tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap().get(String.valueOf(ch));
+		tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap().get(ch);
 		if (tableEntry == null) {
 			validationResult.addWarning(name + ": '" + ch + "' Status: " + SkosConcept.INVALID_ALTLABEL_MESSAGE);
 		}
@@ -448,7 +448,7 @@ public class ArgoMetadataFileValidator extends ArgoFileValidator {
 		name = "START_DATE_QC"; // ..valid ref table 2 value
 		ch = getChar(name);
 		log.debug("{}: '{}'", name, ch);
-		tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap().get(String.valueOf(ch));
+		tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap().get(ch);
 		if (tableEntry == null) {
 			validationResult.addWarning(name + ": '" + ch + "' Status: " + SkosConcept.INVALID_ALTLABEL_MESSAGE);
 		}
@@ -675,7 +675,7 @@ public class ArgoMetadataFileValidator extends ArgoFileValidator {
 		name = "LAUNCH_QC"; // ..ref table NVS RD2
 		ch = getChar(name);
 		log.debug("{}: '{}'", name, ch);
-		tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap().get(String.valueOf(ch));
+		tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap().get(ch);
 		if (tableEntry != null) {
 			if (tableEntry.isDeprecated()) {
 				// =======
@@ -814,7 +814,7 @@ public class ArgoMetadataFileValidator extends ArgoFileValidator {
 		name = "START_DATE_QC"; // ..ref table 2
 		ch = getChar(name);
 		log.debug("{}: '{}'", name, ch);
-		tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap().get(String.valueOf(ch));
+		tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelCharMap().get(ch);
 		if (tableEntry != null) {
 			if (tableEntry.isDeprecated()) {
 				// =======
