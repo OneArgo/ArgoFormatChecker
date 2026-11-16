@@ -40,36 +40,11 @@ public class ArgoTechnicalFileValidator extends BaseArgoFileValidator {
 		super(arFile, argoNVSReferenceTable);
 	}
 
-//	public ArgoTechnicalFileValidator(String specDir, String version) {
-//		// super(specDir, FileType.PROFILE, version);
-//	}
 
 	// ..........................................
 	// METHODS
 	// ..........................................
 
-	/**
-	 * Opens an existing file and the assoicated <i>Argo specification</i>).
-	 *
-	 * @param inFile   the string name of the file to open
-	 * @param specDir  the string name of the directory containing the format
-	 *                 specification files
-	 * @param fullSpec true = open the full specification; false = open the template
-	 *                 specification
-	 * @return the file object reference. Returns null if the file is not opened
-	 *         successfully. (ArgoTechnicalFile.getMessage() will return the reason
-	 *         for the failure to open.)
-	 * @throws IOException If an I/O error occurs
-	 */
-//	public static ArgoTechnicalFileValidator open(String inFile, String specDir, boolean fullSpec) throws IOException {
-//		ArgoDataFile arFile = ArgoDataFile.open(inFile, specDir, fullSpec);
-//		if (!(arFile instanceof ArgoTechnicalFileValidator)) {
-//			ValidationResult.lastMessage = "ERROR: '" + inFile + "' not an Argo PROFILE file";
-//			return null;
-//		}
-//
-//		return (ArgoTechnicalFileValidator) arFile;
-//	}
 
   /**
 	 * Validates the data in the technical file. This is a driver routine that
@@ -169,17 +144,11 @@ public class ArgoTechnicalFileValidator extends BaseArgoFileValidator {
 		int nParam = arFile.getDimensionLength("N_TECH_PARAM");
 		log.debug("n_technical_parameter: {}", nParam);
 
-		// ..read technical parameters and values
+		// ..read technical parameters names
 
 		String nName = "TECHNICAL_PARAMETER_NAME";
-		// String vName = "TECHNICAL_PARAMETER_VALUE";
-
+		
 		String[] full_name = arFile.readStringArr(nName);
-		/*
-		 * 2021-06-01: value checks are currently not being worked on
-		 *
-		 * String[] value = readStringArr(vName);
-		 */
 
 		// ...........loop over names/values.............
 
@@ -265,47 +234,6 @@ public class ArgoTechnicalFileValidator extends BaseArgoFileValidator {
 							log.debug("...invalid template/value '{}'/'{}'", tmplt, val);
 						}
 					}
-
-					if (match.getnUnMatchedTemplates() > 0) {
-						// ==========================================================================
-						// 2026 / NVS / 3.0.0 : not usefull anymore as all must be provided in the
-						// table / definition field / Template values
-						// ==========================================================================
-
-						// ..these Templates did not have values specified in the table
-
-						// ..check the generic template values:
-						// .. shortsensorname
-						// ..all others are accepted as is - they matched their basic regex
-						// ..- assume they are good
-
-//						String str = match.unMatchedTemplates.get("shortsensorname");
-//						if (str != null) {
-//							String err = String.format("%s[%d]: Invalid short_sensor_name '%s' in '%s'", nName, (n + 1),
-//									str, param);
-//							// validationResult.addError(err);
-//
-//							// ################# TEMPORARY WARNING ################
-//							validationResult.addWarning(err + "   *** WILL BECOME AN ERROR ***");
-//							log.warn("TEMP WARNING: {}: {}: {}", arFile.getDacName(), arFile.getFileName(), err);
-//
-//							log.debug("...generic short_sensor_name lookup: INVALID = '{}'", str);
-
-//							if (!ArgoReferenceTable.GENERIC_TEMPLATE_short_sensor_name.contains(str)) {
-//								String err = String.format("%s[%d]: Invalid short_sensor_name '%s' in '%s'", nName,
-//										(n + 1), str, param);
-//								// validationResult.addError(err);
-//
-//								// ################# TEMPORARY WARNING ################
-//								validationResult.addWarning(err + "   *** WILL BECOME AN ERROR ***");
-//								log.warn("TEMP WARNING: {}: {}: {}", arFile.getDacName(), arFile.getFileName(), err);
-//
-//								log.debug("...generic short_sensor_name lookup: INVALID = '{}'", str);
-//							} else {
-//								log.debug("...generic short_sensor_name lookup: valid = '{}'", str);
-//							}
-//						}
-					}
 				}
 
 				nameAlreadyChecked.add(param);
@@ -355,25 +283,6 @@ public class ArgoTechnicalFileValidator extends BaseArgoFileValidator {
 
 			} // ..end check unit
 
-			// ......check the value.....
-
-			/*
-			 * 2021-06-01: value checks are currently not being worked on
-			 *
-			 * if (validUnit) { log.debug("valid unit");
-			 *
-			 * if (! spec.ConfigTech.isConfigTechValidValue(unit, value[n].trim())) { String
-			 * err =
-			 * String.format("%s[%d]: Invalid value for '%s' (type '%s'): value = '%s'",
-			 * vName, (n+1), full, spec.ConfigTech.getConfigTechDataType(unit),
-			 * value[n].trim()); //validationResult.addError(err);
-			 *
-			 * //################# TEMPORARY WARNING ################
-			 * validationResult.addWarning(err + "   *** WILL BECOME AN ERROR ***");
-			 * log.warn("TEMP WARNING: {}: {}: {}", dacName, file.getName(), err);
-			 *
-			 * log.debug("invalid value"); } } //..end if validUnit
-			 */
 		} // ..end for nParam
 
 	} // ..end validateTechParams
