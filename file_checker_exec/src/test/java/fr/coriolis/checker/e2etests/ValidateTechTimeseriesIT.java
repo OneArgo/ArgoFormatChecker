@@ -63,14 +63,14 @@ class ValidateTechTimeseriesIT {
 	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have warning {2}")
 	@CsvSource(delimiter = '|', value = {
-			"3901682_tech_bad_long_name.nc|coriolis|PRESSURE_AirBladder invalid long_name attribute: PRESSURE_AirBladder_COUNT expected but 'BAD LONG NAME' found",
-			"3901682_tech_bad_long_name.nc|coriolis|VOLTAGE_Battery invalid long_name attribute: VOLTAGE_Battery_volts expected but 'battery voltage when battery capacity is unknown' found",
-			"3901682_tech_long_name_with_bad_short_sensor_name.nc|coriolis|NUMBER_CtdAscentIridiumPackets invalid long_name attribute: NUMBER_CtdAscentIridiumPackets_COUNT expected but 'NUMBER_BADAscentIridiumPackets_COUNT' found",
-			"3901682_tech_inconsistent_unit_in_long_name.nc|coriolis|VOLTAGE_Battery invalid long_name attribute: VOLTAGE_Battery_COUNT expected but 'VOLTAGE_Battery_volts' found",
-			"7900994_tech_with_duplicate_name.nc|coriolis|PRESSURE_AirBladder invalid long_name attribute: PRESSURE_AirBladder_dbar expected but 'measured in COUNT - approx 148 COUNT' found",
-			"7900994_tech_with_duplicate_name.nc|coriolis|VOLTAGE_Battery invalid long_name attribute: VOLTAGE_Battery_volts expected but 'battery voltage when battery capacity is unknown' found",
-			"7900994_tech_with_duplicate_name.nc|coriolis|PRESSURE_InternalVacuum invalid long_name attribute: PRESSURE_InternalVacuum_dbar expected but 'units might be (mbar) or (COUNT) or (inHg)' found",
-			"7900994_tech_with_duplicate_name.nc|coriolis|PRESSURE_InternalVacuum_2 invalid long_name attribute: PRESSURE_InternalVacuum_dbar expected but 'units might be (mbar) or (COUNT) or (inHg)' found"
+			"3901682_tech_bad_long_name.nc|coriolis|PRESSURE_AirBladder invalid long_name attribute: 'PRESSURE_AirBladder_COUNT' expected but 'BAD LONG NAME' found",
+			"3901682_tech_bad_long_name.nc|coriolis|VOLTAGE_Battery invalid long_name attribute: 'VOLTAGE_Battery_volts' expected but 'battery voltage when battery capacity is unknown' found",
+			"3901682_tech_long_name_with_bad_short_sensor_name.nc|coriolis|NUMBER_CtdAscentIridiumPackets invalid long_name attribute: 'NUMBER_CtdAscentIridiumPackets_COUNT' expected but 'NUMBER_BADAscentIridiumPackets_COUNT' found",
+			"3901682_tech_inconsistent_unit_in_long_name.nc|coriolis|VOLTAGE_Battery invalid long_name attribute: 'VOLTAGE_Battery_COUNT' expected but 'VOLTAGE_Battery_volts' found",
+			"7900994_tech_with_duplicate_name.nc|coriolis|PRESSURE_AirBladder invalid long_name attribute: 'PRESSURE_AirBladder_dbar' expected but 'measured in COUNT - approx 148 COUNT' found",
+			"7900994_tech_with_duplicate_name.nc|coriolis|VOLTAGE_Battery invalid long_name attribute: 'VOLTAGE_Battery_volts' expected but 'battery voltage when battery capacity is unknown' found",
+			"7900994_tech_with_duplicate_name.nc|coriolis|PRESSURE_InternalVacuum invalid long_name attribute: 'PRESSURE_InternalVacuum_dbar' expected but 'units might be (mbar) or (COUNT) or (inHg)' found",
+			"7900994_tech_with_duplicate_name.nc|coriolis|PRESSURE_InternalVacuum_2 invalid long_name attribute: 'PRESSURE_InternalVacuum_dbar' expected but 'units might be (mbar) or (COUNT) or (inHg)' found"
 			})
 	
 	void fileChecker_ShouldRaiseWarning_WhenBadPiName(String fileName, String dac, String warningMessage)

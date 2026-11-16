@@ -31,14 +31,12 @@ import java.text.DecimalFormatSymbols;
 
 public class ArgoFileCheckExecutorTest {
 
-
+	// This routine consists of a subset of tests that are run when building the project
+	// if they fail, the jar is not produced.
+	// N.B.: More thorough tests are performed using the ./mvnw verify, defined within the 
+	// classes of file_checker_exec\src\test\java\fr\coriolis\checker\e2etests
 	private static final Path outputDir = Paths.get("target"+File.separator+"test-output");
 	private static final Path testFiles = Paths.get("src"+File.separator+"test"+File.separator+"netcdf-test-files");
-	
-	private static final char DECIMAL_SEPARATOR = DecimalFormatSymbols.getInstance().getDecimalSeparator();
-	private static String withDecSep(String value) {
-		return value.replace('.', DECIMAL_SEPARATOR);
-	}
 
 
   @BeforeEach
@@ -85,10 +83,7 @@ public class ArgoFileCheckExecutorTest {
           .withDoNameCheck(false)
           .build())
           .validateFiles(Arrays.asList(
-              "5907141_meta_apostrophe.nc",
-              "5907141_meta_Bad_PIName.nc",
-              "5907141_meta_BadSpaceCaractere.nc",
-              "5907141_meta_multipleName.nc"
+              "5907141_meta_Bad_PIName.nc"
           )),
       () -> new ArgoFileCheckExecutor(TestContext.builder()
           .withDacName("bodc")
@@ -130,10 +125,7 @@ public class ArgoFileCheckExecutorTest {
     assertEquals6903283_tech();
     assertEqualsD4900757_024_CNDC_with_ADJUSTED();
     assertEqualsD4900757_024_CNDC_without_ADJUSTED();
-    assertEquals5907141_meta_apostrophe();
     assertEquals5907141_meta_Bad_PIName();
-    assertEquals5907141_meta_BadSpaceCaractere();
-    assertEquals5907141_meta_multipleName();
     assertEqualsD4900757_024_CNDC_with_ADJUSTED_version_3();
     assertEqualsD4900757_024_CNDC_without_ADJUSTED_version_3();
   }
@@ -141,26 +133,7 @@ public class ArgoFileCheckExecutorTest {
 
   private static void assertEqualsBD4900476_032_DOXY2() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("BD4900476_032_DOXY2.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0003"+File.separator+"BD4900476_032_DOXY2.nc", saved.getFile());
     assertEquals("FILE-REJECTED", saved.getStatus());
-    assertEquals("FORMAT-VERIFICATION", saved.getPhase());
-    assertEquals("aoml", saved.getMetadata().getDac());
-    assertEquals("B-Argo profile", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20200310105513", saved.getMetadata().getDATEUPDATE());
-    assertEquals("AO", saved.getMetadata().getDATACENTRE());
-    assertEquals("4900476", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("STEPHEN RISER", saved.getMetadata().getPINAME());
-    assertEquals("846", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals("D", saved.getMetadata().getDATAMODE());
-    assertEquals("A", saved.getMetadata().getDIRECTION());
-    assertEquals("null", saved.getMetadata().getPROFILETEMPQC());
-    assertEquals("null", saved.getMetadata().getPROFILEPSALQC());
-    assertEquals("A", saved.getMetadata().getPROFILEDOXYQC());
-    assertEquals("PRES FREQUENCY_DOXY DOXY TEMP_DOXY2 BPHASE_DOXY2 DOXY2", saved.getMetadata().getSTATIONPARAMETERS());
-    assertEquals("RRDRRD", saved.getMetadata().getPARAMETERDATAMODE());
     assertEquals(18, saved.getErrors().getNumber());
     assertEquals(Arrays.asList(
         "variable: PROFILE_TEMP_DOXY2_QC: not defined in specification 'b_profile:v3.1'",
@@ -188,34 +161,7 @@ public class ArgoFileCheckExecutorTest {
 
   private static void assertEqualsBD4900476_032_DOXY_2() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("BD4900476_032_DOXY_2.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0003"+File.separator+"BD4900476_032_DOXY_2.nc", saved.getFile());
     assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("DATA-VALIDATION", saved.getPhase());
-    assertEquals("aoml", saved.getMetadata().getDac());
-    assertEquals("B-Argo profile", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20200310105513", saved.getMetadata().getDATEUPDATE());
-    assertEquals("AO", saved.getMetadata().getDATACENTRE());
-    assertEquals("4900476", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("STEPHEN RISER", saved.getMetadata().getPINAME());
-    assertEquals("846", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals("D", saved.getMetadata().getDATAMODE());
-    assertEquals("A", saved.getMetadata().getDIRECTION());
-    assertEquals(1, saved.getMetadata().getNPROF());
-    assertEquals(69, saved.getMetadata().getNLEVELS());
-    assertEquals("032", saved.getMetadata().getCYCLENUMBER());
-    assertEquals(withDecSep("-45.7600"), saved.getMetadata().getLATITUDE());
-    assertEquals(withDecSep("103.0320"), saved.getMetadata().getLONGITUDE());
-    assertEquals("20080110191412", saved.getMetadata().getJULDDtg());
-    assertEquals("1", saved.getMetadata().getJULDQC());
-    assertEquals("1", saved.getMetadata().getPOSITIONQC());
-    assertEquals("null", saved.getMetadata().getPROFILETEMPQC());
-    assertEquals("null", saved.getMetadata().getPROFILEPSALQC());
-    assertEquals("A", saved.getMetadata().getPROFILEDOXYQC());
-    assertEquals("PRES FREQUENCY_DOXY DOXY TEMP_DOXY_2 BPHASE_DOXY_2 DOXY_2", saved.getMetadata().getSTATIONPARAMETERS());
-    assertEquals("RRDRRD", saved.getMetadata().getPARAMETERDATAMODE());
     assertEquals(0, saved.getErrors().getNumber());
     assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
     assertEquals(0, saved.getWarnings().getNumber());
@@ -224,17 +170,7 @@ public class ArgoFileCheckExecutorTest {
 
   private static void assertEquals6903283_badName() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("6903283_badName.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0001"+File.separator+"6903283_badName.nc", saved.getFile());
     assertEquals("FILE-REJECTED", saved.getStatus());
-    assertEquals("FILE-NAME-CHECK", saved.getPhase());
-    assertEquals("coriolis", saved.getMetadata().getDac());
-    assertEquals("Argo technical data", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20180627112958", saved.getMetadata().getDATEUPDATE());
-    assertEquals("IF", saved.getMetadata().getDATACENTRE());
-    assertEquals("6903283", saved.getMetadata().getPLATFORMNUMBER());
     assertEquals(1, saved.getErrors().getNumber());
     assertEquals(Collections.singletonList("Inconsistent file name\n"
             + "\tDAC file name       '6903283_badName.nc'\n"
@@ -244,17 +180,7 @@ public class ArgoFileCheckExecutorTest {
 
   private static void assertEquals6903283_tech() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("6903283_tech.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0001"+File.separator+"6903283_tech.nc", saved.getFile());
     assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("FILE-NAME-CHECK", saved.getPhase());
-    assertEquals("coriolis", saved.getMetadata().getDac());
-    assertEquals("Argo technical data", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20180627112958", saved.getMetadata().getDATEUPDATE());
-    assertEquals("IF", saved.getMetadata().getDATACENTRE());
-    assertEquals("6903283", saved.getMetadata().getPLATFORMNUMBER());
     assertEquals(0, saved.getErrors().getNumber());
     assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
     assertEquals(0, saved.getWarnings().getNumber());
@@ -263,36 +189,7 @@ public class ArgoFileCheckExecutorTest {
 
   private static void assertEqualsD4900757_024_CNDC_with_ADJUSTED() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("D4900757_024_CNDC_with_ADJUSTED.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0002"+File.separator+"D4900757_024_CNDC_with_ADJUSTED.nc", saved.getFile());
     assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("DATA-VALIDATION", saved.getPhase());
-    assertEquals("aoml", saved.getMetadata().getDac());
-    assertEquals("Argo profile", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20191028121515", saved.getMetadata().getDATEUPDATE());
-    assertEquals("AO", saved.getMetadata().getDATACENTRE());
-    assertEquals("4900757", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("BRECK OWENS", saved.getMetadata().getPINAME());
-    assertEquals("852", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals("D", saved.getMetadata().getDATAMODE());
-    assertEquals("A", saved.getMetadata().getDIRECTION());
-    assertEquals(1, saved.getMetadata().getNPROF());
-    assertEquals(76, saved.getMetadata().getNLEVELS());
-    assertEquals("024", saved.getMetadata().getCYCLENUMBER());
-    assertEquals(withDecSep("19.6310"), saved.getMetadata().getLATITUDE());
-    assertEquals(withDecSep("-43.7750"), saved.getMetadata().getLONGITUDE());
-    assertEquals("20070126124001", saved.getMetadata().getJULDDtg());
-    assertEquals("1", saved.getMetadata().getJULDQC());
-    assertEquals("1", saved.getMetadata().getPOSITIONQC());
-    assertEquals("F", saved.getMetadata().getPROFILETEMPQC());
-    assertEquals("F", saved.getMetadata().getPROFILEPSALQC());
-    assertEquals("null", saved.getMetadata().getPROFILEDOXYQC());
-    assertEquals("PRES TEMP PSAL CNDC", saved.getMetadata().getSTATIONPARAMETERS());
-    assertEquals("----", saved.getMetadata().getPARAMETERDATAMODE());
-    assertEquals(withDecSep("99999.0000"), saved.getMetadata().getPsalAdjMean());
-    assertEquals(withDecSep("99999.0000"), saved.getMetadata().getPsalAdjSdev());
     assertEquals(0, saved.getErrors().getNumber());
     assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
     assertEquals(1, saved.getWarnings().getNumber());
@@ -303,36 +200,7 @@ public class ArgoFileCheckExecutorTest {
 
   private static void assertEqualsD4900757_024_CNDC_without_ADJUSTED() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("D4900757_024_CNDC_without_ADJUSTED.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0002"+File.separator+"D4900757_024_CNDC_without_ADJUSTED.nc", saved.getFile());
     assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("DATA-VALIDATION", saved.getPhase());
-    assertEquals("aoml", saved.getMetadata().getDac());
-    assertEquals("Argo profile", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20191028121515", saved.getMetadata().getDATEUPDATE());
-    assertEquals("AO", saved.getMetadata().getDATACENTRE());
-    assertEquals("4900757", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("BRECK OWENS", saved.getMetadata().getPINAME());
-    assertEquals("852", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals("D", saved.getMetadata().getDATAMODE());
-    assertEquals("A", saved.getMetadata().getDIRECTION());
-    assertEquals(1, saved.getMetadata().getNPROF());
-    assertEquals(76, saved.getMetadata().getNLEVELS());
-    assertEquals("024", saved.getMetadata().getCYCLENUMBER());
-    assertEquals(withDecSep("19.6310"), saved.getMetadata().getLATITUDE());
-    assertEquals(withDecSep("-43.7750"), saved.getMetadata().getLONGITUDE());
-    assertEquals("20070126124001", saved.getMetadata().getJULDDtg());
-    assertEquals("1", saved.getMetadata().getJULDQC());
-    assertEquals("1", saved.getMetadata().getPOSITIONQC());
-    assertEquals("F", saved.getMetadata().getPROFILETEMPQC());
-    assertEquals("F", saved.getMetadata().getPROFILEPSALQC());
-    assertEquals("null", saved.getMetadata().getPROFILEDOXYQC());
-    assertEquals("PRES TEMP PSAL CNDC", saved.getMetadata().getSTATIONPARAMETERS());
-    assertEquals("----", saved.getMetadata().getPARAMETERDATAMODE());
-    assertEquals(withDecSep("99999.0000"), saved.getMetadata().getPsalAdjMean());
-    assertEquals(withDecSep("99999.0000"), saved.getMetadata().getPsalAdjSdev());
     assertEquals(0, saved.getErrors().getNumber());
     assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
     assertEquals(1, saved.getWarnings().getNumber());
@@ -341,123 +209,18 @@ public class ArgoFileCheckExecutorTest {
         saved.getWarnings().getWarnings());
   }
 
-  private static void assertEquals5907141_meta_apostrophe() throws JAXBException, IOException {
-    FileCheckResults saved = readFile(outputDir.resolve("5907141_meta_apostrophe.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0006"+File.separator+"5907141_meta_apostrophe.nc", saved.getFile());
-    assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("DATA-VALIDATION", saved.getPhase());
-    assertEquals("coriolis", saved.getMetadata().getDac());
-    assertEquals("Argo meta-data", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20251216052621", saved.getMetadata().getDATEUPDATE());
-    assertEquals("IF", saved.getMetadata().getDATACENTRE());
-    assertEquals("5907141", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("Fabrizio D'ORTENZIO", saved.getMetadata().getPINAME());
-    assertEquals("844", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals(0, saved.getErrors().getNumber());
-    assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
-    assertEquals(0, saved.getWarnings().getNumber());
-    assertEquals(Collections.emptyList(), saved.getWarnings().getWarnings());
-  }
-
   private static void assertEquals5907141_meta_Bad_PIName() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("5907141_meta_Bad_PIName.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0006"+File.separator+"5907141_meta_Bad_PIName.nc", saved.getFile());
     assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("DATA-VALIDATION", saved.getPhase());
-    assertEquals("coriolis", saved.getMetadata().getDac());
-    assertEquals("Argo meta-data", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20251216052621", saved.getMetadata().getDATEUPDATE());
-    assertEquals("IF", saved.getMetadata().getDATACENTRE());
-    assertEquals("5907141", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("BAD", saved.getMetadata().getPINAME());
-    assertEquals("844", saved.getMetadata().getWMOINSTTYPE());
     assertEquals(0, saved.getErrors().getNumber());
     assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
     assertEquals(1, saved.getWarnings().getNumber());
     assertEquals(Collections.singletonList("PI_NAME : 'BAD' Status: Invalid (not in NVS R40 table)"), saved.getWarnings().getWarnings());
   }
 
-  private static void assertEquals5907141_meta_BadSpaceCaractere() throws JAXBException, IOException {
-    FileCheckResults saved = readFile(outputDir.resolve("5907141_meta_BadSpaceCaractere.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0006"+File.separator+"5907141_meta_BadSpaceCaractere.nc", saved.getFile());
-    assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("DATA-VALIDATION", saved.getPhase());
-    assertEquals("coriolis", saved.getMetadata().getDac());
-    assertEquals("Argo meta-data", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20251216052621", saved.getMetadata().getDATEUPDATE());
-    assertEquals("IF", saved.getMetadata().getDATACENTRE());
-    assertEquals("5907141", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("Fabrizio D'ORTENZIO", saved.getMetadata().getPINAME());
-    assertEquals("844", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals(0, saved.getErrors().getNumber());
-    assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
-    assertEquals(1, saved.getWarnings().getNumber());
-    assertEquals(Collections.singletonList("PI_NAME : 'Fabrizio D'ORTENZIO' Status: Invalid (not in NVS R40 table)"),
-        saved.getWarnings().getWarnings());
-  }
-
-  private static void assertEquals5907141_meta_multipleName() throws JAXBException, IOException {
-    FileCheckResults saved = readFile(outputDir.resolve("5907141_meta_multipleName.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0006"+File.separator+"5907141_meta_multipleName.nc", saved.getFile());
-    assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("DATA-VALIDATION", saved.getPhase());
-    assertEquals("coriolis", saved.getMetadata().getDac());
-    assertEquals("Argo meta-data", saved.getMetadata().getDATATYPE());
-    assertEquals("3.1", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20251216052621", saved.getMetadata().getDATEUPDATE());
-    assertEquals("IF", saved.getMetadata().getDATACENTRE());
-    assertEquals("5907141", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("Sabrina SPEICH, Michel ARHAN", saved.getMetadata().getPINAME());
-    assertEquals("844", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals(0, saved.getErrors().getNumber());
-    assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
-    assertEquals(0, saved.getWarnings().getNumber());
-    assertEquals(Collections.emptyList(), saved.getWarnings().getWarnings());
-  }
-
   private static void assertEqualsD4900757_024_CNDC_with_ADJUSTED_version_3() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("D4900757_024_CNDC_with_ADJUSTED_version-3.0_DMode-A.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0005"+File.separator+"D4900757_024_CNDC_with_ADJUSTED_version-3.0_DMode-A.nc", saved.getFile());
     assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals("FORMAT-VERIFICATION", saved.getPhase());
-    assertEquals("bodc", saved.getMetadata().getDac());
-    assertEquals("Argo profile", saved.getMetadata().getDATATYPE());
-    assertEquals("3.0", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20191028121515", saved.getMetadata().getDATEUPDATE());
-    assertEquals("AO", saved.getMetadata().getDATACENTRE());
-    assertEquals("4900757", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("BRECK OWENS", saved.getMetadata().getPINAME());
-    assertEquals("852", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals("A", saved.getMetadata().getDATAMODE());
-    assertEquals("A", saved.getMetadata().getDIRECTION());
-    assertEquals(1, saved.getMetadata().getNPROF());
-    assertEquals(76, saved.getMetadata().getNLEVELS());
-    assertEquals("024", saved.getMetadata().getCYCLENUMBER());
-    assertEquals(withDecSep("19.6310"), saved.getMetadata().getLATITUDE());
-    assertEquals(withDecSep("-43.7750"), saved.getMetadata().getLONGITUDE());
-    assertEquals("20070126124001", saved.getMetadata().getJULDDtg());
-    assertEquals("1", saved.getMetadata().getJULDQC());
-    assertEquals("1", saved.getMetadata().getPOSITIONQC());
-    assertEquals("F", saved.getMetadata().getPROFILETEMPQC());
-    assertEquals("F", saved.getMetadata().getPROFILEPSALQC());
-    assertEquals("null", saved.getMetadata().getPROFILEDOXYQC());
-    assertEquals("PRES TEMP PSAL CNDC", saved.getMetadata().getSTATIONPARAMETERS());
-    assertEquals("----", saved.getMetadata().getPARAMETERDATAMODE());
-    assertEquals(withDecSep("99999.0000"), saved.getMetadata().getPsalAdjMean());
-    assertEquals(withDecSep("99999.0000"), saved.getMetadata().getPsalAdjSdev());
     assertEquals(0, saved.getErrors().getNumber());
     assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
     assertEquals(0, saved.getWarnings().getNumber());
@@ -466,25 +229,7 @@ public class ArgoFileCheckExecutorTest {
 
   private static void assertEqualsD4900757_024_CNDC_without_ADJUSTED_version_3() throws JAXBException, IOException {
     FileCheckResults saved = readFile(outputDir.resolve("D4900757_024_CNDC_without_ADJUSTED_version-3.0_DMode-A.nc.filecheck"));
-    assertEquals("2.2.2", saved.getSpecVersion());
-    assertEquals("1.1.1", saved.getFilecheckerVersion());
-    assertEquals("src"+File.separator+"test"+File.separator+"netcdf-test-files"+File.separator+"TEST_ALL_0005"+File.separator+"D4900757_024_CNDC_without_ADJUSTED_version-3.0_DMode-A.nc", saved.getFile());
     assertEquals("FILE-REJECTED", saved.getStatus());
-    assertEquals("FORMAT-VERIFICATION", saved.getPhase());
-    assertEquals("bodc", saved.getMetadata().getDac());
-    assertEquals("Argo profile", saved.getMetadata().getDATATYPE());
-    assertEquals("3.0", saved.getMetadata().getFORMATVERSION());
-    assertEquals("20191028121515", saved.getMetadata().getDATEUPDATE());
-    assertEquals("AO", saved.getMetadata().getDATACENTRE());
-    assertEquals("4900757", saved.getMetadata().getPLATFORMNUMBER());
-    assertEquals("BRECK OWENS", saved.getMetadata().getPINAME());
-    assertEquals("852", saved.getMetadata().getWMOINSTTYPE());
-    assertEquals("A", saved.getMetadata().getDATAMODE());
-    assertEquals("A", saved.getMetadata().getDIRECTION());
-    assertEquals("F", saved.getMetadata().getPROFILETEMPQC());
-    assertEquals("F", saved.getMetadata().getPROFILEPSALQC());
-    assertEquals("null", saved.getMetadata().getPROFILEDOXYQC());
-    assertEquals("PRES TEMP PSAL CNDC", saved.getMetadata().getSTATIONPARAMETERS());
     assertEquals(1, saved.getErrors().getNumber());
     assertEquals(Collections.singletonList("Parameter group CNDC: Variables are missing for this group\n"
         + "\tRequired variables: 'CNDC_ADJUSTED' 'CNDC' 'CNDC_ADJUSTED_ERROR' 'PROFILE_CNDC_QC' 'CNDC_QC' 'CNDC_ADJUSTED_QC' \n"
