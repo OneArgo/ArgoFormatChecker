@@ -1144,21 +1144,16 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			
 			// some instantiation outside for loop
 			String result       = "";
-			String snsr         = "";
-			String snsrModel    = "";
 			String strParamSnsr = "";
 			String strParamName = "";
 			String strParamCoef = "";
 			String strDateCalib1= "";
 			String strDateCalib = "";
-			Matcher m  = patternPSAL.matcher(""); // instantiate Matchers only once (outsite for loop)
 			Matcher m1 = pattern_cpcor_val1.matcher(""); 
 			Matcher m2 = pattern_cpcor_val2.matcher(""); 
 			Matcher m3 = pattern_calib_date.matcher(""); 
 			Matcher m4 = pattern_calib_date_only_date.matcher("");
 			Date dateCalib = ArgoDate.get("19700101000000");
-			
-			
 			
 			for (i = 0; i < SBEcpcor_sensor.size(); i++) {
 				snsr=SBEcpcor_sensor.get(i).trim();
@@ -1217,7 +1212,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		name = "POSITIONING_SYSTEM"; // ..ref table 9
 		positVar = arFile.readStringArr(name);
 
-		for (int n = 0; n < nPosit; n++) {
+		for (n = 0; n < nPosit; n++) {
 			str = positVar[n].trim();
 			log.debug(name + "[{}]: '{}'", n, str);
 			tableEntry = argoNVSReferenceTable.getPOSITIONING_SYSTEM_TABLE().getConceptMembersByAltLabelMap().get(str);
@@ -1246,7 +1241,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		name = "TRANS_SYSTEM"; // ..ref table 10
 		transVar = arFile.readStringArr(name);
 
-		for (int n = 0; n < nTrans; n++) {
+		for (n = 0; n < nTrans; n++) {
 			str = transVar[n].trim();
 			log.debug(name + "[{}]: '{}'", n, str);
 			tableEntry = argoNVSReferenceTable.getTRANS_SYSTEM_TABLE().getConceptMembersByAltLabelMap().get(str);
@@ -1273,7 +1268,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		name = "TRANS_SYSTEM_ID"; // ..not empty
 		transVar = arFile.readStringArr(name);
 
-		for (int n = 0; n < nTrans; n++) {
+		for (n = 0; n < nTrans; n++) {
 			str = transVar[n].trim();
 			log.debug(name + "[{}]: '{}'", n, str);
 			if (str.length() <= 0) {
