@@ -1156,21 +1156,34 @@ public class ArgoFileSpecification {
 		// CK_0093 2/2
 		// ================
 		// get tech param names (without unit)
-		for (String techParamName : ConfigTech.getTechParamList()) {
-			/*
-			 * TO DO : ADMT26 update
-			 * (https://github.com/OneArgo/ArgoVocabs/issues/173#issuecomment-3480328611),
-			 * issue 1 (Handling of terms with multiple extension/units for a same float),
-			 * => like what is done for physical param create a virtual list of 5 (or 10?)
-			 * techParamName_[N] by using function
-			 * buildParamListForDuplicatePhysicalParameters and create these variables with
-			 * the function below (createAndAddToGroupOptionnalTechParamVariable)
-			 */
-			createAndAddToGroupOptionnalTechParamVariable(techParamName);
+		
+		/*
+		 * To handle terms with multiple extension/units for a same float, 
+		 * a similar approach as what is done for physical param is followed:
+		 * creation of duplicates named techParamName_[N] by using function
+		 * buildParamListForDuplicatePhysicalParameters 
+		 * then these variables are created by using function
+		 * createAndAddToGroupOptionnalTechParamVariable
+		 */
+		int nbMaxDuplicate=4;
+		int i=0;
+		String techParamName="";
+		String[] techTSParamlist = new String[nbMaxDuplicate];
+		
+		// get tech param names with no regular expression
+		for (techParamName : ConfigTech.getTechParamList()) {
+			techTSParamlist=buildParamListForDuplicatePhysicalParameters(techParamName,nbMaxDuplicate);
+			for (i = 0; i<nbMaxDuplicate; i++){
+				createAndAddToGroupOptionnalTechParamVariable(techTSParamlist[i]);
+			}
 		}
-		// get tech param names from paramRegex
-		for (String techParamName : ConfigTech.getAllPossibleParamNames(ConfigTech.getTechParamRegex())) {
-			createAndAddToGroupOptionnalTechParamVariable(techParamName);
+		
+		// get tech param names for regular expression entries
+		for (techParamName : ConfigTech.getAllPossibleParamNames(ConfigTech.getTechParamRegex())) {
+			techTSParamlist=buildParamListForDuplicatePhysicalParameters(techParamName,nbMaxDuplicate);
+			for (i = 1; i<=nbMaxDuplicate; i++){
+				createAndAddToGroupOptionnalTechParamVariable(techParamName);
+			}
 		}
 
 	}
@@ -1181,36 +1194,19 @@ public class ArgoFileSpecification {
 	 * @param techParamName : variable name (without the unit).
 	 */
 	private void createAndAddToGroupOptionnalTechParamVariable(String techParamName) {
+		
 		// 1 - create the <tech_param> variable :
 		ArgoDimension dimTechParam[] = new ArgoDimension[1];
 		dimTechParam[0] = dimHash.get("N_TECH_MEASUREMENT");
 		ArgoVariable techParamVar = new ArgoVariable(techParamName, DataType.FLOAT, dimTechParam, techParamName);
 
-		// may have multiple units or longç_name for a same parameter name. In those
-		// cases, we ignore units and/or long_name: IGNORE THIS
-//		if (ConfigTech.getParamAuthorizedLongName().get(techParamName) == null
-//				|| ConfigTech.getParamAuthorizedLongName().get(techParamName).size() != 1) {
-//			addAttr(techParamVar, long_name, ATTR_IGNORE_VALUE + "%15.1f", DataType.STRING);
-//		} else {
-//			addAttr(techParamVar, long_name, ConfigTech.getParamAuthorizedLongName().get(techParamName).get(0),
-//					DataType.STRING);
-//		}
-//		if (ConfigTech.getParamAuthorizedUnits().get(techParamName) == null
-//				|| ConfigTech.getParamAuthorizedUnits().get(techParamName).size() != 1) {
-//			addAttr(techParamVar, units, ATTR_IGNORE_VALUE + "%15.1f", DataType.STRING);
-//		} else {
-//			addAttr(techParamVar, units, ConfigTech.getParamAuthorizedUnits().get(techParamName).get(0),
-//					DataType.STRING);
-//		}
-//		
-		// 2025-09 : as it may have multiple units (in fact all units from reference
-		// units table) and multiple long_name (defined in R14), we will have a special
-		// check for this.
-		// For the generic test, we ignore these attributes.
+		// It may have various units and long_name (defined in R14)
+		// The generic test ignores these attributes.
 		addAttr(techParamVar, long_name, ATTR_IGNORE_VALUE + "%15.1f", DataType.STRING);
 		addAttr(techParamVar, units, ATTR_IGNORE_VALUE + "%15.1f", DataType.STRING);
 
 		varHash.put(techParamName, techParamVar);
+		
 		// 2 - add it to the optionnal variables :
 		// =======
 		// CK_0092
