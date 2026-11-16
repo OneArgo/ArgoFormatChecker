@@ -2,39 +2,96 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-	<groupId>fr.ifremer</groupId>
+
+  <parent>
+    <groupId>fr.ifremer</groupId>
+    <artifactId>file_checker_parent</artifactId>
+    <version>3.0.9</version>
+  </parent>
+
 	<artifactId>file_checker_exec</artifactId>
-	<version>3.0.6</version>
 
 	<name>Argo NetCDF file format checker</name>
 
 	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<dep.junit.version>5.11.4</dep.junit.version>
-		<maven.compiler.source>1.8</maven.compiler.source>
-    	<maven.compiler.target>1.8</maven.compiler.target>
-    	
-    	<cz.cvut.kbss.jb4jsonld.version>0.15.4</cz.cvut.kbss.jb4jsonld.version>
-        <com.fasterxml.jackson.version>2.18.3</com.fasterxml.jackson.version>
+    <cz.cvut.kbss.jb4jsonld.version>0.15.4</cz.cvut.kbss.jb4jsonld.version>
+		<httpclient.version>4.5.14</httpclient.version>
 	</properties>
 
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>com.fasterxml.jackson</groupId>
+				<artifactId>jackson-bom</artifactId>
+				<version>2.22.3</version>
+				<scope>import</scope>
+				<type>pom</type>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.logging.log4j</groupId>
+				<artifactId>log4j-bom</artifactId>
+				<version>2.26.1</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-lang3</artifactId>
+				<version>3.21.0</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.httpcomponents</groupId>
+				<artifactId>httpclient-cache</artifactId>
+				<version>${httpclient.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.httpcomponents</groupId>
+				<artifactId>httpclient</artifactId>
+				<version>${httpclient.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
 	<dependencies>
+<!--    This jar contains the spec files under the "file_checker_spec" classpath directory.  No need to explicitly copy them during build.-->
+    <dependency>
+      <groupId>fr.ifremer</groupId>
+      <artifactId>file_checker_spec</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.ci-cmg.argo</groupId>
+      <artifactId>argo-file-check-xml</artifactId>
+      <version>1.0.2</version>
+    </dependency>
+    <dependency>
+      <groupId>com.sun.xml.bind</groupId>
+      <artifactId>jaxb-impl</artifactId>
+      <version>2.3.9</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-io</groupId>
+      <artifactId>commons-io</artifactId>
+      <version>2.21.0</version>
+      <scope>test</scope>
+    </dependency>
 		<!--
 		https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core -->
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-core</artifactId>
-			<version>2.17.1</version>
+			<version>2.26.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-api</artifactId>
-			<version>2.17.1</version>
+			<version>2.26.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-slf4j-impl</artifactId>
-			<version>2.17.1</version>
+			<version>2.26.1</version>
 		</dependency>
 
 		<dependency>
@@ -44,16 +101,15 @@
 		</dependency>
 
 		<dependency>
-			<groupId>edu.ucar</groupId>
-			<artifactId>netcdfAll</artifactId>
-			<version>4.3</version>
-			<exclusions>
-				<exclusion>
-					<groupId>java.xml</groupId>
-					<artifactId>java.xml</artifactId>
-				</exclusion>
-			</exclusions>
+      <groupId>edu.ucar</groupId>
+      <artifactId>cdm-core</artifactId>
+      <version>5.9.1</version>
 		</dependency>
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava</artifactId>
+      <version>33.5.0-jre</version>
+    </dependency>
 
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
@@ -89,11 +145,6 @@
 		    <artifactId>jackson-jsonld</artifactId>
 		    <version>0.1.1</version>
 		</dependency>
-		<dependency>
-            <groupId>com.fasterxml.jackson.datatype</groupId>
-            <artifactId>jackson-datatype-jakarta-jsonp</artifactId>
-            <version>${com.fasterxml.jackson.version}</version>
-        </dependency>
 
 	</dependencies>
 
@@ -122,10 +173,11 @@
 			<url>https://nexus.ifremer.fr/repository/maven-private-snapshot/</url>
 		</repository>
 		<!-- Repository where netcdfAll library is found -->
-		<repository>
-			<id>brockmann-repo</id>
-			<url>https://www.brockmann-consult.de/mvn/os/</url>
-		</repository>
+    <repository>
+      <id>unidata-all</id>
+      <name>Unidata All</name>
+			<url>https://artifacts.unidata.ucar.edu/releases</url>
+    </repository>
 	</repositories>
 
 	<build>
@@ -161,6 +213,22 @@
 			</testResource>
 		</testResources>
 		<plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>library</id>
+            <goals>
+              <goal>jar</goal>
+            </goals>
+            <configuration>
+              <classifier>lib</classifier>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
 		<!-- delete resources/file_checker_spec folder before copying it from source folder -->
 			<plugin>
 			    <groupId>org.apache.maven.plugins</groupId>
@@ -186,43 +254,6 @@
 			        </execution>
 			    </executions>
 			</plugin>
-		<!-- Copy /file_checker_spec folder in resources -->
-		<plugin>
-		    <groupId>org.apache.maven.plugins</groupId>
-		    <artifactId>maven-resources-plugin</artifactId>
-		    <version>3.3.1</version>
-		    <executions>
-		        <execution>
-		            <id>copy-external-folder</id>
-		            <phase>generate-resources</phase> 
-		            <goals>
-		                <goal>copy-resources</goal>
-		            </goals>
-		            <configuration>
-		                <outputDirectory>
-		                    ${project.basedir}/src/main/resources/file_checker_spec
-		                </outputDirectory>
-		                <overwrite>true</overwrite>
-		                <resources>
-		                    <resource>
-		                        <directory>${project.basedir}/../file_checker_spec</directory>
-		                        <filtering>false</filtering> 
-		                    </resource>
-		                </resources>
-		            </configuration>
-		        </execution>
-		    </executions>
-		</plugin>
-		<!-- Enforce Java 8 API compatibility -->
-		    <plugin>
-		        <groupId>org.apache.maven.plugins</groupId>
-		        <artifactId>maven-compiler-plugin</artifactId>
-		        <version>3.13.0</version>
-		        <configuration>
-		            <release>8</release>
-		        </configuration>
-		    </plugin>
-			<!--Rename the log4j2 xml production file-->
 			<plugin>
 				<groupId>com.coderplus.maven.plugins</groupId>
 				<artifactId>copy-rename-maven-plugin</artifactId>
@@ -378,5 +409,35 @@
 				</plugins>
 			</build>
 		</profile>
+
+		<profile>
+			<id>dep-check</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.owasp</groupId>
+						<artifactId>dependency-check-maven</artifactId>
+						<version>13.0.0</version>
+						<configuration>
+							<failBuildOnCVSS>0</failBuildOnCVSS>
+							<skipProvidedScope>true</skipProvidedScope>
+							<nvdDatafeedUrl>https://ccog.colorado.edu/nvd/nvdcve-2.0-{0}.json.gz</nvdDatafeedUrl>
+							<formats>HTML,CSV</formats>
+							<suppressionFiles>
+								<suppressionFile>${project.basedir}/owasp-dep-check-suppression.xml</suppressionFile>
+							</suppressionFiles>
+						</configuration>
+						<executions>
+							<execution>
+								<goals>
+									<goal>check</goal>
+								</goals>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
 	</profiles>
 </project>
