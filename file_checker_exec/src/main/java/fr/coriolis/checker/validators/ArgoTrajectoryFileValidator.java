@@ -336,38 +336,26 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 
 		if (adjSet.counter > 0) {
 			pass = false;
-			//adjSet.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_INDEX_ADJUSTED: Set in real-time at", "cycles");
 			validationResult.addWarning("CYCLE_NUMBER_INDEX_ADJUSTED: Set in real-time for " + adjSet.counter + " cycle(s) whereas it should not.");
 		}
 		if (dupIndex.counter > 0) {
 			pass = false;
-			//dupIndex.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_INDEX / CYCLE_NUMBER_ADJUSTED_INDEX:" + " Duplicate cycle number at ", "cycles");
 			validationResult.addWarning("CYCLE_NUMBER_INDEX / CYCLE_NUMBER_ADJUSTED_INDEX: Duplicate cycle number for " + dupIndex.counter + " cycle(s).");
 		}
 		if (invAdjCyc.counter > 0) {
 			pass = false;
-			//invAdjCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_ADJUSTED_INDEX: Invalid cycle number at", "cycles");
 			validationResult.addWarning("CYCLE_NUMBER_ADJUSTED_INDEX: Invalid cycle number for " + invAdjCyc.counter + " cycle(s).");
 		}
 		if (invCyc.counter > 0) {
 			pass = false;
-			//invCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_INDEX: Invalid cycle number at", "cycles");
 			validationResult.addWarning("CYCLE_NUMBER_INDEX: Invalid cycle number for " + invCyc.counter + " cycle(s).");
 		}
 		if (missDCyc.counter > 0) {
 			pass = false;
-			//missDCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_ADJUSTED_INDEX: Missing in delayed-mode at", "cycles");
 			validationResult.addWarning("CYCLE_NUMBER_ADJUSTED_INDEX: Missing in delayed-mode for " + missDCyc.counter + " cycle(s).");
 		}
 		if (missRCyc.counter > 0) {
 			pass = false;
-			//missRCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_INDEX: Missing in real-time at", "cycles");
 			validationResult.addWarning("CYCLE_NUMBER_INDEX: Missing in real-time for " + missRCyc.counter + " cycle(s).");
 		}
 
@@ -519,44 +507,30 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 
 		if (adjSet.counter > 0) {
 			pass = false;
-			//adjSet.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_ADJUSTED: Set in real-time at", "measurements");
 			validationResult.addWarning("CYCLE_NUMBER_ADJUSTED: Set in real-time for " + adjSet.counter + " measurement(s) whereas it should not.");
 		}
 		if (invAdjCyc.counter > 0) {
 			pass = false;
-			//invAdjCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_ADJUSTED: Invalid cycle number at", "measurments");
 			validationResult.addWarning("CYCLE_NUMBER_ADJUSTED: Invalid cycle number for " + invAdjCyc.counter + " measurement(s).");
 		}
 		if (invCyc.counter > 0) {
 			pass = false;
-			//invCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER: Invalid cycle number at", "measurements");
 			validationResult.addWarning("CYCLE_NUMBER: Invalid cycle number for " + invCyc.counter + " measurement(s).");
 		}
 		if (invAdjLaunch.counter > 0) {
 			pass = false;
-			//invAdjLaunch.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_ADJUSTED: Cycle -1 not in first index at", "measurements");
 			validationResult.addWarning("CYCLE_NUMBER_ADJUSTED: Cycle -1 not in first index for " + invAdjLaunch.counter + " measurement(s).");
 		}
 		if (invLaunch.counter > 0) {
 			pass = false;
-			//invLaunch.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER: Cycle -1 not in first index at", "measurements");
 			validationResult.addWarning("CYCLE_NUMBER: Cycle -1 not in first index for " + invLaunch.counter + " measurement(s).");
 		}
 		if (missDCyc.counter > 0) {
 			pass = false;
-			//missDCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER_ADJUSTED: Missing in delayed-mode at", "measurements");
 			validationResult.addWarning("CYCLE_NUMBER_ADJUSTED: Missing in delayed-mode for " + missDCyc.counter + " measurement(s).");
 		}
 		if (missRCyc.counter > 0) {
 			pass = false;
-			//missRCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"CYCLE_NUMBER: Missing in real-time at ", "cycles");
 			validationResult.addWarning("CYCLE_NUMBER: Missing in real-time for " + missRCyc.counter + " measurement(s).");
 		}
 
@@ -628,17 +602,12 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 
 			mode_nMeasure[n] = prevMode;
 
-			///// log.debug("(temp) n {}; finalNum {}; mode_nMeasure {}",
-			///// n, finalNum, mode_nMeasure[n]);
 		}
 
 		log.debug("cyc_num in cyc_num_index: missCyc = {}", missCyc.counter);
 
 		if (missCyc.counter > 0) {
 			pass = false;
-			//missCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"Cycle number in CYCLE_NUMBER/*_ADJUSTED is not " + "in CYCLE_NUMBER_INDEX/*_ADJUSTED: At ",
-			//		" measurements");
 			validationResult.addWarning("Cycle number in CYCLE_NUMBER/*_ADJUSTED is not in CYCLE_NUMBER_INDEX/*_ADJUSTED for " + missCyc.counter + " measurement(s).");
 		}
 
@@ -682,9 +651,6 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 
 		if (missCyc.counter > 0) {
 			pass = false;
-			//missCyc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-			//		"Cycle number in CYCLE_NUMBER_INDEX/*_ADJUSTED is not " + "in CYCLE_NUMBER/*_ADJUSTED: At ",
-			//		"cycles");
 			validationResult.addWarning("Cycle number in CYCLE_NUMBER_INDEX/*_ADJUSTED is not in CYCLE_NUMBER/*_ADJUSTED for " + missCyc.counter + " cycle(s).");
 		}
 
@@ -739,7 +705,9 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			}
 		}
 
-		invalid.addMessage(validationResult.getErrors(), "DATA_MODE: Invalid at ", "cycles");
+		if (invalid.counter > 0) {
+			validationResult.addError("DATA_MODE: Invalid value for " + invalid.counter + " cycle(s).");
+		}
 
 		log.debug(".....validateDataMode: end.....");
 		return overallDM;
@@ -964,16 +932,15 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			}
 		}
 
-		log.debug("invCode.counter = {}", invCode.counter);
-		log.debug("depCode.counter = {}", depCode.counter);
-		log.debug("delCode.counter = {}", delCode.counter);
-
-		invCode.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				"MEASUREMENT_CODE: Invalid measurement codes at ", "measurements");
-		depCode.addMessage(validationResult.getWarnings(), "MEASUREMENT_CODE: Deprecated measurement codes at ",
-				"measurements");
-		delCode.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				"MEASUREMENT_CODE: Obsolete measurement codes at ", "measurements");
+		if (invCode.counter > 0) {
+			validationResult.addWarning("MC: Invalid measurement codes for " + invCode.counter + " measurement(s).");
+		}
+		if (depCode.counter > 0) {
+			validationResult.addWarning("MC: Deprecated measurement codes for " + depCode.counter + " measurement(s).");
+		}
+		if (delCode.counter > 0) {
+			validationResult.addWarning("MC: Obsolete measurement codes for " + delCode.counter + " measurement(s).");
+		}
 
 		// ..........JULD............
 		log.debug("..validate JULD");
@@ -1096,45 +1063,32 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 		 */
 
 		if (invQC.counter > 0) {
-			// fail = true;
-			invQC.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD_QC: Invalid QC code at", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD_QC: Invalid QC code for " + invQC.counter + " measurement(s).");
 		}
 		if (depQC.counter > 0) {
-			// fail = true;
-			depQC.addMessage(validationResult.getWarnings(), "JULD_QC: Deprecated QC code at", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD_QC: Deprecated QC code for " + depQC.counter + " measurement(s).");
 		}
 		if (invStatus.counter > 0) {
-			// fail = true;
-			invStatus.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD_STATUS: Invalid status code at", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD_STATUS: Invalid status code for " + invStatus.counter + " measurement(s).");
 		}
 		if (depStatus.counter > 0) {
-			// fail = true;
-			depStatus.addMessage(validationResult.getWarnings(), "JULD_STATUS: Deprecated status code at",
-					"measurements");
+			fail = true;
+			validationResult.addWarning("JULD_STATUS: Deprecated status code for " + depStatus.counter + " measurement(s).");
 		}
 		if (incStatus.counter > 0) {
-			// fail = true;
-			incStatus.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD_QC / JULD_STATUS: Use of ' ' or '9' is inconsistent at", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD_QC / JULD_STATUS: Use of ' ' or '9' is inconsistent for " + incStatus.counter + " measurement(s).");
 		}
-		/*
-		 * if (inc_Status.counter > 0) { //fail = true;
-		 * inc_Status.addMessage(formatErrors, "JULD_QC = ' '; JULD_STATUS not ' ': At",
-		 * "measurements"); } if (inc9Status.counter > 0) { //fail = true;
-		 * inc_Status.addMessage(formatErrors, "JULD_QC = '9'; JULD_STATUS not '9': At",
-		 * "measurements"); }
-		 */
 		if (notMiss.counter > 0) {
-			// fail = true;
-			notMiss.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD: FillValue where QC not ' ' or '9': At", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD: FillValue where QC not ' ' or '9' for " + notMiss.counter + " measurement(s).");
 		}
 		if (noQC.counter > 0) {
-			// fail = true;
-			noQC.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD: Not FillValue where QC ' ' or '9': At", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD: Not FillValue where QC ' ' or '9' for " + noQC.counter + " measurement(s).");
 		}
 
 		log.debug("fail = {}", fail);
@@ -1244,23 +1198,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 					log.debug("qc/status inconsistent: " + "n = {}: juld, juld_status, juld_qc = {}, '{}', '{}'", n,
 							juld[n], juld_adj_status[n], juld_adj_qc[n]);
 				}
-				/*
-				 * if (juld_adj_qc[n] == ' ') { if (juld_adj_status[n] != ' ') {
-				 * inc_Status.increment(n); log.debug("qc/status inconsistent: "+
-				 * "n = {}: juld_adj, juld_adj_status, juld_adj_qc = {}, '{}', '{}'", n,
-				 * juld_adj[n], juld_adj_status[n], juld_adj_qc[n]); } } if (juld_adj_qc[n] ==
-				 * '9') { if (juld_adj_status[n] != '9') { inc9Status.increment(n);
-				 * log.debug("qc/status inconsistent: "+
-				 * "n = {}: juld_adj, juld_adj_status, juld_adj_qc = {}, '{}', '{}'", n,
-				 * juld_adj[n], juld_adj_status[n], juld_adj_qc[n]); } }
-				 */
-				/*
-				 * if (juld_adj_qc[n] == ' ' || juld_adj_qc[n] == '9') { if (!
-				 * (juld_adj_status[n] == ' ' || juld_adj_status[n] == '9') ) {
-				 * incStatus.increment(n); log.debug("qc/status inconsistent: "+
-				 * "n = {}: juld_adj, juld_adj_status, juld_adj_qc = {}, '{}', '{}'", n,
-				 * juld_adj[n], juld_adj_status[n], juld_adj_qc[n]); } }
-				 */
+				
 				// =======
 				// CK_0243
 				// =======
@@ -1303,66 +1241,39 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			}
 
 			log.debug("invQC, invStatus, incStatus = {}, {}, {}", invQC.counter, invStatus.counter, incStatus.counter);
-			// log.debug("invQC, invStatus, inc_Status, inc9Status = {}, {}, {}, {}",
-			// invQC.counter, invStatus.counter, inc_Status.counter, inc9Status.counter);
 			log.debug("notMiss, noQC, adjNotAorD = {}, {}, {}", notMiss.counter, noQC.counter, adjNotAorD.counter);
 
 			if (invQC.counter > 0) {
-				// fail = true;
-				invQC.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-						"JULD_ADJUSTED_QC: Invalid QC code at", "measurements");
+				fail = true;
+				validationResult.addWarning("JULD_ADJUSTED_QC: Invalid QC code for " + invQC.counter + " measurement(s).");
 			}
 			if (depQC.counter > 0) {
-				// fail = true;
-				depQC.addMessage(validationResult.getWarnings(), "JULD_ADJUSTED_QC: Deprecated QC code at",
-						"measurements");
+				fail = true;
+				validationResult.addWarning("JULD_ADJUSTED_QC: Deprecated QC code for " + depQC.counter + " measurement(s).");
 			}
 			if (invStatus.counter > 0) {
-				// fail = true;
-				invStatus.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-						"JULD_ADJUSTED_STATUS: Invalid status code at", "measurements");
+				fail = true;
+				validationResult.addWarning("JULD_ADJUSTED_STATUS: Invalid status code for " + invStatus.counter + " measurement(s).");
 			}
 			if (depStatus.counter > 0) {
-				// fail = true;
-				depStatus.addMessage(validationResult.getWarnings(), "JULD_ADJUSTED_STATUS: Deprecated status code at",
-						"measurements");
+				fail = true;
+				validationResult.addWarning("JULD_ADJUSTED_STATUS: Deprecated status code for " + depStatus.counter + " measurement(s).");
 			}
-
 			if (incStatus.counter > 0) {
-				// fail = true;
-				incStatus.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-						"JULD_ADJUSTED_QC / JULD_ADJUSTED_STATUS: Use of ' '/'9' is inconsistent at", "measurements");
+				fail = true;
+				validationResult.addWarning("JULD_ADJUSTED_QC / JULD_ADJUSTED_STATUS: Use of ' '/'9' is inconsistent for " + incStatus.counter + " measurement(s).");
 			}
-
-			/*
-			 * if (inc_Status.counter > 0) { //fail = true;
-			 * inc_Status.addMessage(formatErrors,
-			 * "JULD_ADJUSTED_QC = ' '; JULD_ADJUSTED_STATUS not ' ': At", "measurements");
-			 * } if (inc9Status.counter > 0) { //fail = true;
-			 * inc9Status.addMessage(formatErrors,
-			 * "JULD_ADJUSTED_QC = '9'; JULD_ADJUSTED_STATUS not '9': At", "measurements");
-			 * }
-			 */
-			/*
-			 * if (incStatus.counter > 0) { //fail = true;
-			 * incStatus.addMessage(formatErrors,
-			 * "JULD_ADJUSTED_QC = ' ' or '9' and JULD_ADJUSTED_STATUS not ' ' or '9': At",
-			 * "measurements"); }
-			 */
 			if (notMiss.counter > 0) {
-				// fail = true;
-				notMiss.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-						"JULD_ADJUSTED: FillValue where QC not ' ' or '9': At", "measurements");
+				fail = true;
+				validationResult.addWarning("JULD_ADJUSTED: FillValue where QC not ' ' or '9' for " + notMiss.counter + " measurement(s).");
 			}
 			if (noQC.counter > 0) {
-				// fail = true;
-				noQC.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-						"JULD_ADJUSTED: Not FillValue where QC ' ' or '9': At", "measurements");
+				fail = true;
+				validationResult.addWarning("JULD_ADJUSTED: Not FillValue where QC ' ' or '9' for " + noQC.counter + " measurement(s).");
 			}
 			if (adjNotAorD.counter > 0) {
-				// fail = true;
-				adjNotAorD.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-						"JULD_ADJUSTED: Not FillValue where DATA_MODE not 'A' or 'D': At", " measurements");
+				fail = true;
+				validationResult.addWarning("JULD_ADJUSTED: Not FillValue where DATA_MODE not 'A' or 'D' for " + adjNotAorD.counter + " measurement(s).");
 			}
 
 			log.debug("fail = {}", fail);
@@ -1461,24 +1372,20 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 		}
 
 		if (juldBeforeEarliest.counter > 0) {
-			// fail = true;
-			juldBeforeEarliest.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD before " + earliestDate + " at", " measurements");
+			fail = true;
+			validationResult.addWarning("JULD before " + earliestDate + " for " + juldBeforeEarliest.counter + " measurement(s).");
 		}
 		if (juldAfterUpdate.counter > 0) {
-			// fail = true;
-			juldAfterUpdate.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD after update time at", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD after update time for " + juldAfterUpdate.counter + " measurement(s).");
 		}
 		if (juld_adjBeforeEarliest.counter > 0) {
-			// fail = true;
-			juld_adjBeforeEarliest.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD_ADJUSTED before " + earliestDate + " at", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD_ADJUSTED before " + earliestDate + " for " + juld_adjBeforeEarliest.counter + " measurement(s).");
 		}
 		if (juld_adjAfterUpdate.counter > 0) {
-			// fail = true;
-			juld_adjAfterUpdate.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"JULD_ADJUSTED after update time at", "measurements");
+			fail = true;
+			validationResult.addWarning("JULD_ADJUSTED after update time for " + juld_adjAfterUpdate.counter + " measurement(s).");
 		}
 
 		log.debug("fail = {}", fail);
@@ -1711,11 +1618,13 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				}
 			}
 
-			// will be.. inv.addMessage(formatErrors, varName+": Invalid code at ",
-			// "cycles");
-			inv.addMessage(validationResult.getWarnings(), varName + ": Invalid code at ", "cycles");
+			if (inv.counter > 0) {
+				validationResult.addWarning(varName + ": Invalid code for " + inv.counter + " cycle(s).");
+			}
+			if (dep.counter > 0) {
+				validationResult.addWarning(varName + ": Deprecated code for " + dep.counter + " cycle(s).");
+			}
 
-			dep.addMessage(validationResult.getWarnings(), varName + ": Deprecated code at ", "cycles");
 		}
 
 		varName = "CONFIG_MISSION_NUMBER";
@@ -1741,12 +1650,14 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				set.increment(n);
 			}
 		}
-
-		// will be.. inv.addMessage(formatErrors, varName+": Invalid value at",
-		// "cycles");
-		inv.addMessage(validationResult.getWarnings(), varName + ": Invalid value at", "cycles");
-
-		set.addMessage(validationResult.getErrors(), varName + ": Not set in D-mode at", "cycles");
+		
+		if (inv.counter > 0) {
+				validationResult.addWarning(varName + ": Invalid value for " + inv.counter + " cycle(s).");
+		}
+		if (set.counter > 0) {
+			validationResult.addWarning(varName + ": Not set in D-mode for " + set.counter + " cycle(s).");
+		}
+		
 
 		log.debug(".....validateNCycle: end.....");
 	}
@@ -1968,36 +1879,17 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 
 			// .....report for this MC........
 			if (juldCheck.incJuld.counter > 0) {
-				juldCheck.incJuld.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-						"JULD (MC " + M_CODE + ") / " + var + ": Inconsistent at ", "cycles",
-						"(N_MEASUREMENT, N_CYCLE)");
-
-				// validationResult.addError("JULD (MC "+M_CODE+") / "+var+
-				// ": Inconsistent at "+
-				// juldCheck.incJuld+" cycles; index of first case = "+
-				// juldCheck.a_incJuld+", "+juldCheck.b_incJuld+
-				// " (N_MEASUREMENT, N_CYCLE)");
+				validationResult.addWarning("JULD (MC " + M_CODE + ") / " + var + ": Inconsistent for " + juldCheck.incJuld.counter + "cycle(s)");
 			}
 			if (juldCheck.incJuld_s.counter > 0) {
-				juldCheck.incJuld_s.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-						"JULD_STATUS (MC " + M_CODE + ") / " + var + "_STATUS: Inconsistent at ", "cycles",
-						"(N_MEASUREMENT, N_CYCLE)");
-
-				// validationResult.addError("JULD_STATUS (MC "+M_CODE+") / "+var+
-				// "_STATUS: Inconsistent at "+
-				// juldCheck.incJuld_s+" cycles; index of first case = "+
-				// juldCheck.a_incJuld_s+", "+juldCheck.b_incJuld_s+
-				// " (N_MEASUREMENT, N_CYCLE)");
+				validationResult.addWarning("JULD_STATUS (MC " + M_CODE + ") / " + var + "_STATUS: Inconsistent for " + juldCheck.incJuld.counter + "cycle(s)");
 			}
 			if (notJuld > 0) {
-				// * should be* validationResult.addError(var+" (MC "+M_CODE+
-				validationResult
-						.addWarning(var + " (MC " + M_CODE + "): Not FillValue where there is no associated JULD at "
+				validationResult.addWarning(var + " (MC " + M_CODE + "): Not FillValue where there is no associated JULD at "
 								+ notJuld + " cycles; index of first case = " + a_notJuld);
 			}
 			if (notJuld_s > 0) {
-				validationResult.addWarning(
-						var + "_STATUS (MC " + M_CODE + "): Not FillValue where there is no associated JULD_STATUS at "
+				validationResult.addWarning(var + "_STATUS (MC " + M_CODE + "): Not FillValue where there is no associated JULD_STATUS at "
 								+ notJuld_s + " cycles; index of first case = " + a_notJuld_s);
 			}
 
@@ -2225,29 +2117,22 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 
 			if (invQC.counter > 0) {
 				fail = true;
-				//invQC.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				//		varName + "_QC: Invalid QC code at", "measurements");
 				validationResult.addWarning(varName + "_QC: Invalid QC code for " + invQC.counter + " measurements");
 			}
-
-			//invQC.addMessage(validationResult.getWarnings(), varName + "_QC: Deprecated QC code at", "measurements");
-
+			if (depQC.counter > 0) {
+				fail = true;
+				validationResult.addWarning(varName + "_QC: Deprecated QC code for " + depQC.counter + " measurements");
+			}
 			if (missQC.counter > 0) {
 				fail = true;
-				//missQC.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				//		varName + ": Not FillValue where QC is ' ' or 9 at", "measurements");
 				validationResult.addWarning(varName + ": Not FillValue where QC is FillValue or 9 for " + missQC.counter + " measurements");
 			}
 			if (notMiss.counter > 0) {
 				fail = true;
-				//notMiss.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				//		varName + ": FillValue where QC is not ' ' or 9 at", "measurements");
 				validationResult.addWarning(varName + ": FillValue where QC is not FillValue or 9 for " + notMiss.counter + " measurements");
 			}
 			if (nan.counter > 0) {
 				fail = true;
-				//nan.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				//		varName + ": NaN at", "measurements");
 				validationResult.addWarning(varName + ": NaN value for " + nan.counter + " measurements");
 			}
 
@@ -2589,60 +2474,62 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 						rNotMiss.counter, rQcNotMiss.counter);
 			}
 
-			adjNotMiss.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + ": Not FillValue where QC is 4 or 9 at", "measurements");
+			if (adjNotMiss.counter > 0) {
+				validationResult.addWarning(varName + ": Not FillValue where QC is 4 or 9 for " + adjNotMiss.counter + " measurements");
+			}
+			if (errNotMiss.counter > 0) {
+				validationResult.addWarning(varName + "_ERROR: Not FillValue where " + varName + " is FillValue for " + errNotMiss.counter + " measurements");
+			}
+			if (errNotMissAmode.counter > 0) {
+				validationResult.addWarning("A-mode: " + varName + "_ERROR: Not FillValue for " + errNotMissAmode.counter + " measurements");
+			}
+			if (errNotSetDmode.counter > 0) {
+				validationResult.addWarning("D-mode: " + varName + "_ERROR: FillValue for " + errNotSetDmode.counter + " measurements");
+			}
+			if (incNotMeas.counter > 0) {
+				validationResult.addWarning(varName + "_QC: Inconsistent ' ' with PARAM_QC for " + incNotMeas.counter + " measurements");
+			}
+			if (invQC.counter > 0) {
+				validationResult.addWarning(varName + "_QC: Invalid for " + invQC.counter + " measurements");
+			}
+			if (missAdj.counter > 0) {
+				validationResult.addWarning(varName + "_QC: FillValue where QC not ' ' or '9' for " + missAdj.counter + " measurements");
+			}
+			if (nan.counter > 0) {
+				validationResult.addWarning(varName + ": NaN for " + nan.counter + " measurements");
+			}
+			if (nanErr.counter > 0) {
+				validationResult.addWarning(varName + "_ERROR: NaN for " + nanErr.counter + " measurements");
+			}
+			if (inf.counter > 0) {
+				validationResult.addWarning(varName + ": Inf for " + inf.counter + " measurements");
+			}
+			if (infErr.counter > 0) {
+				validationResult.addWarning(varName + "_ERROR: Inf for " + infErr.counter + " measurements");
+			}
+			if (notMissAdj.counter > 0) {
+				validationResult.addWarning(varName + ": Not FillValue where PARAM is FillValue for " + notMissAdj.counter + " measurements");
+			}
+			if (notMissAdjQc.counter > 0) {
+				validationResult.addWarning(varName + "_QC: Not 9 where PARAM is FillValue for " + notMissAdjQc.counter + " measurements");
+			}
+			if (notMissErr.counter > 0) {
+				validationResult.addWarning(varName + "_ERROR: Not FillValue where PARAM is FillValue for " + notMissErr.counter + " measurements");
+			}
 
-			errNotMiss.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + "_ERROR: Not FillValue where " + varName + " is FillValue at", "measurements");
+			if (notNotMeas.counter > 0) {
+				validationResult.addWarning(varName + ": Not FillValue where QC is set to ' ' for " + notNotMeas.counter + " measurements");
+			}
+			if (rErrNotMiss.counter > 0) {
+				validationResult.addWarning("R-mode: " + varName + "_ERROR: Not FillValue for " + rErrNotMiss.counter + " measurements");
+			}
+			if (rNotMiss.counter > 0) {
+				validationResult.addWarning("R-mode: " + varName + ": Not FillValue for " + rNotMiss.counter + " measurements");
+			}
+			if (rQcNotMiss.counter > 0) {
+				validationResult.addWarning("R-mode: " + varName + ": Not ' ' or '9' for " + rQcNotMiss.counter + " measurements");
+			}
 
-			errNotMissAmode.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"A-mode: " + varName + "_ERROR: Not FillValue at", "measurements");
-
-			errNotSetDmode.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"D-mode: " + varName + "_ERROR: FillValue at", "measurements");
-
-			incNotMeas.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + "_QC: Inconsistent ' ' with PARAM_QC at", "measurements");
-
-			invQC.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + "_QC: Invalid at ", "measurements");
-			depQC.addMessage(validationResult.getWarnings(), varName + "_QC: Deprecated at ", "measurements");
-
-			missAdj.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + "_QC: FillValue where QC not ' ' or '9' at", "measurements");
-
-			nan.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + ": NaN at ", "measurements");
-
-			nanErr.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + "_ERROR: NaN at ", "measurements");
-
-			inf.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + ": Inf at ", "measurements");
-
-			infErr.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + "_ERROR: Inf at ", "measurements");
-
-			notMissAdj.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + ": Not FillValue where PARAM is FillValue at", "measurements");
-
-			notMissAdjQc.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + "_QC: Not 9 where PARAM is FillValue at", "measurements");
-
-			notMissErr.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + "_ERROR: Not FillValue where PARAM is FillValue at", "measurements");
-
-			notNotMeas.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					varName + ": Not FillValue where QC is set to ' ' at", "measurements");
-
-			rErrNotMiss.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"R-mode: " + varName + "_ERROR: Not FillValue at ", "measurements");
-
-			rNotMiss.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"R-mode: " + varName + ": Not FillValue at ", "measurements");
-
-			rQcNotMiss.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-					"R-mode: " + varName + ": Not ' ' or '9' at", "measurements");
 		} // ..end PARAM_LOOP
 
 		log.debug(".....validateParams: end.....");
@@ -2780,11 +2667,12 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			}
 		}
 
-		// will be.. invCode.addMessage(formatErrors, "POSITION_QC: Invalid QC code at
-		// ", "measurements");
-		invCode.addMessage(validationResult.getWarnings(), "POSITION_QC: Invalid QC code at ", "measurements");
-
-		depCode.addMessage(validationResult.getWarnings(), "POSITION_QC: Deprecated QC code at ", "measurements");
+		if (invCode.counter > 0) {
+			validationResult.addWarning("POSITION_QC: Invalid QC code for " + invCode.counter + " measurements");
+		}
+		if (depCode.counter > 0) {
+			validationResult.addWarning("POSITION_QC: Deprecated QC code for " + depCode.counter + " measurements");
+		}
 
 		// ........accuracy code check...........
 
@@ -2811,10 +2699,13 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				}
 			}
 		}
-
-		invCode.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				"POSITION_ACCURACY: Invalid code at ", " measurements");
-		depCode.addMessage(validationResult.getWarnings(), "POSITION_ACCURACY: Deprecated code at ", " measurements");
+		
+		if (invCode.counter > 0) {
+			validationResult.addWarning("POSITION_ACCURACY: Invalid code for " + invCode.counter + " measurements");
+		}
+		if (depCode.counter > 0) {
+			validationResult.addWarning("POSITION_ACCURACY: Deprecated code for " + depCode.counter + " measurements");
+		}
 
 		// ........lat/lon/qc checks..............
 
@@ -2841,12 +2732,12 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			}
 		}
 
-		notMissQC.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				"LAT/LON missing: QC is not 9 or ' ' at ", "measurements");
-
-		notMissPos.addMessage(validationResult.getWarnings(), // will be.. formatErrors,
-				"POSITION_QC = 9 or ' ': LAT/LON not missing at ", " measurements");
-
+		if (notMissQC.counter > 0) {
+			validationResult.addWarning("LAT/LON missing: QC is not 9 or ' ' for " + notMissQC.counter + " measurements");
+		}
+		if (notMissPos.counter > 0) {
+			validationResult.addWarning("POSITION_QC = 9 or ' ': LAT/LON not missing for " + notMissPos.counter + " measurements");
+		}
 		log.debug(".....validatePosition: end.....");
 
 		return;
@@ -3105,15 +2996,6 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			for (int i = 0; i < N_TRACKED; i++) {
 				indices1[i] = -1;
 				indices2[i] = -1;
-			}
-		}
-
-		/**
-		 * If the "instance" counter is > 0, add the message to the list of messages
-		 */
-		protected void addMessage(ArrayList<String> list, String str, String... label) {
-			if (counter > 0) {
-				list.add(message(str, label));
 			}
 		}
 
