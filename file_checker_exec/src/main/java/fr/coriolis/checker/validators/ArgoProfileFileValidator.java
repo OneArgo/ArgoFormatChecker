@@ -20,6 +20,7 @@ import ucar.ma2.DataType;
 import ucar.ma2.Index;
 import ucar.ma2.InvalidRangeException;
 import ucar.nc2.Variable;
+import ucar.nc2.Dimension;
 
 /**
  * Extends ArgoDataFile with features specific to an Argo Profile file.
@@ -150,6 +151,17 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 		int nHistory = arFile.getDimensionLength("N_HISTORY");
 		int nParam = arFile.getDimensionLength("N_PARAM");
 		int nLevel = arFile.getDimensionLength("N_LEVELS");
+
+		// =======
+		// CK_0303
+		// =======
+		// Check whether N_HISTORY dimension is positioned as Unlimited.
+		// as per UM and avoir errors when generating multi-cycles profile files.
+		Dimension dim = arFile.findDimension("N_HISTORY");
+		if (!dim.isUnlimited()) {
+			validationResult.addError("Dimension N_HISTORY was not set as UNLIMITED.");
+		}
+
 
 		validateHighlyDesirable(nProf);
 
@@ -991,17 +1003,48 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 		// ..need orgin/shape for 2-dim variables multiple time
 		int[] origin2 = { 0, 0 }; // ..will anchor read to {profNum, level=0}
 		int[] shape2 = { 1, nLevel }; // ..will read {1 profile, nLevel levels}
+		
+		boolean fatalError = false;
+		char mode= ' ';
+		char final_mode = ' ';
+		char md = ' ';
+		int final_nparam = 0 ;
+		int paramNum = 0;
+		String paramOnboardCorrection = "";
 
 		// ...........MAIN LOOP: over each profile in the file.............
 		for (int profNum = 0; profNum < nProf; profNum++) {
 
 			String[] stParam = arFile.readStringArr("STATION_PARAMETERS", profNum);
 
-			boolean fatalError = false;
+			fatalError = false;
+			
+			// check optional PARAMETER_ONBOARD_CORRECTION
+			// =======
+			// CK_0300
+			// =======
+			String[] stParamOnboardCorrection = arFile.readStringArr("PARAMETER_ONBOARD_CORRECTION", profNum);
+			if (stParamOnboardCorrection != null) {
+				for (paramNum = 0; paramNum < nParam; paramNum++) {
+					paramOnboardCorrection = stParamOnboardCorrection[paramNum].trim();
+					if (paramOnboardCorrection != null && !paramOnboardCorrection.isEmpty()) {
+						SkosConcept paramOnboardCorrectionTableEntry = ArgoNVSReferenceTable.PARAMETER_ONBOARD_CORRECTION_TABLE.getConceptMembersByAltLabelMap()
+						.get(paramOnboardCorrection);
+						if (paramOnboardCorrectionTableEntry != null) {
+							if (paramOnboardCorrectionTableEntry.isDeprecated()) {
+								validationResult.addWarning("PARAMETER_ONBOARD_CORRECTION : '" + paramOnboardCorrection + "' Status: " + SkosConcept.DEPRECATED_CONCEPT);
+							}
+						} else {
+							validationResult.addError("PARAMETER_ONBOARD_CORRECTION : '" + paramOnboardCorrection + "' Status: "
+									+ SkosConcept.INVALID_ALTLABEL_MESSAGE + " (not in Reference table 43)");
+						}
+					}
+				}
+			}
 
 			// ................check DATA_MODE.................
 
-			char mode = dMode.charAt(profNum);
+			mode = dMode.charAt(profNum);
 
 			if (log.isDebugEnabled()) {
 				log.debug("...profile #" + profNum);
@@ -1022,11 +1065,11 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 				// ..is included in this file: optional variable
 				log.debug("PARAMETER_DATA_MODE[{}]: '{}'", profNum, param_mode);
 
-				char final_mode = ' ';
-				int final_nparam = -2;
+				final_mode = ' ';
+				final_nparam = -2;
 
-				for (int paramNum = 0; paramNum < nParam; paramNum++) {
-					char md = param_mode.charAt(paramNum);
+				for (paramNum = 0; paramNum < nParam; paramNum++) {
+					md = param_mode.charAt(paramNum);
 
 					// =======
 					// CK_0170
