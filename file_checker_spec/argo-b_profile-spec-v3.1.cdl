@@ -5,7 +5,7 @@ netcdf argo-profile-v3.1-spec {
 //@ HANDBOOK_VERSION = "1.2"
 //@ REFERENCE_DATE_TIME = "19500101000000"
 //@ $Revision: 1196 $
-//@ $Date: 2020-11-13 16:03:00 +0000 (Fri, 13 Nov 2020) $
+//@ $Date: 2026-10-26 10:29:00 +0000 (Mon, 26 Oct 2026) $
 
 // global attributes:
                 :title = "Argo float vertical profile" ;
@@ -19,21 +19,21 @@ netcdf argo-profile-v3.1-spec {
 
 dimensions:
 	DATE_TIME = 14;
-        STRING1024 = 1024;
-	STRING256 = 256; 
-	STRING64   =  64; 
-	STRING32   =  32;
-	STRING16   =  16;
-	STRING8     =   8;
-	STRING4     =   4;
-	STRING2     =   2;
+	STRING1024 = 1024;
+	STRING256  =  256;
+	STRING64   =   64;
+	STRING32   =   32;
+	STRING16   =   16;
+	STRING8    =    8;
+	STRING4    =    4;
+	STRING2    =    2;
 	N_PROF = _unspecified_;
 	N_PARAM = _unspecified_;
 	N_LEVELS = _unspecified_;
 	N_CALIB = _unspecified_;
-        N_VALUES\d+ = _extra_;
+	N_VALUES\d+ = _extra_;
 	N_HISTORY = UNLIMITED;
-	
+
 variables:
 //  General information on the profile file.
 	char DATA_TYPE(STRING32);
@@ -73,6 +73,10 @@ variables:
 		STATION_PARAMETERS:long_name = "List of available parameters for the station";
 		STATION_PARAMETERS:conventions = "Argo reference table 3";
 		STATION_PARAMETERS:_FillValue = " ";
+	char PARAMETER_ONBOARD_CORRECTION(N_PROF, N_PARAM, STRING256);
+		PARAMETER_ONBOARD_CORRECTION:long_name = "Onboard correction that has been applied to this parameter";
+		PARAMETER_ONBOARD_CORRECTION:conventions = "Argo reference table 43";
+		PARAMETER_ONBOARD_CORRECTION:_FillValue = " ";
 	int CYCLE_NUMBER(N_PROF);
 		CYCLE_NUMBER:long_name = "Float cycle number";
 		CYCLE_NUMBER:conventions = "0...N, 0 : launch cycle (if exists), 1 : first complete cycle";
@@ -152,24 +156,23 @@ variables:
 	char POSITIONING_SYSTEM(N_PROF, STRING8);
 		POSITIONING_SYSTEM:long_name = "Positioning system";
 		POSITIONING_SYSTEM:_FillValue = " ";
-        float POSITION_ERROR_REPORTED(N_PROF);
-                POSITION_ERROR_REPORTED:long_name = "Position error reported by the positioning system";
-                POSITION_ERROR_REPORTED:units = "meters";
-                POSITION_ERROR_REPORTED:_FillValue = 99999.f;
-        float POSITION_ERROR_ESTIMATED(N_PROF);
-                POSITION_ERROR_ESTIMATED:long_name = "Position error determined by real-time or delayed-mode process";
-                POSITION_ERROR_ESTIMATED:units = "meters";
-                POSITION_ERROR_ESTIMATED:_FillValue = 99999.f;
-        char POSITION_ERROR_ESTIMATED_COMMENT(N_PROF, STRING1024);
-                POSITION_ERROR_ESTIMATED_COMMENT:long_name = "Comment on the method used to determine POSITION_ERROR_ESTIMATED";
-                POSITION_ERROR_ESTIMATED_COMMENT:_FillValue = " ";
+	float POSITION_ERROR_REPORTED(N_PROF);
+		POSITION_ERROR_REPORTED:long_name = "Position error reported by the positioning system";
+		POSITION_ERROR_REPORTED:units = "meters";
+		POSITION_ERROR_REPORTED:_FillValue = 99999.f;
+	float POSITION_ERROR_ESTIMATED(N_PROF);
+		POSITION_ERROR_ESTIMATED:long_name = "Position error determined by real-time or delayed-mode process";
+		POSITION_ERROR_ESTIMATED:units = "meters";
+		POSITION_ERROR_ESTIMATED:_FillValue = 99999.f;
+	char POSITION_ERROR_ESTIMATED_COMMENT(N_PROF, STRING1024);
+		POSITION_ERROR_ESTIMATED_COMMENT:long_name = "Comment on the method used to determine POSITION_ERROR_ESTIMATED";
+		POSITION_ERROR_ESTIMATED_COMMENT:_FillValue = " ";
 	char VERTICAL_SAMPLING_SCHEME (N_PROF, STRING256);
 		VERTICAL_SAMPLING_SCHEME:long_name = "Vertical sampling scheme";
 		VERTICAL_SAMPLING_SCHEME:conventions = "Argo reference table 16";
 		VERTICAL_SAMPLING_SCHEME:_FillValue = " ";
 	int CONFIG_MISSION_NUMBER (N_PROF); 
-//		CONFIG_MISSION_NUMBER:long_name = "Float\'s mission number for each profile"; 
-  	 	CONFIG_MISSION_NUMBER:long_name = "Unique number denoting the missions performed by the float";
+		CONFIG_MISSION_NUMBER:long_name = "Unique number denoting the missions performed by the float";
 		CONFIG_MISSION_NUMBER:conventions = "1...N, 1 : first complete mission"; 
 		CONFIG_MISSION_NUMBER:_FillValue = 99999;
 	char PARAMETER_DATA_MODE(N_PROF, N_PARAM);

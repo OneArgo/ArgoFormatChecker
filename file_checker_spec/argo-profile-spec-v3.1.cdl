@@ -5,7 +5,7 @@ netcdf argo-profile-v3.1-spec {
 //@ HANDBOOK_VERSION = "1.2"
 //@ REFERENCE_DATE_TIME = "19500101000000"
 //@ $Revision: 1225 $
-//@ $Date: 2021-03-02 20:50:37 +0000 (Tue, 02 Mar 2021) $
+//@ $Date: 2026-10-26 10:29:00 +0000 (Mon, 26 Oct 2026) $
 
 // global attributes:
                 :title = "Argo float vertical profile" ;
@@ -19,20 +19,20 @@ netcdf argo-profile-v3.1-spec {
 
 dimensions:
 	DATE_TIME = 14;
-        STRING1024 = 1024;
-	STRING256 = 256; 
-	STRING64   =  64; 
-	STRING32   =  32;
-	STRING16   =  16;
-	STRING8     =   8;
-	STRING4     =   4;
-	STRING2     =   2;
+	STRING1024 = 1024;
+	STRING256  =  256;
+	STRING64   =   64;
+	STRING32   =   32;
+	STRING16   =   16;
+	STRING8    =    8;
+	STRING4    =    4;
+	STRING2    =    2;
 	N_PROF = _unspecified_;
 	N_PARAM = _unspecified_;
 	N_LEVELS = _unspecified_;
 	N_CALIB = _unspecified_;
 	N_HISTORY = UNLIMITED;
-	
+
 variables:
 //  General information on the profile file.
 	char DATA_TYPE(STRING16);
@@ -72,6 +72,10 @@ variables:
 		STATION_PARAMETERS:long_name = "List of available parameters for the station";
 		STATION_PARAMETERS:conventions = "Argo reference table 3";
 		STATION_PARAMETERS:_FillValue = " ";
+	char PARAMETER_ONBOARD_CORRECTION(N_PROF, N_PARAM, STRING256);
+		PARAMETER_ONBOARD_CORRECTION:long_name = "Onboard correction that has been applied to this parameter";
+		PARAMETER_ONBOARD_CORRECTION:conventions = "Argo reference table 43";
+		PARAMETER_ONBOARD_CORRECTION:_FillValue = " ";
 	int CYCLE_NUMBER(N_PROF);
 		CYCLE_NUMBER:long_name = "Float cycle number";
 		CYCLE_NUMBER:conventions = "0...N, 0 : launch cycle (if exists), 1 : first complete cycle";
