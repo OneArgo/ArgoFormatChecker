@@ -1178,7 +1178,7 @@ public class ArgoFileSpecification {
 		}
 		
 		// get tech param names for regular expression entries
-		for (StringtechParamName : ConfigTech.getAllPossibleParamNames(ConfigTech.getTechParamRegex())) {
+		for (String techParamName : ConfigTech.getAllPossibleParamNames(ConfigTech.getTechParamRegex())) {
 			techTSParamlist=buildParamListForDuplicatePhysicalParameters(techParamName,nbMaxDuplicate);
 			for (i = 1; i<=nbMaxDuplicate; i++){
 				createAndAddToGroupOptionnalTechParamVariable(techParamName);
