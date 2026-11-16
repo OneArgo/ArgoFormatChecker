@@ -23,7 +23,7 @@ public final class ArgoNVSReferenceTable {
 		MEASUREMENT_CODE_ID("MEASUREMENT_CODE_ID", "R15"), TECHNICAL_PARAMETER_NAME("TECHNICAL_PARAMETER_NAME", "R14"),
 		CONFIG_PARAMETER_NAME("CONFIG_PARAMETER_NAME", "R18"), PARAMETER("PARAMETER", "R03"),
 		PROGRAM_NAME("PROGRAM_NAME", "R41"), BATTERY_MAKER("BATTERY_MAKER", "R33"), BATTERY_TYPE("BATTERY_TYPE", "R34"),
-		BATTERY_SIZE("BATTERY_SIZE", "R35"), PI_NAME("PI_NAME", "R40");
+		BATTERY_SIZE("BATTERY_SIZE", "R35"), PI_NAME("PI_NAME", "R40"), PARAMETER_ONBOARD_CORRECTION("PARAMETER_ONBOARD_CORRECTION", "R43");
 
 		public final String name;
 		public final String code;
@@ -76,6 +76,7 @@ public final class ArgoNVSReferenceTable {
 	private SkosCollection BATTERY_TYPE_TABLE;
 	private SkosCollection BATTERY_SIZE_TABLE;
 	private SkosCollection PI_NAME_TABLE;
+	private SkosCollection PARAMETER_ONBOARD_CORRECTION_TABLE;
 
   public SkosCollection getDATA_TYPE_TABLE() {
     return DATA_TYPE_TABLE;
@@ -180,6 +181,10 @@ public final class ArgoNVSReferenceTable {
   public SkosCollection getPI_NAME_TABLE() {
     return PI_NAME_TABLE;
   }
+  
+  public SkosCollection getPARAMETER_ONBOARD_CORRECTION_TABLE() {
+    return PARAMETER_ONBOARD_CORRECTION_TABLE;
+  }
 
   // ====
 	// INIT
@@ -283,6 +288,7 @@ public final class ArgoNVSReferenceTable {
 		BATTERY_TYPE_TABLE = nvsReferenceTables.get(RELEVANT_TABLES.BATTERY_TYPE);
 		BATTERY_SIZE_TABLE = nvsReferenceTables.get(RELEVANT_TABLES.BATTERY_SIZE);
 		PI_NAME_TABLE = nvsReferenceTables.get(RELEVANT_TABLES.PI_NAME);
+		PARAMETER_ONBOARD_CORRECTION_TABLE = nvsReferenceTables.get(RELEVANT_TABLES.PARAMETER_ONBOARD_CORRECTION);
 	}
 
 }
