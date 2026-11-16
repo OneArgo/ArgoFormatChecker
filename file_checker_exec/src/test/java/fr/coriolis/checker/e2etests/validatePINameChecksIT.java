@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-@DisplayName("Check PROGRAM_NAME against reference table")
+@DisplayName("Check PI_NAME against reference table")
 class validatePINameChecksIT {
 
 	private final String TEST_DIR_NAME = "TEST_ALL_0006";
