@@ -1167,11 +1167,10 @@ public class ArgoFileSpecification {
 		 */
 		int nbMaxDuplicate=4;
 		int i=0;
-		String techParamName="";
 		String[] techTSParamlist = new String[nbMaxDuplicate];
 		
 		// get tech param names with no regular expression
-		for (techParamName : ConfigTech.getTechParamList()) {
+		for (String techParamName : ConfigTech.getTechParamList()) {
 			techTSParamlist=buildParamListForDuplicatePhysicalParameters(techParamName,nbMaxDuplicate);
 			for (i = 0; i<nbMaxDuplicate; i++){
 				createAndAddToGroupOptionnalTechParamVariable(techTSParamlist[i]);
@@ -1179,7 +1178,7 @@ public class ArgoFileSpecification {
 		}
 		
 		// get tech param names for regular expression entries
-		for (techParamName : ConfigTech.getAllPossibleParamNames(ConfigTech.getTechParamRegex())) {
+		for (StringtechParamName : ConfigTech.getAllPossibleParamNames(ConfigTech.getTechParamRegex())) {
 			techTSParamlist=buildParamListForDuplicatePhysicalParameters(techParamName,nbMaxDuplicate);
 			for (i = 1; i<=nbMaxDuplicate; i++){
 				createAndAddToGroupOptionnalTechParamVariable(techParamName);
