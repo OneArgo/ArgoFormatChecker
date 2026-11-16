@@ -1028,7 +1028,7 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 				for (paramNum = 0; paramNum < nParam; paramNum++) {
 					paramOnboardCorrection = stParamOnboardCorrection[paramNum].trim();
 					if (paramOnboardCorrection != null && !paramOnboardCorrection.isEmpty()) {
-						SkosConcept paramOnboardCorrectionTableEntry = ArgoNVSReferenceTable.PARAMETER_ONBOARD_CORRECTION_TABLE.getConceptMembersByAltLabelMap()
+						SkosConcept paramOnboardCorrectionTableEntry = argoNVSReferenceTable.getPARAMETER_ONBOARD_CORRECTION_TABLE().getConceptMembersByAltLabelMap()
 						.get(paramOnboardCorrection);
 						if (paramOnboardCorrectionTableEntry != null) {
 							if (paramOnboardCorrectionTableEntry.isDeprecated()) {
@@ -1160,7 +1160,7 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 			int nParamUsed = 0; // ..number of PARAMs used for this profile
 			StringBuilder paramList = new StringBuilder();
 
-			for (int paramNum = 0; paramNum < nParam; paramNum++) {
+			for (paramNum = 0; paramNum < nParam; paramNum++) {
 				// ..get the PARAM name[profNum,paramNum]
 				String param = stParam[paramNum].trim();
 				if (log.isDebugEnabled()) {
@@ -1226,7 +1226,7 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 						log.debug("mode set from DATA_MODE (no PARAM_DATA_MODE): '{}'", mode);
 
 					} else {
-						char md = param_mode.charAt(paramNum);
+						md = param_mode.charAt(paramNum);
 						if (md == ' ') {
 							pDMode.put(param, Character.valueOf(mode));
 							log.debug("mode set from DATA_MODE (PARAM_DATA_MODE blank): '{}'", mode);
