@@ -429,7 +429,10 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 	private boolean checkSpecialTechParamVarAttributeValue(Variable dataVar, String varName, Attribute dataAttr,
 			String attrName, ArgoAttribute specAttr, ArgoAttribute.AttrHandling specialHandling) {
 		boolean result = true;
-		if (arFile.getFileSpec().getConfigTech() != null && arFile.getFileSpec().getConfigTech().findTechParam(varName) != null) {
+		
+		// Handle duplicates
+		String varName_clear = varName.replaceAll("_(\\d)$", "");
+		if (arFile.getFileSpec().getConfigTech() != null && arFile.getFileSpec().getConfigTech().findTechParam(varName_clear) != null) {
 			// this variable is TECH_PARAM variable, check its attribut with list of units
 			// and long_name.
 			// dataAtt type already check in checkVarAttributeValue
@@ -445,7 +448,7 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 			if (attrName.equals("long_name")) {
 				// TO DO : UNCOMMENT the following when UM3.45 is published to activate
 				// long_name check with rule <paramName>_<unit> (ADMT26 approved)
-//				result = checkTechParamLongNameAttribute(dataVar, varName, attrName, dataAttrValue);
+				result = checkTechParamLongNameAttribute(dataVar, varName, attrName, dataAttrValue);
 			}
 
 		}
@@ -460,9 +463,7 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 		if (!arFile.getFileSpec().getConfigTech().isConfigTechUnit(dataAttrValue)
 				&& !arFile.getFileSpec().getConfigTech().isDeprecatedConfigTechUnit(dataAttrValue)) {
 			// units not found in reference table !
-			validationResult.addError("attribute: " + varName + ":" + attrName + ": Definitions differ "
-					+ "\n\tSpecification = See argo-tech_units-spec units list" + "\n\tData File     = '"
-					+ dataAttrValue + "'");
+			validationResult.addError(varName + " " + attrName + " attribute: '" + dataAttrValue + "' not in argo-tech_units-spec units list");
 			return false;
 
 		}
@@ -476,12 +477,10 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 		Attribute unitAttribute = dataVar.findAttribute("units");
 		String unitsValue = unitAttribute.getStringValue();
 		// Build expected long_name
-		String expectedLonName = varName + "_" + unitsValue;
+		String expectedLonName = varName.replaceAll("_(\\d)$", "") + "_" + unitsValue;
 		if (!dataAttrValue.equals(expectedLonName)) {
 			// long_name wrong !
-			validationResult.addError("attribute: " + varName + ":" + attrName + ": Definitions differ "
-					+ "\n\tSpecification : long_name = <TECH_PARAM>_<units> : " + expectedLonName
-					+ "\n\tData File     = '" + dataAttrValue + "'");
+			validationResult.addWarning(varName + " invalid " + attrName + " attribute: '" + expectedLonName + "' expected but '" + dataAttrValue + "' found"); 
 			return false;
 		}
 
