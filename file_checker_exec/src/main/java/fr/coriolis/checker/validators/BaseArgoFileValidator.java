@@ -243,9 +243,9 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 				continue;
 			}
 
-			// ===========
-			// CK_0022 1/2
-			// ===========
+			// =========
+			// CK_0022.1
+			// =========
 			// ..check if the spec attribute is label "NOT_ALLOWED" error
 			ArgoAttribute.AttrHandling specialHandling = specAttr.getHandling();
 			if (!checkAttributNotAllowed(varName, attrName, specialHandling)) {
@@ -457,9 +457,9 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 	}
 
 	private boolean checkTechParamUnitsAttribute(String varName, String attrName, String dataAttrValue) {
-		// ===========
-		// CK_0095 2/2
-		// ===========
+		// =========
+		// CK_0095.2
+		// =========
 		if (!arFile.getFileSpec().getConfigTech().isConfigTechUnit(dataAttrValue)
 				&& !arFile.getFileSpec().getConfigTech().isDeprecatedConfigTechUnit(dataAttrValue)) {
 			// units not found in reference table !
@@ -939,9 +939,10 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 		ArgoVariable specVar = arFile.getFileSpec().getVariable(name);
 
 		if (specVar == null) {
-			// =====================
-			// CK_0010 & CK_0072 1/2
-			// =====================
+			// =========
+			// CK_0010
+			// CK_0072.1
+			// =========
 			// ..data file variable is not in the specification
 			validationResult.addError("variable: " + name + ": not defined in specification '"
 					+ arFile.getFileSpec().getSpecName() + "'");
@@ -1028,9 +1029,9 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 	}
 
 	private void handleExtraDimension(Dimension dataDim, String dimName) {
-		// ============
-		// CK_0008 3/3
-		// ============
+		// =========
+		// CK_0008.3
+		// =========
 		ArgoDimension specDim;
 		specDim = arFile.getFileSpec().addExtraDimension(dimName, dataDim.getLength());
 
@@ -1207,17 +1208,17 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 		String str = arFile.readString(name).trim();
 		log.debug("{}: '{}'", name, str);
 		if (dac != null) {
-			// =======
-			// CK_0039
-			// =======
+			// =========
+			// CK_0039.2
+			// =========
 			if (!ArgoReferenceTable.DacCenterCodes.get(dac).contains(str)) {
 				validationResult.addError("DATA_CENTRE: '" + str + "': Invalid for DAC " + dac);
 			}
 
 		} else { // ..incoming DAC not set
-			// =======
-			// CK_0038
-			// =======
+			// =========
+			// CK_0038.2
+			// =========
 			if (!ArgoReferenceTable.DacCenterCodes.containsValue(str)) {
 				validationResult.addError("DATA_CENTRE: '" + str + "': Invalid (for all DACs)");
 			}

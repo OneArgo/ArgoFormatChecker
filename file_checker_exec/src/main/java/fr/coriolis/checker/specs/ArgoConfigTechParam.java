@@ -680,7 +680,7 @@ public class ArgoConfigTechParam {
 	 */
 	public void parseTechParamFile() throws IOException {
 		// ===========
-		// CK_0093 1/2
+		// CK_0093.1
 		// ===========
 		log.debug(".....parseTechParamFile: start.....");
 
@@ -1001,9 +1001,9 @@ public class ArgoConfigTechParam {
 	 */
 	private void parseUnitFile(boolean useInternal, Path specDir) throws IOException {
 		log.debug(".....parseConfigTechUnitFile: start.....");
-		// ===========
-		// CK_0095 1/2
-		// ===========
+		// =========
+		// CK_0095.1
+		// =========
 		String[] fileNames = { unitFileName, unitFileName + ".deprecated" };
 		LinkedHashMap<String, ConfigTechValueType> list;
 

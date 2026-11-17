@@ -651,9 +651,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 
 		// ..LAUNCH_DATE --> checked elsewhere
 
-		// =======
-		// CK_0108
-		// =======
+		// =========
+		// CK_0108.1
+		// =========
 		name = "LAUNCH_LATITUDE"; // ..on the earth
 		dVal = arFile.readDouble(name);
 		log.debug("{}: {}", name, dVal);
@@ -662,9 +662,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			validationResult.addError(name + ": " + dVal + ": Invalid");
 		}
 
-		// =======
-		// CK_0109
-		// =======
+		// =========
+		// CK_0109.1
+		// =========
 		name = "LAUNCH_LONGITUDE"; // ..on the earth
 		dVal = arFile.readDouble(name);
 		log.debug("{}: {}", name, dVal);
@@ -1001,7 +1001,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 
 			// ..check SENSOR
 			// =================
-			// CK_0134 & CK_0135
+			// CK_0134
+			// CK_0135
 			// =================
 			String snsr = sensor[n].trim();
 			String normalizedSensorName = normalizeSensorName(snsr);
@@ -1010,7 +1011,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 
 			// ..check SENSOR_MAKER
 			// =================
-			// CK_0136 & CK_0137
+			// CK_0136
+			// CK_0137
 			// =================
 			String snsrMaker = sensorMaker[n].trim();
 			boolean smkrValid = checkParameterValueAgainstRefTable(sensorMakerName + "[" + (n + 1) + "]", snsrMaker,
@@ -1019,7 +1021,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 
 			// ..check SENSOR_MODEL
 			// =================
-			// CK_0138 & CK_0139
+			// CK_0138 
+			// CK_0139
 			// =================
 			String snsrModel = sensorModel[n].trim();
 			boolean mdlValid = checkParameterValueAgainstRefTable(sensorModelName + "[" + (n + 1) + "]", snsrModel,
@@ -1080,9 +1083,10 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 					"SENSOR variable contains duplicate values: [" + String.join(", ", duplicateSensors) + "]");
 		}
 		
-		// ================
-		// CK_0301 & CK_302
-		// ================
+		// =========
+		// CK_0301.1
+		// CK_0302.1
+		// =========
 
 		// First, determine whether the sensor_model is in the list
 		// the code accounts for multi-headed floats
@@ -1119,6 +1123,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			String[] paramSnsr=arFile.readStringArr("PARAMETER_SENSOR");
 			String[] paramName=arFile.readStringArr("PARAMETER");
 			
+			// =========
+			// CK_0301.2
+			// =========
 			// Pressure compensation coefficient (Cpcor) check initialisation
 			String pCalCoefName="PREDEPLOYMENT_CALIB_COEFFICIENT";
 			String[] paramCoefVar = arFile.readStringArr(pCalCoefName);
@@ -1127,6 +1134,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			Pattern pattern_cpcor_val1 = Pattern.compile("(.*?)(CPCOR( )?=( )?-9.57e-08)(.*?)"); // exact syntax to consolidate
 			Pattern pattern_cpcor_val2 = Pattern.compile("(.*?)(CPCOR( )?=( )?-11.7e-08)(.*?)"); // exact syntax to consolidate
 			
+			// =========
+			// CK_0302.2
+			// =========
 			// Calibration date check initialisation
 			String pCalDateName="PREDEPLOYMENT_CALIB_DATE";
 			String[] pCalDateVar = arFile.readStringArr(pCalDateName);
@@ -1165,6 +1175,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 					m = patternPSAL.matcher(strParamName);
 					if (strParamSnsr.equals(snsr) && m.matches()) {
 						
+						// =========
+						// CK_0301.3
+						// =========
 						// Pressure compensation coefficient (Cpcor) check
 						strParamCoef = paramCoefVar[n].trim();
 						m1 = pattern_cpcor_val1.matcher(strParamCoef);
@@ -1173,6 +1186,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 							validationResult.addError(pCalCoefName + "[" + (n + 1) + "]: does not contain at least " + cpcor_val1 + " or " + cpcor_val2 + " for " + snsr + " - " + snsrModel);
 						}
 						
+						// =========
+						// CK_0302.3
+						// =========
 						// Calibration date check
 						strDateCalib1=pCalDateVar[n].trim();
 						strDateCalib=strDateCalib1;

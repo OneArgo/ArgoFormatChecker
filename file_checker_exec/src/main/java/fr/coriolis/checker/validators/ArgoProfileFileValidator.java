@@ -222,13 +222,27 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 
 		// ..read other times
 
+		// ... read dates and associated QC
 		double[] juld = arFile.readDoubleArr("JULD");
-		String juld_qc = arFile.readString("JULD_QC", true); // ..true -> return NULLs if present
 		double[] juld_loc = arFile.readDoubleArr("JULD_LOCATION");
+		String str1 = arFile.readString("JULD_QC", true); // ..true -> include any NULLs
+		char[] juld_qc = new char[nProf];
+		for (int n = 0; n < nProf; n++) {
+			juld_qc[n] = str1.charAt(n);
+		}
 //		String creation = arFile.readString("DATE_CREATION");
 //		String update = arFile.readString("DATE_UPDATE");
 		Date fileTime = new Date(arFile.getFile().lastModified());
 		long fileSec = fileTime.getTime();
+		
+		// ... read positions and associated QC
+		double lat[] = arFile.readDoubleArr("LATITUDE");
+		double lon[] = arFile.readDoubleArr("LONGITUDE");
+		String str2 = arFile.readString("POSITION_QC", true); // ..true -> include any NULLs
+		char[] pos_qc = new char[nProf];
+		for (int n = 0; n < nProf; n++) {
+			pos_qc[n] = str2.charAt(n);
+		}
 
 		if (log.isDebugEnabled()) {
 			log.debug("earliestDate:  " + ArgoDate.format(earliestDate));
@@ -244,7 +258,7 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 		// String posQC = readString("POSITION_QC");
 		for (int n = 0; n < nProf; n++) {
 			// ..all of the JULD checks must be contingent on JULD_QC
-			char qc = juld_qc.charAt(n);
+			char qc = juld_qc[n];
 			int qc_index = goodJuldQC.indexOf(qc);
 
 			if (qc_index >= 0) {
@@ -310,12 +324,8 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 					// ..if this is missing, position better be missing
 					// ..this is very rare -- spend the overhead to do it
 					// .. here each time
-					double lat = arFile.readDouble("LATITUDE", n);
-					double lon = arFile.readDouble("LONGITUDE", n);
-
-					// if ((posQC.charAt(n) == '1' || posQC.charAt(n) == '2') &&
-					// (lat < 99990.d || lon < 99990.d)) {
-					if (lat < 99990.d || lon < 99990.d) {
+					
+					if (lat[n] < 99990.d || lon[n] < 99990.d) {
 						validationResult.addError("JULD_LOCATION[" + (n + 1) + "]: Missing when "
 								+ "LATITUDE and/or LONGITUDE are not missing.");
 					}
@@ -325,6 +335,23 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 				log.debug("JULD[{}]: {}. qc = {}. checks skipped", n, juld[n], qc);
 			} // ..end if (qc_index >= 0) ---> position is "good"
 		} // ..end per-profile date checks
+		
+		
+		// ............check per-profile position.............
+		for (int n = 0; n < nProf; n++) {
+			// =========
+			// CK_0108.3
+			// =========
+			if ((pos_qc[n] == '1' || pos_qc[n] == '2' || pos_qc[n] == '5' || pos_qc[n] == '8') && (lat[n] < -90.d || lat[n] > 90.d)){
+				validationResult.addWarning("LATITUDE[" + (n + 1) + "]: not within [-90, 90] but with QC in 1,2,5,8");
+			}
+			// =========
+			// CK_0109.3
+			// =========
+			if ((pos_qc[n] == '1' || pos_qc[n] == '2' || pos_qc[n] == '5' || pos_qc[n] == '8') && (lon[n] < -180.d || lon[n] > 180.d)){
+				validationResult.addWarning("LONGITUDE[" + (n + 1) + "]: not within [-180, 180] but with QC in 1,2,5,8");
+			}
+		}
 
 		// ...................history date checks...................
 		// ..if set, after DATE_CREATION, before DATE_UPDATE
@@ -804,18 +831,18 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 
 			log.debug("DATA_CENTRE[{}]: '{}'   DAC: '{}'", n, dc[n], dac);
 			if (dac != null) {
-				// =======
-				// CK_0039
-				// =======
+				// =========
+				// CK_0039.1
+				// =========
 				if (!ArgoReferenceTable.DacCenterCodes.get(dac).contains(dc[n].trim())) {
 					validationResult
 							.addError("DATA_CENTRE[" + (n + 1) + "]: '" + dc[n] + "': Invalid for DAC '" + dac + "'");
 				}
 
 			} else { // ..incoming DAC not set
-				// =======
-				// CK_0038
-				// =======
+				// =========
+				// CK_0038.1
+				// =========
 				if (!ArgoReferenceTable.DacCenterCodes.containsValue(dc[n].trim())) {
 					validationResult.addError("DATA_CENTRE[" + (n + 1) + "]: '" + dc[n] + "': Invalid (for all DACs)");
 				}
@@ -829,9 +856,11 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 				validationResult.addError("WMO_INST_TYPE[" + (n + 1) + "]: Not set");
 			} else {
 				try {
-					// ===========================
-					// CK_0089 & CK_0090 & CK_0091
-					// ===========================
+					// =======
+					// CK_0089
+					// CK_0090
+					// CK_0091
+					// =======
 					int N = Integer.valueOf(s);
 					tableEntry = argoNVSReferenceTable.getARGO_WMO_INST_TYPE_TABLE().getConceptMembersByAltLabelMap().get(s);
 					if (tableEntry != null) {
@@ -1110,9 +1139,10 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 					}
 				} // ..end for (paramNum)
 
-				// =================
-				// CK_0171 & CK_0172
-				// =================
+				// =======
+				// CK_0171
+				// CK_0172
+				// =======
 				// ..check for conformity of DATA_MODE and PARAMETER_DATA_MODE
 				if (final_mode == ' ') {
 					// ..all param_data_mode = ' '. data_mode better be 'R'
@@ -1636,9 +1666,10 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 			for (int k = 0; k < prm.length; k++) {
 				// if (! ArgoDataFile.is_99_999_FillValue(prm[k]) && k > maxLevelUsed)
 				// maxLevelUsed = k;
-				// =================
-				// CK_0064 & CK_0065
-				// =================
+				// =======
+				// CK_0064
+				// CK_0065
+				// =======
 				if (Float.isNaN(prm[k])) {
 					nan++;
 				}
@@ -2019,9 +2050,10 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 					 */
 
 					for (int k = 0; k < prm_adj.length; k++) {
-						// =================
-						// CK_0187 & CK_0188
-						// =================
+						// =======
+						// CK_0187
+						// CK_0188
+						// =======
 						if (Float.isNaN(prm_adj[k])) {
 							nan++;
 						}
@@ -2058,9 +2090,10 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 							}
 						}
 
-						// =================
-						// CK_0078 & CK_0079
-						// =================
+						// =======
+						// CK_0078
+						// CK_0079
+						// =======
 						// ..check special case of adj_qc = ' '
 						if (prm_qc[k] == ' ' || prm_adj_qc[k] == ' ') {
 							// ..one is missing, both must be
@@ -2127,17 +2160,19 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 								} else {
 									// ..param_adj is NOT missing
 
-									// =================
-									// CK_0084 & CK_0085
-									// =================
+									// =======
+									// CK_0084
+									// CK_0085
+									// =======
 									if ((prm_adj_qc[k] == '4' && mode == 'D') || prm_adj_qc[k] == '9') {
 										missNot++;
 
 									} else {
 										if (mode == 'D') {
-											// =====================
-											// CK_0086 & CK_0087 2/2
-											// =====================
+											// =========
+											// CK_0086
+											// CK_0087.2
+											// =========
 											if (is_99_999_FillValue(prm_adj_err[k])) {
 												errMiss++;
 											}
@@ -2299,7 +2334,7 @@ public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 
 			} else {
 				// =======
-				// CK_190
+				// CK_0190
 				// =======
 				if (tableEntry != null && tableEntry.isDeprecated()) {
 					validationResult.addWarning("PROFILE_" + param + "_QC[" + (profNum + 1) + "]: '" + profQC + "': "

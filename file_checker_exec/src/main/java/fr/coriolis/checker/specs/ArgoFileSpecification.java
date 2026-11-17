@@ -726,7 +726,7 @@ public class ArgoFileSpecification {
 	 */
 	public ArgoDimension addExtraDimension(String name, int length) {
 		// ===========
-		// CK_0008 2/3
+		// CK_0008.2
 		// ===========
 		ArgoDimension aDim = dimHash.get(name);
 
@@ -1152,9 +1152,9 @@ public class ArgoFileSpecification {
 	 * variables contained in the groupe(if exists) "TECH_TIMESERIES".
 	 */
 	private void addOptionnalTechParamVariables() {
-		// ================
-		// CK_0093 2/2
-		// ================
+		// =========
+		// CK_0093.2
+		// =========
 		// get tech param names (without unit)
 		
 		/*
@@ -1381,9 +1381,9 @@ public class ArgoFileSpecification {
 		m = pDimPattern.matcher(line);
 
 		if (m.matches()) {
-			// ===========
-			// CK_0008 1/3
-			// ===========
+			// =========
+			// CK_0008.1
+			// =========
 			Pattern pattern = null;
 			name = m.group(1);
 
@@ -2009,9 +2009,9 @@ public class ArgoFileSpecification {
 			ArgoDimension[] dimPQc, ArgoDimension[] dimParam, AuxilliarySettings auxilliarySettings, boolean isCoreProf,
 			boolean isBioProf, boolean isOldCoreTraj, boolean isOldBioTraj, boolean isTraj, boolean isPost3_0)
 			throws IOException {
-		// ===========
-		// CK_0072 2/2
-		// ===========
+		// =========
+		// CK_0072.2
+		// =========
 		for (SkosConcept physParamEntry : argoNVSReferenceTable.getPARAMETER_TABLE().getConceptMembersByAltLabelMap()
 				.values()) {
 
@@ -2037,9 +2037,9 @@ public class ArgoFileSpecification {
 				String prmCategory = getPropertyValueFromSpec(prm, physParamProperties, "category");
 
 				// deal with empty or "-" attributes (only for >3.0 version)
-				// ===========
-				// CK_0022 2/2
-				// ===========
+				// =========
+				// CK_0022.2
+				// =========
 //				if (isPost3_0) { // 2026: cannot do the distinction with the use of NVS table
 				prmSName = replaceAttributeIfNotAllowed(prmSName);
 				prmVmin = replaceAttributeIfNotAllowed(prmVmin);
