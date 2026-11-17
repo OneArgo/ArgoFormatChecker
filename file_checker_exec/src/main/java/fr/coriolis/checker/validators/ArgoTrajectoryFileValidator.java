@@ -102,7 +102,6 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 		}
 
 		// ............Determine number of profiles............
-
 		int nCycle = arFile.getDimensionLength("N_CYCLE");
 		int nHistory = arFile.getDimensionLength("N_HISTORY");
 		int nMeasure = arFile.getDimensionLength("N_MEASUREMENT");
@@ -116,57 +115,49 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			log.debug("N_MEASUREMENT: {}", nMeasure);
 			log.debug("N_PARAM:       {}", nParam);
 		}
-
+		
+		// ....validate the metaData part ....
 		pass = validateMetaData(arFile.getValidatedDac());
 		if (!pass) {
 			return true;
 		}
-
+		
+		// ....validate Dates ....
 		validateDates(nParam, nHistory);
-
+		
+		// ....validate the trajectory parameters ....
 		ArrayList<String> paramList = validateTrajectoryParameters(nParam);
-
+		
+		// ....validate the data modes ....
 		char[] mode_nCycle = new char[nCycle];
 		char overallDM = validateDataMode(mode_nCycle);
-
+		
 		// ....validate the CYCLE_NUMBER / CYCLE_NUMBER_INDEX variable groups....
 		// ..these are too important to all the other checks. If fail, checking is
 		// halted
-
 		HashMap<Integer, Integer> CycNumIndex_cycle2index = new HashMap<Integer, Integer>(200);
-
 		char[] mode_nMeasure = new char[nMeasure];
-
 		pass = validateCycleNumber(nMeasure, nCycle, overallDM, mode_nCycle, CycNumIndex_cycle2index, mode_nMeasure);
-
+		
 		if (!pass) {
-			// ..the mapping from cyc_num to cyc_num_index is too important to continue w/o
-			// will be.. validationResult.addError("CYCLE_NUMBER errors exist. Remaining
-			// checks
-			// skipped");
 			validationResult.addWarning("CYCLE_NUMBER errors exist. Remaining checks skipped");
 			return true;
 		}
 
 		// .....validate the measurement_code and JULD[N_MEASUREMENT] variables....
 		// ..sends back a bunch of info for later checks
-
 		Final_NMeasurement_Variables[] finalNMVars = new Final_NMeasurement_Variables[nMeasure];
-
 		pass = validateMC_and_JULD(nMeasure, mode_nMeasure, finalNMVars);
-
+		
 		// .....validate the JULD_*[N_CYCLE] variables.......
-
 		validateNCycleJuld(nMeasure, nCycle, CycNumIndex_cycle2index, finalNMVars);
-
-		// ......validate the rest of the stuff.......
-
+		
+		// ......validate the rest .......
+		
 		validatePosition(nMeasure);
-
 		validateParams(nMeasure, mode_nMeasure, paramList);
-
 		validateNCycle(nCycle, mode_nCycle);
-
+		
 		log.debug(".....validate: end.....");
 
 		return true;
@@ -1937,7 +1928,8 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 
 		float[] prm;
 		char[] prm_qc;
-
+		String str="";
+		
 		PARAM_LOOP: for (int nPrm = 0; nPrm < paramList.size(); nPrm++) {
 			String param = paramList.get(nPrm);
 			String varName = param.trim();
@@ -1946,7 +1938,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			if (varName.length() == 0) {
 				continue; // ..TRAJ_PARAMS can have blank entries
 			}
-
+			
 			Variable var = arFile.getNcReader().findVariable(varName);
 
 			Number fillValue = var.findAttribute("_FillValue").getNumericValue();
@@ -1964,11 +1956,11 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			// ..that is, for the measurement, are any of the values NaN or not-fill
 			// .. or are they all fill
 
-			// ..read the array
+			// ..read <PARAM> values
+			// ...request consequent execution time when N_MEASUREMENT dimension is UNLIMITED and float is full BGC
 			Array array;
 			try {
 				array = var.read();
-
 			} catch (Exception e) {
 				System.err.println(e.getMessage());
 				e.printStackTrace(System.err);
@@ -2008,23 +2000,23 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				prm = collapse_extra(array, nMeasure, var, fValue);
 			}
 
-			// ..get the QC
-
-			String str = arFile.readString(varName + "_QC", true); // ..true -> include any NULLs
-
+			// ..read <PARAM>_QC
+			// ...request consequent execution time when N_MEASUREMENT dimension is UNLIMITED and float is full BGC
+			str = arFile.readString(varName + "_QC", true); // ..true -> include any NULLs
+			
 			if (str != null) {
 				prm_qc = new char[nMeasure];
 				for (int n = 0; n < nMeasure; n++) {
 					prm_qc[n] = str.charAt(n);
 				}
-
 			} else {
 				// ..not in file --- must be a bio-file PRES
 				prm_qc = null;
 			}
+			
 
-			// ..Set the data mode for this parameter
-
+			// ..read TRAJECTORY_PARAMETER_DATA_MODE
+			// ...request consequent execution time when N_MEASUREMENT dimension is UNLIMITED and float is full BGC
 			String[] trajPrmDM = arFile.readStringArr("TRAJECTORY_PARAMETER_DATA_MODE");
 			if (trajPrmDM == null) {
 				log.debug("TRAJECTORY_PARAMETER_DATA_MODE missing - pre-v3.2");
@@ -2044,7 +2036,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 					log.debug("trajPrmDM not set {}[{}]   '{}'", varName, n, mode[n]);
 				}
 			}
-
+			
 			// ..analyze the param variables
 
 			boolean fail = false;
@@ -2111,7 +2103,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 					}
 				}
 			} // ..end for(nMeasure)
-
+			
 			log.debug("...counters: invQC, missQC, notMiss, nan = {}, {}, {}, {}", invQC.counter, missQC.counter,
 					notMiss.counter, nan.counter);
 
@@ -2144,8 +2136,9 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			// .............param_adjusted...........
 
 			varName = param.trim() + "_ADJUSTED";
+			
 			var = arFile.getNcReader().findVariable(varName);
-
+			
 			// ..bio-traj exception (pre-v3.2): PRES does not have *_ADJUSTED variables
 			// ..Intermediate PARAMS may or may not have them
 			// ..Depend on the format checks to verify the variables are correct
@@ -2156,9 +2149,9 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				log.debug("{} not in file: skip *_ADJUSTED checks", varName);
 				continue PARAM_LOOP;
 			}
-
+			
 			Variable varErr = arFile.getNcReader().findVariable(varName + "_ERROR");
-
+			
 			float[] prm_adj;
 			char[] prm_adj_qc;
 			float[] prm_adj_err;
@@ -2177,12 +2170,12 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			// ..that is, for the measurement, are any of the values NaN or not-fill
 			// .. or are they all fill
 
-			// ..read the array
+			// ..read <PARAM>_ADJUSTED
+			// ...request consequent execution time when N_MEASUREMENT dimension is UNLIMITED and float is full BGC
 			try {
 				array = var.read();
-
 			} catch (Exception e) {
-        System.err.println(e.getMessage());
+				System.err.println(e.getMessage());
 				e.printStackTrace(System.err);
 				throw new IOException("Unable to read '" + var.getShortName() + "'");
 			}
@@ -2207,9 +2200,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 						index.set(k);
 						prm_adj[k] = array.getFloat(index);
 					}
-
 					log.debug("...rank 1 {} var: nMeas-by-nMeas cast", type);
-					// log.debug("(temp) prm: {}", Arrays.toString(prm));
 				}
 
 			} else {
@@ -2219,27 +2210,26 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				prm_adj = collapse_extra(array, nMeasure, var, fValue);
 			}
 
-			// ..get the QC
-
+			// ..read <PARAM>_ADJUSTED_QC
+			// ...request consequent execution time when N_MEASUREMENT dimension is UNLIMITED and float is full BGC
 			str = arFile.readString(varName + "_QC", true); // ..true -> include any NULLs
+			
 			prm_adj_qc = new char[nMeasure];
 			for (int n = 0; n < nMeasure; n++) {
 				prm_adj_qc[n] = str.charAt(n);
 			}
-
-			// ..get <param>_ERROR --- always the standard dimension [N_MEASRUEMENT]
-
+			
+			// ..read <PARAM>_ADJUSTED_ERROR -- can request execution time when N_MEASUREMENT dimension is UNLIMITED and full BGC
+			// ...request consequent execution time when N_MEASUREMENT dimension is UNLIMITED and float is full BGC
 			try {
 				array = varErr.read();
-
 			} catch (Exception e) {
-        System.err.println(e.getMessage());
+				System.err.println(e.getMessage());
 				e.printStackTrace(System.err);
 				throw new IOException("Unable to read '" + varErr.getShortName() + "'");
 			}
-
 			DataType type = varErr.getDataType();
-
+			
 			if (type == DataType.FLOAT) {
 				prm_adj_err = (float[]) array.copyTo1DJavaArray();
 				log.debug("...rank 1 float var ({}_ERROR): use copyTo1DJavaArray", varName);
@@ -2258,7 +2248,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				log.debug("...rank 1 {} var ({}_ERROR): nMeas-by-nMeas cast", type, varName);
 				// log.debug("(temp) prm: {}", Arrays.toString(prm));
 			}
-
+			
 			// ..analyze the param_adjusted variables
 
 			fail = false;
@@ -2281,7 +2271,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			ErrorTracker rErrNotMiss = new ErrorTracker();
 			ErrorTracker rNotMiss = new ErrorTracker();
 			ErrorTracker rQcNotMiss = new ErrorTracker();
-
+			
 			for (int n = 0; n < nMeasure; n++) {
 				// =======
 				// CK_0265
@@ -2461,7 +2451,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 					} // ..end if (param_QC or param_adj_QC is blank (not measured)
 				} // ..end if r-mode
 			} // ..end for (nMeasure)
-
+			
 			if (log.isDebugEnabled()) {
 				log.debug("...counters: adjNotMiss, errNotMiss, errNotMissAmode, errNotSetDmode = {}, {}, {}, {}",
 						adjNotMiss.counter, errNotMiss.counter, errNotMissAmode.counter, errNotSetDmode.counter);
