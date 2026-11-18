@@ -78,14 +78,6 @@ public class ArgoFileCheckExecutorTest {
               "D4900757_024_CNDC_without_ADJUSTED.nc"
           )),
       () -> new ArgoFileCheckExecutor(TestContext.builder()
-          .withDacName("coriolis")
-          .withInDir(testFiles.resolve("TEST_ALL_0006"))
-          .withDoNameCheck(false)
-          .build())
-          .validateFiles(Arrays.asList(
-              "5907141_meta_Bad_PIName.nc"
-          )),
-      () -> new ArgoFileCheckExecutor(TestContext.builder()
           .withDacName("bodc")
           .withInDir(testFiles.resolve("TEST_ALL_0005"))
           .withDoNameCheck(false)
@@ -125,7 +117,6 @@ public class ArgoFileCheckExecutorTest {
     assertEquals6903283_tech();
     assertEqualsD4900757_024_CNDC_with_ADJUSTED();
     assertEqualsD4900757_024_CNDC_without_ADJUSTED();
-    assertEquals5907141_meta_Bad_PIName();
     assertEqualsD4900757_024_CNDC_with_ADJUSTED_version_3();
     assertEqualsD4900757_024_CNDC_without_ADJUSTED_version_3();
   }
@@ -207,15 +198,6 @@ public class ArgoFileCheckExecutorTest {
     assertEquals(Collections.singletonList(
             "VERTICAL_SAMPLING_SCHEME[1]: Invalid: 'Primary sampling: averaged [data averaged with equal weights into irregular pressure bins'   *** WILL BECOME AN ERROR ***"),
         saved.getWarnings().getWarnings());
-  }
-
-  private static void assertEquals5907141_meta_Bad_PIName() throws JAXBException, IOException {
-    FileCheckResults saved = readFile(outputDir.resolve("5907141_meta_Bad_PIName.nc.filecheck"));
-    assertEquals("FILE-ACCEPTED", saved.getStatus());
-    assertEquals(0, saved.getErrors().getNumber());
-    assertEquals(Collections.emptyList(), saved.getErrors().getErrors());
-    assertEquals(1, saved.getWarnings().getNumber());
-    assertEquals(Collections.singletonList("PI_NAME : 'BAD' Status: Invalid (not in NVS R40 table)"), saved.getWarnings().getWarnings());
   }
 
   private static void assertEqualsD4900757_024_CNDC_with_ADJUSTED_version_3() throws JAXBException, IOException {

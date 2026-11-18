@@ -13,6 +13,7 @@ import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.lang.Math;
 
 import fr.coriolis.checker.core.ArgoDataFile;
 import fr.coriolis.checker.specs.ArgoConfigTechParam;
@@ -993,6 +994,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 
 		String sensorModelName = "SENSOR_MODEL"; // ..ref table 27
 		String[] sensorModel = arFile.readStringArr(sensorModelName);
+		
+		String sensorSerialNumberName = "SENSOR_SERIAL_NO";
+		String[] sensorSerialNumber = arFile.readStringArr(sensorSerialNumberName);
 
 		for (int n = 0; n < nSensor; n++) {
 			SkosConcept sensorModelTableEntry;
@@ -1072,6 +1076,31 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 					}
 				}
 			}
+			
+			// ..check sensor_serial_number is not ' ' for floats deployed after launch_date = 20260101000000
+			// =======
+			// CK_0305
+			// =======
+			String str_launch_date = arFile.readString("LAUNCH_DATE");
+			Date launch_date=ArgoDate.get(str_launch_date);
+			//Date launch_date_limit=ArgoDate.get("19970101000000"); // for tests
+			Date launch_date_limit=ArgoDate.get("20260101000000"); //real threshold
+			Pattern pattern_sn = Pattern.compile(".*?(\\d)+.*?");
+			Matcher m_sn = pattern_sn.matcher(""); 
+			
+			if (launch_date.after(launch_date_limit)){
+				String sn=sensorSerialNumber[n];
+				m_sn=pattern_sn.matcher(sn);
+				if (sn.length() <= 0) {
+					validationResult.addWarning("SENSOR_SERIAL_NO is empty for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+				}else{				
+					if (!m_sn.matches()){
+						validationResult.addWarning("SENSOR_SERIAL_NO [" + (n + 1) + "]: '"+ sn + "' does not contain any number for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+					}
+				}
+			}
+			
+			
 		}
 		// check unicity in SENSOR entries :
 		// =======
@@ -1110,7 +1139,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			m = patternCNDC.matcher(snsr);
 			if (m.matches()) {
 				// This list should be consolidated
-				if (snsrModel.contains("SBE41") || snsrModel.equals("SBE61") || snsrModel.equals("SBS61")){
+				if (snsrModel.equals("SBE41") || snsrModel.equals("SBE41CP") || snsrModel.equals("DeepSBE41") || snsrModel.equals("SBE41N ") || 
+					snsrModel.equals("SBE61") || snsrModel.equals("SBS61")){
 					SBEcpcor_check = true;
 					SBEcpcor_sensor.add(snsr);
 					SBEcpcor_sensor_model.add(snsrModel);
@@ -1119,7 +1149,6 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		}
 		
 		if (SBEcpcor_check == true) {
-			
 			String[] paramSnsr=arFile.readStringArr("PARAMETER_SENSOR");
 			String[] paramName=arFile.readStringArr("PARAMETER");
 			
@@ -1129,10 +1158,12 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			// Pressure compensation coefficient (Cpcor) check initialisation
 			String pCalCoefName="PREDEPLOYMENT_CALIB_COEFFICIENT";
 			String[] paramCoefVar = arFile.readStringArr(pCalCoefName);
-			String cpcor_val1="CPCOR=-9.57e-08";
-			String cpcor_val2="CPCOR=-11.7e-08";
-			Pattern pattern_cpcor_val1 = Pattern.compile("(.*?)(CPCOR( )?=( )?-9.57e-08)(.*?)"); // exact syntax to consolidate
-			Pattern pattern_cpcor_val2 = Pattern.compile("(.*?)(CPCOR( )?=( )?-11.7e-08)(.*?)"); // exact syntax to consolidate
+			Pattern pattern_cpcor = Pattern.compile(".*?(CPCOR[ ]?=[ ]?)((-)?(\\d)+(\\.(\\d)+)?([eE](-)?(\\d)+)?).*?"); 
+			Double eps=1e-15;
+			Double dbl_cpcor_val1=-9.57e-08; // real expected value
+			//Double dbl_cpcor_val1=-9.58e-08; // for testing purpose
+			Double dbl_cpcor_val2=-11.7e-08;
+			
 			
 			// =========
 			// CK_0302.2
@@ -1145,9 +1176,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 				pCalDateName="PREDEPLOYMENT_CALIB_COMMENT";
 				pCalDateVar = arFile.readStringArr(pCalDateName);
 			}
-			Pattern pattern_calib_date=Pattern.compile("(.*?)(PREDEPLOYMENT_CALIB_DATE( )?=( )?(\\d){14})(.*?)"); // account for other additional text in comment
-			Pattern pattern_calib_date_only_date=Pattern.compile("(.*?)((\\d){14})(.*?)"); // to extract the date from the text
-			String strCalDateMin = "19970101000000"; // exact default date to consolidate
+			Pattern pattern_calib_date=Pattern.compile(".*?(PREDEPLOYMENT_CALIB_DATE[ ]?=[ ]?)((\\d){14}).*?"); // account for other additional text in comment
+			String strCalDateMin = "19970101000000"; // exact default date to consolidate -- OK
 			Date calDateMin=ArgoDate.get(strCalDateMin); 
 			
 			Pattern patternPSAL = Pattern.compile("PSAL(_\\d)?"); // account for PSAL_2, PSAL_3 if required
@@ -1159,10 +1189,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			String strParamCoef = "";
 			String strDateCalib1= "";
 			String strDateCalib = "";
-			Matcher m1 = pattern_cpcor_val1.matcher(""); 
-			Matcher m2 = pattern_cpcor_val2.matcher(""); 
+			Matcher m1 = pattern_cpcor.matcher(""); 
 			Matcher m3 = pattern_calib_date.matcher(""); 
-			Matcher m4 = pattern_calib_date_only_date.matcher("");
 			Date dateCalib = ArgoDate.get("19700101000000");
 			
 			for (i = 0; i < SBEcpcor_sensor.size(); i++) {
@@ -1180,10 +1208,21 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 						// =========
 						// Pressure compensation coefficient (Cpcor) check
 						strParamCoef = paramCoefVar[n].trim();
-						m1 = pattern_cpcor_val1.matcher(strParamCoef);
-						m2 = pattern_cpcor_val2.matcher(strParamCoef);
-						if (!m1.matches() && !m2.matches()){
-							validationResult.addError(pCalCoefName + "[" + (n + 1) + "]: does not contain at least " + cpcor_val1 + " or " + cpcor_val2 + " for " + snsr + " - " + snsrModel);
+						m1 = pattern_cpcor.matcher(strParamCoef);
+						m1.matches();
+						
+						if (!m1.matches()){
+							validationResult.addWarning(pCalCoefName + "[" + (n + 1) + "]: does not contain the key-value pair 'CPCOR = value' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+						}
+						else // compare the values
+						{
+							result = m1.group(2); // see rules for parentheses in patterns and the corresponding index to fetch it using the group function.
+							double read_cpcor = Double.parseDouble(result);
+							double ecart1=Math.abs(read_cpcor-dbl_cpcor_val1);
+							double ecart2=Math.abs(read_cpcor-dbl_cpcor_val2);
+							if (ecart1>eps && ecart2> eps){
+								validationResult.addWarning(pCalCoefName + "[" + (n + 1) + "]: CPCOR value '"+ result + "' not expected. Expected values are '" + dbl_cpcor_val1 + "' or '" + dbl_cpcor_val2 + "' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+							}
 						}
 						
 						// =========
@@ -1196,21 +1235,18 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 							m3 = pattern_calib_date.matcher(strDateCalib1);
 							m3.matches();
 							if (!m3.matches()){
-								validationResult.addError(pCalDateName+ "[" + (n + 1) + "]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for " + snsr + " - " + snsrModel);
+								validationResult.addWarning(pCalDateName+ "[" + (n + 1) + "]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for " + snsr + " - " + snsrModel);
 								continue;
 							}else{
-								result = m3.group(2);
-								m4 = pattern_calib_date_only_date.matcher(result);
-								m4.matches();
-								strDateCalib = m4.group(2);
+								strDateCalib = m3.group(2); // see rules for parentheses in patterns and the corresponding index to fetch it using the group function.
 							}
 						}
 						dateCalib = ArgoDate.get(strDateCalib);
 						if (dateCalib==null){
-							validationResult.addError(pCalDateName+ "[" + (n + 1) + "]: '" + strDateCalib + "': Invalid calibration date or badly formed string for " + snsr + " - " + snsrModel);
+							validationResult.addWarning(pCalDateName+ "[" + (n + 1) + "]: '" + strDateCalib + "': Invalid calibration date or badly formed string for " + snsr + " - " + snsrModel);
 						}else{
 							if (dateCalib.before(calDateMin)){
-								validationResult.addError(pCalDateName+ "[" + (n + 1) + "]: '" + strDateCalib + "': calibration date before earliest calibration date " + strCalDateMin + " for " + snsr + " - " + snsrModel);
+								validationResult.addWarning(pCalDateName+ "[" + (n + 1) + "]: '" + strDateCalib + "': calibration date before earliest calibration date " + strCalDateMin + " for " + snsr + " - " + snsrModel);
 							}
 						}
 					}

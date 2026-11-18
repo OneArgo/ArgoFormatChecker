@@ -1751,7 +1751,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Sample rate for the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..5];unit:[hertz]}."
+                "@value": "Sample rate for the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[hertz]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -1863,7 +1863,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Data processing rate for the subsampling #<SubS> of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];SubS:[1..9999];unit:[NUMBER]}."
+                "@value": "Data processing rate for the subsampling #<SubS> of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];SubS:[1..9999];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -2046,7 +2046,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Threshold between depth zone #<N> and depth zone #<N+1> for <short_sensor_name>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..4];unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Threshold between depth zone #<N> and depth zone #<N+1> for <short_sensor_name>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -2487,7 +2487,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Power acquisition mode for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];unit:[NUMBER]}."
+                "@value": "Power acquisition mode for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -3155,7 +3155,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Number of samples for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];unit:[NUMBER]}."
+                "@value": "Number of samples for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -3194,7 +3194,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Start pressure to define the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Start pressure to define the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -3596,7 +3596,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Number of additional raw data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];unit:[NUMBER]}."
+                "@value": "Number of additional raw data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -3700,7 +3700,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Sampling period for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];unit:[minutes, seconds, dsec, bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Sampling period for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[minutes, seconds, dsec, bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -3815,7 +3815,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Data processing mode for the subsampling #<SubS> of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];SubS:[1..9999];unit:[NUMBER]}."
+                "@value": "Data processing mode for the subsampling #<SubS> of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];SubS:[1..9999];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -5177,7 +5177,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Data of the <short_sensor_name> can be reported as they have been sampled or synchronized with one CTD parameter (PRES or TEMP or PSAL). The synchronization is done with the timely closest sample of the CTD (see float manual for details). Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Stm, Suna, Sfet];N:[1..5];unit:[NUMBER]}."
+                "@value": "Data of the <short_sensor_name> can be reported as they have been sampled or synchronized with one CTD parameter (PRES or TEMP or PSAL). The synchronization is done with the timely closest sample of the CTD (see float manual for details). Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Stm, Suna, Sfet];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -6061,7 +6061,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Sampling period of the <short_sensor_name> during <cycle_phase_name> in the depth zone #<N>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];unit:[minutes, seconds, dsec, bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Sampling period of the <short_sensor_name> during <cycle_phase_name> in the depth zone #<N>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[minutes, seconds, dsec, bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -6463,7 +6463,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Power acquisition mode of the <short_sensor_name> in the depth zone #<N> (0 : none, 2 : pulsed, 3 : continuous). Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..5];unit:[NUMBER]}."
+                "@value": "Power acquisition mode of the <short_sensor_name> in the depth zone #<N> (0 : none, 2 : pulsed, 3 : continuous). Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -6536,7 +6536,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Number of subsamplings of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];unit:[NUMBER]}."
+                "@value": "Number of subsamplings of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -7283,7 +7283,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Start pressure to define the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..5];unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Start pressure to define the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -7614,7 +7614,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "SlicesThickness of the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..5];unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "SlicesThickness of the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -7872,7 +7872,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Sampling period for the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..5];unit:[ minutes, seconds, dsec]}."
+                "@value": "Sampling period for the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[ minutes, seconds, dsec]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -8094,7 +8094,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Stop pressure to define the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..5];unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Stop pressure to define the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -9080,7 +9080,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Slices thickness for <short_sensor_name> in the depth zone #<N>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..5];unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Slices thickness for <short_sensor_name> in the depth zone #<N>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -10813,7 +10813,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Stop pressure to define the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..5];unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Stop pressure to define the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -10993,7 +10993,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Data processing output of the <short_sensor_name> in the depth zone #<N> (0 : raw, 1 : average, 7 : average/median/standard deviation). Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];N:[1..5];unit:[NUMBER]}."
+                "@value": "Data processing output of the <short_sensor_name> in the depth zone #<N> (0 : raw, 1 : average, 7 : average/median/standard deviation). Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"

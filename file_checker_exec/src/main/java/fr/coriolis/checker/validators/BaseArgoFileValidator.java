@@ -441,9 +441,9 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 			if (attrName.equals("units")) {
 				result = checkTechParamUnitsAttribute(varName, attrName, dataAttrValue);
 			}
-			// =======
-			// CK_0096
-			// =======
+			// =========
+			// CK_0096.1
+			// =========
 			// special case for long_name : should be varName_units
 			if (attrName.equals("long_name")) {
 				// TO DO : UNCOMMENT the following when UM3.45 is published to activate
@@ -472,15 +472,18 @@ public abstract class BaseArgoFileValidator implements ArgoFileValidator {
 
 	private boolean checkTechParamLongNameAttribute(Variable dataVar, String varName, String attrName,
 			String dataAttrValue) {
-
+		
+		// =========
+		// CK_0096.2
+		// =========
 		// get unit value
 		Attribute unitAttribute = dataVar.findAttribute("units");
 		String unitsValue = unitAttribute.getStringValue();
 		// Build expected long_name
 		String expectedLonName = varName.replaceAll("_(\\d)$", "") + "_" + unitsValue;
 		if (!dataAttrValue.equals(expectedLonName)) {
-			// long_name wrong !
-			validationResult.addWarning(varName + " invalid " + attrName + " attribute: '" + expectedLonName + "' expected but '" + dataAttrValue + "' found"); 
+			// long_name wrong ! - to uncomment when DACs have started the implementation.
+			// validationResult.addWarning(varName + " invalid " + attrName + " attribute: '" + expectedLonName + "' expected but '" + dataAttrValue + "' found"); 
 			return false;
 		}
 

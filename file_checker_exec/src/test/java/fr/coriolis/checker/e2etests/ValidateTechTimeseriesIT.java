@@ -31,21 +31,6 @@ class ValidateTechTimeseriesIT {
 
 	}
 
-	// TO DO : WHEN UM 3.45 USE THIS TEST AS IT SHOULD REJECT FILE WITH BAD long_name
-	// EDIT 2026/11/06: finally a warning level would be better.
-//	@Tag(TEST_DIR_NAME)
-//	@ParameterizedTest(name = "{0} from dac {1} should have status {2} at phase {3}")
-//	@CsvSource({ "3901682_tech_long_name_with_bad_short_sensor_name.nc,coriolis,FILE-REJECTED,FORMAT-VERIFICATION",
-//			"3901682_tech_bad_long_name.nc,coriolis,FILE-REJECTED,FORMAT-VERIFICATION",
-//			"3901682_tech_inconsistent_unit_in_long_name.nc,coriolis,FILE-REJECTED,FORMAT-VERIFICATION", })
-//	void fileChecker_shouldAcceptTechTimeseries_WhenLongNameWellFormated(String fileName, String dac, String result,
-//			String phase) throws IOException, InterruptedException {
-//
-//		TestsUtils.genericFileCheckerE2ETest(fileName, dac, result, phase, TEST_DIR_NAME);
-//
-//	}
-	// TO DO : WHEN UM 4.5 DELETE THIS TEST AS IT SHOULD REJECT FILE WITH BAD
-	// long_name
 	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have status {2} at phase {3}")
 	@CsvSource({ "3901682_tech_good_long_name.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION",
@@ -59,7 +44,7 @@ class ValidateTechTimeseriesIT {
 		TestsUtils.genericFileCheckerE2ETest(fileName, dac, result, phase, TEST_DIR_NAME);
 	}
 	
-	// maybe to comment back, depending on ??
+	/* // Will be decommented once implementation change has started at DAC's side
 	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have warning {2}")
 	@CsvSource(delimiter = '|', value = {
@@ -76,6 +61,6 @@ class ValidateTechTimeseriesIT {
 	void fileChecker_ShouldRaiseWarning_WhenBadPiName(String fileName, String dac, String warningMessage)
 			throws IOException, InterruptedException {
 		TestsUtils.e2eTestWarningPresence(fileName, dac, warningMessage, TEST_DIR_NAME);
-	}
+	} */
 
 }
