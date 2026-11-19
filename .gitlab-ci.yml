@@ -6,7 +6,7 @@ include:
       java_builder_maven_quality_enable: "false"
       java_builder_maven_settings_path: "./file_checker_exec/settings.xml"
       java_builder_quality_command: "checkstyle:check"
-      java_builder_configuration_file: "file_checker_exec/pom.xml"
+      java_builder_configuration_file: "pom.xml"
       java_publish_enable: "true"
       pipeline_enable_sonarqube: "false"
       lint_yamllint_enable: "false"
