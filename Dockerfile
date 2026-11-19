@@ -37,7 +37,7 @@ RUN set -e \
 && chmod 2755 /app/data /app/file_checker_spec
 
 # Copy the built jar file to the runtime stage
-COPY --from=builder --chown=root:gcontainer --chmod=750 /build/target/file_checker*.jar app.jar
+COPY --from=builder --chown=root:gcontainer --chmod=750 /build/file_checker_exec/target/file_checker*.jar app.jar
 # Copy the specs :
 COPY file_checker_spec /app/file_checker_spec
 
