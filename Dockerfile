@@ -20,7 +20,7 @@ COPY file_checker_spec ./file_checker_spec
 
 # Ensure mvnw has execution permissions
 RUN chmod +x ./file_checker_exec/mvnw \
-&& ./file_checker_exec/mvnw -f pom.xml clean package
+&& ./file_checker_exec/mvnw clean package
 
 FROM eclipse-temurin:8-jre-alpine AS runtime
 
