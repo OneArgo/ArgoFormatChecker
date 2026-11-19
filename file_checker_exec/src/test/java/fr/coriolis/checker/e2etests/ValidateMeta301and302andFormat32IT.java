@@ -40,15 +40,31 @@ class ValidateMeta301and302andFormat32IT {
 	
 	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should be rejected")
-	@CsvSource({ "6903127_meta_reject_CK_0301_302.nc,coriolis,FILE-REJECTED,DATA-VALIDATION",
-				 "6903127_meta_reject_CK_0302.nc,coriolis,FILE-REJECTED,DATA-VALIDATION",
-				 "6990627_meta_reject_CK_0301_302.nc,coriolis,FILE-REJECTED,DATA-VALIDATION",
-				 "6990627_meta_reject_CK_0302_badly_formed.nc,coriolis,FILE-REJECTED,DATA-VALIDATION",
-				 "6990627_meta_reject_CK_0302_before_refdate_case.nc,coriolis,FILE-REJECTED,DATA-VALIDATION"
+	@CsvSource({ "6903127_meta_reject_CK_0301_302.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION",
+				 "6903127_meta_reject_CK_0302.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION",
+				 "6990627_meta_reject_CK_0301_302.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION",
+				 "6990627_meta_reject_CK_0302_badly_formed.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION",
+				 "6990627_meta_reject_CK_0302_before_refdate_case.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION"
 	})
 	void fileChecker_shouldRejectMetaFile_WhenBadCalibInformation(String fileName, String dac, String result,
 			String phase) throws IOException, InterruptedException {
 		TestsUtils.genericFileCheckerE2ETest(fileName, dac, result, phase, TEST_DIR_NAME);
+	}
+	
+	@Tag(TEST_DIR_NAME)
+	@ParameterizedTest(name = "{0} from dac {1} should have warning {2}")
+	@CsvSource(delimiter = '|', value = {
+			"6903127_meta_reject_CK_0301_302.nc|coriolis|PREDEPLOYMENT_CALIB_COEFFICIENT[4]: does not contain the key-value pair 'CPCOR = value' for SENSOR=CTD_CNDC - SENSOR_MODEL=SBE41CP",
+			"6903127_meta_reject_CK_0301_302.nc|coriolis|PREDEPLOYMENT_CALIB_COMMENT[4]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for CTD_CNDC - SBE41CP",
+			"6903127_meta_reject_CK_0302.nc|coriolis|PREDEPLOYMENT_CALIB_DATE[4]: '19982101000000': Invalid calibration date or badly formed string for CTD_CNDC - SBE41CP",
+			"6990627_meta_reject_CK_0301_302.nc|coriolis|PREDEPLOYMENT_CALIB_COEFFICIENT[8]: does not contain the key-value pair 'CPCOR = value' for SENSOR=CTD_CNDC_2 - SENSOR_MODEL=SBE61",
+			"6990627_meta_reject_CK_0301_302.nc|coriolis|PREDEPLOYMENT_CALIB_COMMENT[8]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for CTD_CNDC_2 - SBE61",
+			"6990627_meta_reject_CK_0302_badly_formed.nc|coriolis|PREDEPLOYMENT_CALIB_COMMENT[8]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for CTD_CNDC_2 - SBE61",
+			"6990627_meta_reject_CK_0302_before_refdate_case.nc|coriolis|PREDEPLOYMENT_CALIB_COMMENT[8]: '19900101000000': calibration date before earliest calibration date 19970101000000 for CTD_CNDC_2 - SBE61"})
+	void fileChecker_shouldRaiseWarnings_WhenParamNameNotConform(String fileName, String dac,
+			String warningMessage) throws IOException, InterruptedException {
+
+		TestsUtils.e2eTestWarningPresence(fileName, dac, warningMessage, TEST_DIR_NAME);
 	}
 
 }

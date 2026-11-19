@@ -20,8 +20,8 @@ class ValidateProfTrajPositionIT {
 
 	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have status {2} at phase {3}")
-	@CsvSource({ "3901185_Rtraj_warning_pos_outOfDomain.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION",
-			"D3901185_248_warning_pos_outOfDomain.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION" })
+	@CsvSource({ "3901185_Rtraj_warning_pos_outOfDomain.nc,aoml,FILE-ACCEPTED,DATA-VALIDATION",
+			"D3901185_248_warning_pos_outOfDomain.nc,aoml,FILE-ACCEPTED,DATA-VALIDATION" })
 	void fileChecker_shouldAcceptFile_WhenPositionNotInDomain(String fileName, String dac, String result,
 			String phase) throws IOException, InterruptedException {
 		TestsUtils.genericFileCheckerE2ETest(fileName, dac, result, phase, TEST_DIR_NAME);
@@ -30,14 +30,10 @@ class ValidateProfTrajPositionIT {
 	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have warning {2}")
 	@CsvSource(delimiter = '|', value = {
-			"3901185_Rtraj_warning_pos_outOfDomain.nc|coriolis|Latitude in not within [-90, 90] but with QC in 1,2,5,8 for i_measurement = 10",
-			"3901185_Rtraj_warning_pos_outOfDomain.nc|coriolis|Longitude in not within [-180, 180] but with QC in 1,2,5,8 for i_measurement = 10",
-			"3901185_Rtraj_warning_pos_outOfDomain.nc|coriolis|Latitude in not within [-90, 90] but with QC in 1,2,5,8 for i_measurement = 63",
-			"3901185_Rtraj_warning_pos_outOfDomain.nc|coriolis|Longitude in not within [-180, 180] but with QC in 1,2,5,8 for i_measurement = 63",
-			"3901185_Rtraj_warning_pos_outOfDomain.nc|coriolis|Latitude in not within [-90, 90] but with QC in 1,2,5,8 for 2 measurement(s)",
-			"3901185_Rtraj_warning_pos_outOfDomain.nc|coriolis|Longitude in not within [-180, 180] but with QC in 1,2,5,8 for 2 measurement(s)",
-			"D3901185_248_warning_pos_outOfDomain.nc|coriolis|LATITUDE[1]: not within [-90, 90] but with QC in 1,2,5,8",
-			"D3901185_248_warning_pos_outOfDomain.nc|coriolis|LONGITUDE[1]: not within [-180, 180] but with QC in 1,2,5,8"
+			"3901185_Rtraj_warning_pos_outOfDomain.nc|aoml|LATITUDE[11, 64]: Not within [-90, 90] but with QC in 1,2,5,8 for 2 measurement(s)",
+			"3901185_Rtraj_warning_pos_outOfDomain.nc|aoml|LONGITUDE[11, 64]: Not within [-180, 180] but with QC in 1,2,5,8 for 2 measurement(s)",
+			"D3901185_248_warning_pos_outOfDomain.nc|aoml|LATITUDE[1]: not within [-90, 90] but with QC in 1,2,5,8",
+			"D3901185_248_warning_pos_outOfDomain.nc|aoml|LONGITUDE[1]: not within [-180, 180] but with QC in 1,2,5,8"
 			})
 	
 	void fileChecker_ShouldRaiseWarning_WhenPositionNotInDomain(String fileName, String dac, String warningMessage)

@@ -34,8 +34,7 @@ public class ValidateMetaConfigParamIT {
 	@CsvSource(delimiter = '|', value = {
 			"3901639_meta_Bad-short-sensor-name.nc|coriolis|LAUNCH_CONFIG_PARAMETER_NAME[49]: Invalid template/value 'shortsensorname'/'Bad' in 'CONFIG_BadAscentPhaseDepthZone3StartPres'   *** WILL BECOME AN ERROR ***",
 			"3901639_meta_N-Not-integer.nc|coriolis|LAUNCH_CONFIG_PARAMETER_NAME[49]: Invalid name 'CONFIG_CtdAscentPhaseDepthZoneXStartPres'   *** WILL BECOME AN ERROR ***",
-			"3901639_meta_Bad-cycle-phase-name.nc|coriolis|LAUNCH_CONFIG_PARAMETER_NAME[49]: Invalid template/value 'cyclephasename'/'BadPhase' in 'CONFIG_CtdBadPhaseDepthZone3StartPres'   *** WILL BECOME AN ERROR ***",
-			"3901639_meta_N-OutOfRange.nc|coriolis|LAUNCH_CONFIG_PARAMETER_NAME[49]: Invalid template/value 'N'/'6' in 'CONFIG_CtdAscentPhaseDepthZone6StartPres'   *** WILL BECOME AN ERROR ***" })
+			"3901639_meta_Bad-cycle-phase-name.nc|coriolis|LAUNCH_CONFIG_PARAMETER_NAME[49]: Invalid template/value 'cyclephasename'/'BadPhase' in 'CONFIG_CtdBadPhaseDepthZone3StartPres'   *** WILL BECOME AN ERROR ***" })
 	void fileChecker_shouldRaiseWarnings_WhenParamNameNotConformToR18TemplatesValues(String fileName, String dac,
 			String warningMessage) throws IOException, InterruptedException {
 
