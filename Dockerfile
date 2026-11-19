@@ -12,10 +12,10 @@ LABEL org.opencontainers.image.vendor="OneArgo"
 WORKDIR /build
 
 COPY ./pom.xml ./pom.xml
-COPY ./file_checker_exec/.mvn ./.mvn
-COPY ./file_checker_exec/mvnw ./mvnw
-COPY ./file_checker_exec/pom.xml ./pom.xml
-COPY ./file_checker_exec/src ./src
+COPY ./file_checker_exec/.mvn ./file_checker_exec/.mvn
+COPY ./file_checker_exec/mvnw ./file_checker_exec/mvnw
+COPY ./file_checker_exec/pom.xml ./file_checker_exec/pom.xml
+COPY ./file_checker_exec/src ./file_checker_exec/src
 COPY file_checker_spec ./file_checker_spec
 
 # Ensure mvnw has execution permissions
