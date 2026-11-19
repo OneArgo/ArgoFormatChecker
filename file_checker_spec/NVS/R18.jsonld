@@ -408,6 +408,48 @@
             "pav:authoredOn": "2025-12-11 09:34:53.0"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Start pressure to define the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00071",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>StartPres_dbar"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 71",
+            "skos:notation": "SDN:R18::CB00071",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00071",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00033/",
             "pav:hasVersion": [
                 {
@@ -1246,6 +1288,48 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Data of the <short_sensor_name> can be reported as they have been sampled or synchronized with one CTD parameter (PRES or TEMP or PSAL). The synchronization is done with the timely closest sample of the CTD (see float manual for details). Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Stm, Suna, Sfet];N:[1..25];unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00069",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name>DepthZone<N>DataSynchronizationMode_NUMBER"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:10.0",
+            "skos:altLabel": "BGC Config 69",
+            "skos:notation": "SDN:R18::CB00069",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00069",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:10.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00061/",
             "pav:hasVersion": [
                 {
@@ -1745,6 +1829,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00094/2/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00094/3/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00094/1/"
                 }
             ],
@@ -1766,16 +1853,16 @@
                 "@language": "en",
                 "@value": "CONFIG_<short_sensor_name>CpAscentPhaseDepthZone<N>SampleRate_hertz"
             },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:59.0",
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
             "skos:altLabel": "BGC Config 94",
             "skos:notation": "SDN:R18::CB00094",
-            "pav:version": "3",
+            "pav:version": "4",
             "dce:identifier": "SDN:R18::CB00094",
             "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00094/3/"
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00094/4/"
             },
-            "pav:authoredOn": "2025-12-11 09:34:59.0"
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00018/",
@@ -1851,19 +1938,22 @@
             "pav:authoredOn": "2025-12-11 09:34:54.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/",
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/",
             "pav:hasVersion": [
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/1/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/1/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/2/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/2/"
                 }
             ],
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Data processing rate for the subsampling #<SubS> of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];SubS:[1..9999];unit:[NUMBER]}."
+                "@value": "Power acquisition mode of the <short_sensor_name> in the depth zone #<N> (0 : none, 2 : pulsed, 3 : continuous). Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -1873,21 +1963,21 @@
                 "@language": "en",
                 "@value": "accepted"
             },
-            "dc:identifier": "SDN:R18::CB00078",
+            "dc:identifier": "SDN:R18::CB00008",
             "skos:prefLabel": {
                 "@language": "en",
-                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>SubSampling<SubS>DataProcessingRate_NUMBER"
+                "@value": "CONFIG_<short_sensor_name>DepthZone<N>PowerAcquisitionMode_NUMBER"
             },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:55.0",
-            "skos:altLabel": "BGC Config 78",
-            "skos:notation": "SDN:R18::CB00078",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00078",
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:10.0",
+            "skos:altLabel": "BGC Config 8",
+            "skos:notation": "SDN:R18::CB00008",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00008",
             "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/3/"
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/4/"
             },
-            "pav:authoredOn": "2025-12-11 09:34:55.0"
+            "pav:authoredOn": "2026-11-18 10:23:10.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00070/",
@@ -2034,19 +2124,22 @@
             "@type": "skos:Concept"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/",
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/",
             "pav:hasVersion": [
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/1/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/2/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/2/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/3/"
                 }
             ],
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Threshold between depth zone #<N> and depth zone #<N+1> for <short_sensor_name>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "Number of additional raw data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -2056,21 +2149,21 @@
                 "@language": "en",
                 "@value": "accepted"
             },
-            "dc:identifier": "SDN:R18::CB00001",
+            "dc:identifier": "SDN:R18::CB00075",
             "skos:prefLabel": {
                 "@language": "en",
-                "@value": "CONFIG_<short_sensor_name>DepthZone<N>DepthZone<N+1>PressureThreshold_dbar"
+                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>RawDataAcquisition_NUMBER"
             },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:58.0",
-            "skos:altLabel": "BGC Config 1",
-            "skos:notation": "SDN:R18::CB00001",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00001",
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 75",
+            "skos:notation": "SDN:R18::CB00075",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00075",
             "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/3/"
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/4/"
             },
-            "pav:authoredOn": "2025-12-11 09:34:58.0"
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00048b/",
@@ -2397,6 +2490,48 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Sampling period of the <short_sensor_name> during <cycle_phase_name> in the depth zone #<N>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[minutes, seconds, dsec, bar, dbar, cbar, mbar, inHg]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00004",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>SamplingPeriod_seconds"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 4",
+            "skos:notation": "SDN:R18::CB00004",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00004",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00005/",
             "pav:hasVersion": [
                 {
@@ -2473,45 +2608,6 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00017/3/"
             },
             "pav:authoredOn": "2025-12-11 09:34:55.0"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Power acquisition mode for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00074",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>PowerAcquisitionMode_NUMBER"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:57.0",
-            "skos:altLabel": "BGC Config 74",
-            "skos:notation": "SDN:R18::CB00074",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00074",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:57.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00094/",
@@ -2804,6 +2900,48 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Data processing mode for the subsampling #<SubS> of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];SubS:[1..9999];unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00077",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>SubSampling<SubS>DataProcessingMode_NUMBER"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 77",
+            "skos:notation": "SDN:R18::CB00077",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00077",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00218/",
             "pav:hasVersion": [
                 {
@@ -2956,6 +3094,48 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00187/3/"
             },
             "pav:authoredOn": "2026-03-09 09:11:24.0"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/3/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Number of samples for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00089",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>NumberOfSamples_NUMBER"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 89",
+            "skos:notation": "SDN:R18::CB00089",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00089",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00087/",
@@ -3143,84 +3323,6 @@
             "pav:authoredOn": "2026-03-09 09:11:24.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Number of samples for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00089",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>NumberOfSamples_NUMBER"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:53.0",
-            "skos:altLabel": "BGC Config 89",
-            "skos:notation": "SDN:R18::CB00089",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00089",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:53.0"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Start pressure to define the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00071",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>StartPres_dbar"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:54.0",
-            "skos:altLabel": "BGC Config 71",
-            "skos:notation": "SDN:R18::CB00071",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00071",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:54.0"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00043/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00043/1/"
@@ -3326,6 +3428,48 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00007/3/"
             },
             "pav:authoredOn": "2025-12-11 09:34:58.0"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Start pressure to define the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00091",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name>CpAscentPhaseDepthZone<N>StartPres_dbar"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:10.0",
+            "skos:altLabel": "BGC Config 91",
+            "skos:notation": "SDN:R18::CB00091",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00091",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:10.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00040/",
@@ -3584,45 +3728,6 @@
             "pav:authoredOn": "2026-03-09 09:11:25.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Number of additional raw data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00075",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>RawDataAcquisition_NUMBER"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:52.0",
-            "skos:altLabel": "BGC Config 75",
-            "skos:notation": "SDN:R18::CB00075",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00075",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:52.0"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00014/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00014/1/"
@@ -3655,6 +3760,48 @@
                 "@value": "Indicates for which months the ice evasion is active - months in reverse order. This is a parameter for AC1 which provides the months it should be used. Template_Values:{unit:[NUMBER]}."
             },
             "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Sampling period for the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[ minutes, seconds, dsec]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00095",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name>CpAscentPhaseDepthZone<N>SamplingPeriod_seconds"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 95",
+            "skos:notation": "SDN:R18::CB00095",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00095",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00223/",
@@ -3691,6 +3838,9 @@
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00073/",
             "pav:hasVersion": [
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00073/3/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00073/1/"
                 },
                 {
@@ -3715,16 +3865,16 @@
                 "@language": "en",
                 "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>SamplingPeriod_dbar"
             },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:57.0",
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
             "skos:altLabel": "BGC Config 73",
             "skos:notation": "SDN:R18::CB00073",
-            "pav:version": "3",
+            "pav:version": "4",
             "dce:identifier": "SDN:R18::CB00073",
             "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00073/3/"
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00073/4/"
             },
-            "pav:authoredOn": "2025-12-11 09:34:57.0"
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00044/",
@@ -3801,45 +3951,6 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/4/"
             },
             "pav:authoredOn": "2026-03-09 09:11:25.0"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Data processing mode for the subsampling #<SubS> of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];SubS:[1..9999];unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00077",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>SubSampling<SubS>DataProcessingMode_NUMBER"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:55.0",
-            "skos:altLabel": "BGC Config 77",
-            "skos:notation": "SDN:R18::CB00077",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00077",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:55.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00192/",
@@ -5165,45 +5276,6 @@
             "pav:authoredOn": "2026-03-09 09:11:25.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Data of the <short_sensor_name> can be reported as they have been sampled or synchronized with one CTD parameter (PRES or TEMP or PSAL). The synchronization is done with the timely closest sample of the CTD (see float manual for details). Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Stm, Suna, Sfet];N:[1..25];unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00069",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name>DepthZone<N>DataSynchronizationMode_NUMBER"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:57.0",
-            "skos:altLabel": "BGC Config 69",
-            "skos:notation": "SDN:R18::CB00069",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00069",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:57.0"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00080/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00080/1/"
@@ -5712,6 +5784,48 @@
             "pav:authoredOn": "2026-03-05 17:07:34.0"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "SlicesThickness of the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00093",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name>CpAscentPhaseDepthZone<N>SlicesThickness_dbar"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 93",
+            "skos:notation": "SDN:R18::CB00093",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00093",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00155/",
             "pav:hasVersion": [
                 {
@@ -6047,45 +6161,6 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00020/4/"
             },
             "pav:authoredOn": "2026-03-09 09:11:24.0"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Sampling period of the <short_sensor_name> during <cycle_phase_name> in the depth zone #<N>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[minutes, seconds, dsec, bar, dbar, cbar, mbar, inHg]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00004",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>SamplingPeriod_seconds"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:58.0",
-            "skos:altLabel": "BGC Config 4",
-            "skos:notation": "SDN:R18::CB00004",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00004",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:58.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00099/",
@@ -6451,45 +6526,6 @@
             "pav:authoredOn": "2025-12-11 09:34:53.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/1/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/2/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Power acquisition mode of the <short_sensor_name> in the depth zone #<N> (0 : none, 2 : pulsed, 3 : continuous). Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..25];unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00008",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name>DepthZone<N>PowerAcquisitionMode_NUMBER"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:53.0",
-            "skos:altLabel": "BGC Config 8",
-            "skos:notation": "SDN:R18::CB00008",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00008",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:53.0"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00185/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00185/1/"
@@ -6522,45 +6558,6 @@
                 "@value": "Duration of the last pump action of the buoyancy acquisition phase. Template_Values:{unit:[seconds, dsec, csec, msec, usec]}."
             },
             "@type": "skos:Concept"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Number of subsamplings of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00076",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>NumberOfSubSampling_NUMBER"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:55.0",
-            "skos:altLabel": "BGC Config 76",
-            "skos:notation": "SDN:R18::CB00076",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00076",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:55.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00072/",
@@ -6942,6 +6939,48 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/3/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Power acquisition mode for the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00074",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>PowerAcquisitionMode_NUMBER"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 74",
+            "skos:notation": "SDN:R18::CB00074",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00074",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00156/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00156/1/"
@@ -7164,6 +7203,48 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Number of subsamplings of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00076",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>NumberOfSubSampling_NUMBER"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 76",
+            "skos:notation": "SDN:R18::CB00076",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00076",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00115/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00115/1/"
@@ -7269,45 +7350,6 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00006/3/"
             },
             "pav:authoredOn": "2025-12-11 09:34:58.0"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Start pressure to define the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00091",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name>CpAscentPhaseDepthZone<N>StartPres_dbar"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:53.0",
-            "skos:altLabel": "BGC Config 91",
-            "skos:notation": "SDN:R18::CB00091",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00091",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:53.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00168/",
@@ -7568,6 +7610,48 @@
             "pav:authoredOn": "2025-12-11 09:34:56.0"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Data processing rate for the subsampling #<SubS> of the data sampled in the depth zone #<N> of the <short_sensor_name> sensor while sampling during the <cycle_phase_name> phase of the cycle. Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];cycle_phase_name:[AscentPhase, BuoyancyReductionPhase, DescentToParkPhase, DescentToProfPhase, ParkDriftPhase, ProfDriftPhase, SurfaceDriftPhase];N:[1..25];SubS:[1..9999];unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00078",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>SubSampling<SubS>DataProcessingRate_NUMBER"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
+            "skos:altLabel": "BGC Config 78",
+            "skos:notation": "SDN:R18::CB00078",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00078",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00127/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00127/1/"
@@ -7600,45 +7684,6 @@
                 "@value": "Number of samples per value reported when the float reports average values. For example, for a float that samples hourly during the park period for 105 hours, and reports the average P and T, this would be 105. Template_Values:{unit:[COUNT]}."
             },
             "@type": "skos:Concept"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/1/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/2/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "SlicesThickness of the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00093",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name>CpAscentPhaseDepthZone<N>SlicesThickness_dbar"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:57.0",
-            "skos:altLabel": "BGC Config 93",
-            "skos:notation": "SDN:R18::CB00093",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00093",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:57.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00054/",
@@ -7860,45 +7905,6 @@
             "pav:authoredOn": "2025-12-11 09:34:56.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/1/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/2/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Sampling period for the ascent depth zone #<N> of the <short_sensor_name> sensor used in continuous profiling mode. Template_Values:{short_sensor_name:[Ctd, Sfet];N:[1..25];unit:[ minutes, seconds, dsec]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00095",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name>CpAscentPhaseDepthZone<N>SamplingPeriod_seconds"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:55.0",
-            "skos:altLabel": "BGC Config 95",
-            "skos:notation": "SDN:R18::CB00095",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00095",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:55.0"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00029/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00029/1/"
@@ -8085,6 +8091,9 @@
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00072/",
             "pav:hasVersion": [
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00072/3/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00072/2/"
                 },
                 {
@@ -8109,16 +8118,16 @@
                 "@language": "en",
                 "@value": "CONFIG_<short_sensor_name><cycle_phase_name>DepthZone<N>StopPres_dbar"
             },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:59.0",
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:09.0",
             "skos:altLabel": "BGC Config 72",
             "skos:notation": "SDN:R18::CB00072",
-            "pav:version": "3",
+            "pav:version": "4",
             "dce:identifier": "SDN:R18::CB00072",
             "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00072/3/"
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00072/4/"
             },
-            "pav:authoredOn": "2025-12-11 09:34:59.0"
+            "pav:authoredOn": "2026-11-18 10:23:09.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00044/",
@@ -9075,6 +9084,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00002/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00002/3/"
                 }
             ],
             "@type": "skos:Concept",
@@ -9095,16 +9107,16 @@
                 "@language": "en",
                 "@value": "CONFIG_<short_sensor_name>DepthZone<N>SlicesThickness_dbar"
             },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:58.0",
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:10.0",
             "skos:altLabel": "BGC Config 2",
             "skos:notation": "SDN:R18::CB00002",
-            "pav:version": "3",
+            "pav:version": "4",
             "dce:identifier": "SDN:R18::CB00002",
             "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00002/3/"
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00002/4/"
             },
-            "pav:authoredOn": "2025-12-11 09:34:58.0"
+            "pav:authoredOn": "2026-11-18 10:23:10.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00017/",
@@ -9784,6 +9796,48 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00067/3/"
             },
             "pav:authoredOn": "2025-12-11 09:34:57.0"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/3/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Threshold between depth zone #<N> and depth zone #<N+1> for <short_sensor_name>. Template_Values:{short_sensor_name:[Crover, Ctd, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Suna];N:[1..25];unit:[bar, dbar, cbar, mbar, inHg]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00001",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name>DepthZone<N>DepthZone<N+1>PressureThreshold_dbar"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:10.0",
+            "skos:altLabel": "BGC Config 1",
+            "skos:notation": "SDN:R18::CB00001",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00001",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:10.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00034/",
@@ -10807,6 +10861,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00092/1/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00092/3/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00092/2/"
                 }
             ],
@@ -10828,16 +10885,16 @@
                 "@language": "en",
                 "@value": "CONFIG_<short_sensor_name>CpAscentPhaseDepthZone<N>StopPres_dbar"
             },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:57.0",
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:10.0",
             "skos:altLabel": "BGC Config 92",
             "skos:notation": "SDN:R18::CB00092",
-            "pav:version": "3",
+            "pav:version": "4",
             "dce:identifier": "SDN:R18::CB00092",
             "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00092/3/"
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00092/4/"
             },
-            "pav:authoredOn": "2025-12-11 09:34:57.0"
+            "pav:authoredOn": "2026-11-18 10:23:10.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00084/",
@@ -10981,45 +11038,6 @@
             "@type": "skos:Concept"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/2/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/1/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Data processing output of the <short_sensor_name> in the depth zone #<N> (0 : raw, 1 : average, 7 : average/median/standard deviation). Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];N:[1..25];unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "false",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "dc:identifier": "SDN:R18::CB00009",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_<short_sensor_name>DepthZone<N>DataProcessingMode_NUMBER"
-            },
-            "owl:versionInfo": "3",
-            "dc:date": "2025-12-11 09:34:59.0",
-            "skos:altLabel": "BGC Config 9",
-            "skos:notation": "SDN:R18::CB00009",
-            "pav:version": "3",
-            "dce:identifier": "SDN:R18::CB00009",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/3/"
-            },
-            "pav:authoredOn": "2025-12-11 09:34:59.0"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00051/",
             "pav:hasVersion": [
                 {
@@ -11057,6 +11075,48 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00051/3/"
             },
             "pav:authoredOn": "2025-12-11 09:34:57.0"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Data processing output of the <short_sensor_name> in the depth zone #<N> (0 : raw, 1 : average, 7 : average/median/standard deviation). Template_Values:{short_sensor_name:[Crover, Ctd, Cyc, Eco, Flbb, Flntu, Ocr, Optode, Sfet, Stm, Suna];N:[1..25];unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CB00009",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_<short_sensor_name>DepthZone<N>DataProcessingMode_NUMBER"
+            },
+            "owl:versionInfo": "4",
+            "dc:date": "2026-11-18 10:23:10.0",
+            "skos:altLabel": "BGC Config 9",
+            "skos:notation": "SDN:R18::CB00009",
+            "pav:version": "4",
+            "dce:identifier": "SDN:R18::CB00009",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/4/"
+            },
+            "pav:authoredOn": "2026-11-18 10:23:10.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00058/",
@@ -12090,6 +12150,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00098/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00033/"
                 },
                 {
@@ -12159,6 +12222,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00186/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00061/"
                 },
                 {
@@ -12210,7 +12276,7 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00066/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00070/"
@@ -12225,7 +12291,7 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00162/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00048b/"
@@ -12255,13 +12321,13 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00195/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00005/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00017/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00094/"
@@ -12288,6 +12354,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00052/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00218/"
                 },
                 {
@@ -12298,6 +12367,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00187/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00087/"
@@ -12315,12 +12387,6 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00076/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00089/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00071/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00043/"
                 },
                 {
@@ -12328,6 +12394,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00007/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00040/"
@@ -12351,10 +12420,10 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00142/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00075/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00014/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00014/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00223/"
@@ -12367,9 +12436,6 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00077/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00192/"
@@ -12480,9 +12546,6 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00210/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00069/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00080/"
                 },
                 {
@@ -12525,6 +12588,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00206/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00155/"
                 },
                 {
@@ -12550,9 +12616,6 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00020/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00004/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00099/"
@@ -12585,13 +12648,7 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00023/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00008/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00185/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00072/"
@@ -12627,6 +12684,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00030/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00074/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00156/"
                 },
                 {
@@ -12645,6 +12705,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00171/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00115/"
                 },
                 {
@@ -12652,9 +12715,6 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00006/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00091/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00168/"
@@ -12678,10 +12738,10 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00040/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00127/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00078/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00093/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00127/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00054/"
@@ -12700,9 +12760,6 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00042/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00095/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00029/"
@@ -12861,6 +12918,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00067/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00001/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00034/"
                 },
                 {
@@ -12960,10 +13020,10 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00045/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00051/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00051/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00058/"
@@ -13052,8 +13112,8 @@
             "dc:description": "List of float configuration settings selected by the float Principal Investigator (PI). Configuration parameters selected for a float are stored in the float 'meta.nc' file, under CONFIG_PARAMETER_NAME and LAUNCH_CONFIG_PARAMETER_NAME, which are populated by R18 prefLabel. Detailed information (incl. Template_Values explanation) is in the user manual (https://dx.doi.org/10.13155/29825), in the Reference Table 18 section.",
             "dc:title": "Argo configuration parameter names",
             "skos:prefLabel": "Argo configuration parameter names",
-            "owl:versionInfo": "12",
-            "dc:date": "2026-05-16 03:00:01.0",
+            "owl:versionInfo": "13",
+            "dc:date": "2026-11-19 02:00:01.0",
             "skos:altLabel": "CONFIG_PARAMETER_NAME",
             "dc:creator": "Argo Data Management Team",
             "dc:alternative": "CONFIG_PARAMETER_NAME",
