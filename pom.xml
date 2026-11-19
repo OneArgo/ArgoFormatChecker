@@ -20,6 +20,18 @@
     <module>file_checker_exec</module>
   </modules>
 
+	<!--Distribution-->
+	<distributionManagement>
+		<repository>
+			<id>ifr-gitlab-project</id>
+			<url>https://gitlab.ifremer.fr/api/v4/projects/4888/packages/maven</url>
+		</repository>
+		<snapshotRepository>
+			<id>ifr-gitlab-project</id>
+			<url>https://gitlab.ifremer.fr/api/v4/projects/4888/packages/maven</url>
+		</snapshotRepository>
+	</distributionManagement>
+
   <build>
     <pluginManagement>
       <plugins>
