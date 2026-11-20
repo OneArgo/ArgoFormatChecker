@@ -1088,14 +1088,16 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			Pattern pattern_sn = Pattern.compile(".*?(\\d)+.*?");
 			Matcher m_sn = pattern_sn.matcher(""); 
 			
-			if (launch_date.after(launch_date_limit)){
-				String sn=sensorSerialNumber[n];
-				m_sn=pattern_sn.matcher(sn);
-				if (sn.length() <= 0) {
-					validationResult.addWarning("SENSOR_SERIAL_NO is empty for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
-				}else{				
-					if (!m_sn.matches()){
-						validationResult.addWarning("SENSOR_SERIAL_NO [" + (n + 1) + "]: '"+ sn + "' does not contain any number for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+			if (!snsr.equals("FLOATCLOCK_MTIME")) {
+				if (launch_date.after(launch_date_limit)){
+					String sn=sensorSerialNumber[n];
+					m_sn=pattern_sn.matcher(sn);
+					if (sn.length() <= 0) {
+						validationResult.addWarning("SENSOR_SERIAL_NO is empty for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+					}else{				
+						if (!m_sn.matches()){
+							validationResult.addWarning("SENSOR_SERIAL_NO [" + (n + 1) + "]: '"+ sn + "' does not contain any number for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+						}
 					}
 				}
 			}

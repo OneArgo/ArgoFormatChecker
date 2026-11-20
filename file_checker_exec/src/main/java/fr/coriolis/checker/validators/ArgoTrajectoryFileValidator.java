@@ -322,7 +322,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 		}
 
 		fail = outputMessage("CYCLE_NUMBER_INDEX_ADJUSTED"						, adjSet		, "Set in real-time when it should not", "cycle", fail);
-		fail = outputMessage("CYCLE_NUMBER_INDEX / CYCLE_NUMBER_ADJUSTED_INDEX"	, dupIndex		, "uplicate cycle number", "cycle", fail);
+		fail = outputMessage("CYCLE_NUMBER_INDEX / CYCLE_NUMBER_ADJUSTED_INDEX"	, dupIndex		, "Duplicate cycle number", "cycle", fail);
 		fail = outputMessage("CYCLE_NUMBER_ADJUSTED_INDEX"						, invAdjCyc		, "Invalid cycle number", "cycle", fail);
 		fail = outputMessage("CYCLE_NUMBER_INDEX"								, invCyc		, "Invalid cycle number", "cycle", fail);
 		fail = outputMessage("CYCLE_NUMBER_ADJUSTED_INDEX"						, missDCyc		, "Missing in delayed-mode", "cycle", fail);
@@ -2284,7 +2284,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			fail = outputMessage(varName+ "_ERROR"	, errNotMissAmode	, "Not FillValue when A-mode", "measurement", fail);
 			fail = outputMessage(varName+ "_ERROR"	, errNotSetDmode	, "FillValue when D-mode", "measurement", fail);
 			
-			fail = outputMessage(varName+ "_QC"	, incNotMeas		, "Inconsistent ' ' with PARAM_QC", "measurement", fail);
+			fail = outputMessage(varName+ "_QC"	, incNotMeas		, "Inconsistent ' ' with "+varName.replace("_ADJUSTED","")+"_QC", "measurement", fail);
 			fail = outputMessage(varName+ "_QC"	, invQC				, "Invalid", "measurement", fail);
 			fail = outputMessage(varName+ "_QC"	, missAdj			, "FillValue where QC not ' ' or '9'", "measurement", fail);
 
@@ -2293,9 +2293,9 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			fail = outputMessage(varName			, inf		, "Inf", "measurement", fail);
 			fail = outputMessage(varName+ "_ERROR"	, infErr	, "Inf", "measurement", fail);
 			
-			fail = outputMessage(varName			, notMissAdj	, "Not FillValue where PARAM is FillValue", "measurement", fail);
-			fail = outputMessage(varName+ "_QC"		, notMissAdjQc	, "Not '9' where PARAM is FillValue", "measurement", fail);
-			fail = outputMessage(varName+ "_ERROR"	, notMissErr	, "Not FillValue where PARAM is FillValue", "measurement", fail);
+			fail = outputMessage(varName			, notMissAdj	, "Not FillValue where "+varName.replace("_ADJUSTED","")+" is FillValue", "measurement", fail);
+			fail = outputMessage(varName+ "_QC"		, notMissAdjQc	, "Not '9' where "+varName.replace("_ADJUSTED","")+" is FillValue", "measurement", fail);
+			fail = outputMessage(varName+ "_ERROR"	, notMissErr	, "Not FillValue where "+varName.replace("_ADJUSTED","")+" is FillValue", "measurement", fail);
 			
 			fail = outputMessage(varName			, notNotMeas	, "Not FillValue where QC is set to ' '", "measurement", fail);
 			fail = outputMessage(varName			, rNotMiss		, "Not FillValue when R-mode", "measurement", fail);
