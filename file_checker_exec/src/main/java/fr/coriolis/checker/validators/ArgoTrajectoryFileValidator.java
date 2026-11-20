@@ -339,7 +339,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 		if (core) {
 			cycleAdj = arFile.readIntArr("CYCLE_NUMBER_ADJUSTED");
 		}
-
+		
 		adjSet.reset();
 		invAdjCyc.reset();
 		invCyc.reset();
@@ -352,10 +352,13 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 		for (int n = 0; n < nMeasure; n++) {
 			int num = cycle[n];
 			int numAdj = fillCycNum;
-
+			
+			
+					
 			if (core) {
 				numAdj = cycleAdj[n];
 			}
+
 
 			// =======
 			// CK_0219
@@ -409,7 +412,6 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				// ===========
 				if (core && numAdj != fillCycNum) {
 					// ..cycle_number_index_adjusted_index set in r-mode <---- error
-
 					adjSet.increment(n);
 				}
 

@@ -255,6 +255,45 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Median temperature of the mixed layer samples taken. Template_Values:{unit:[degC, mdegC]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R14::T000015",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "TEMP_MixedLayerMedian_degC"
+            },
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "15",
+            "skos:notation": "SDN:R14::T000015",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R14::T000015",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000492/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000492/1/"
@@ -1607,6 +1646,45 @@
                 "@value": "DOXY profile reduction Deep zone slices thickness - ETF. Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Status of profile upcast (0=UPCAST_BUSY 1=UPCST_DONE 2=UPCAST_TIMEOUT 3=UPCAST_ICE_DETECTION). Template_Values:{unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R14::T000274",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "FLAG_AscendingProfile_NUMBER"
+            },
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "274",
+            "skos:notation": "SDN:R14::T000274",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R14::T000274",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000552/",
@@ -3054,6 +3132,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200292/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200292/1/"
+            },
+            "dce:identifier": "SDN:R14::T200292",
+            "pav:version": "1",
+            "skos:notation": "SDN:R14::T200292",
+            "skos:altLabel": "292.2",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "FLAG_IceDetectionValue_NUMBER"
+            },
+            "dc:identifier": "SDN:R14::T200292",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Indicates the value transmitted by the float for the ice algorithm (varies by float type, see Transmitted Status Value (tech) column in the float specific lookup tables in the Argo Trajectory Cookbook). Template_Values:{unit:[NUMBER]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000105/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000105/1/"
@@ -3575,6 +3684,45 @@
                 "@value": "Number of hydraulic packets used to transmit hydraulic (pump or valve) actions performed during the cycle. Template_Values:{unit:[COUNT]}."
             },
             "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Infimum of the mixed-layer median temperature since the last successful telemetry (i.e. greatest lower bound of subset of mixed layer temp). Template_Values:{unit:[degC, mdegC]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R14::T000016",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "TEMP_MixedLayerInfimum_degC"
+            },
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "16",
+            "skos:notation": "SDN:R14::T000016",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R14::T000016",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000018/",
@@ -7773,6 +7921,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T100016/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T100016/1/"
+            },
+            "dce:identifier": "SDN:R14::T100016",
+            "pav:version": "1",
+            "skos:notation": "SDN:R14::T100016",
+            "skos:altLabel": "16.1",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "TEMP_MixedLayerMinimum_degC"
+            },
+            "dc:identifier": "SDN:R14::T100016",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Minimum temperature of the mixed layer samples taken. Template_Values:{unit:[degC, mdegC]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200126/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200126/1/"
@@ -9105,40 +9284,6 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Surface pressure offset measurement which is then used to correct pressure on board the float. Used for SOLO-SIO floats that transmit surface pressure before reset with 0.04db resolution - may be used for other floats as well. This is a relative offset and no further correction is required. Autocorrected. Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
-            },
-            "@type": "skos:Concept"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/1/"
-            },
-            "pav:authoredOn": "2025-12-11 11:03:58.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/2/"
-            },
-            "dce:identifier": "SDN:R14::T000292",
-            "pav:version": "2",
-            "skos:notation": "SDN:R14::T000292",
-            "skos:altLabel": "292",
-            "dc:date": "2025-12-11 11:03:58.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "FLAG_IceDetected_COUNT"
-            },
-            "dc:identifier": "SDN:R14::T000292",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Aborted profile. If unit = COUNT or NUMBER, it increments by one for each profile interrupted by ice detection. If units are bit then represents the ice evasion record for the last 8 profiles with the latest profile in the least significant bit. Template_Values:{unit:[LOGICAL, bit, NUMBER, COUNT]}."
             },
             "@type": "skos:Concept"
         },
@@ -12108,40 +12253,6 @@
             "@type": "skos:Concept"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/1/"
-            },
-            "pav:authoredOn": "2025-12-11 11:04:22.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/2/"
-            },
-            "dce:identifier": "SDN:R14::T000015",
-            "pav:version": "2",
-            "skos:notation": "SDN:R14::T000015",
-            "skos:altLabel": "15",
-            "dc:date": "2025-12-11 11:04:22.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "TEMP_MixedLayerMedian_degC"
-            },
-            "dc:identifier": "SDN:R14::T000015",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Median of the mixed layer samples taken. Template_Values:{unit:[degC, mdegC]}."
-            },
-            "@type": "skos:Concept"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000391/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000391/1/"
@@ -12794,6 +12905,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Clock time when End of Life mode starts. Template_Values:{unit:[YYYYMMDD, HHMMSS, YYYYMMDDHHMMSS, HHMM, MMSS, YYYY, DD, HH, MM]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T100292/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T100292/1/"
+            },
+            "dce:identifier": "SDN:R14::T100292",
+            "pav:version": "1",
+            "skos:notation": "SDN:R14::T100292",
+            "skos:altLabel": "292.1",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "FLAG_IceAlgorithmActivated_LOGICAL"
+            },
+            "dc:identifier": "SDN:R14::T100292",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Indicates whether the Ice Algorithm was activated or not for this particular cycle (0 = no, 1 = yes). Template_Values:{unit:[LOGICAL]}."
             },
             "@type": "skos:Concept"
         },
@@ -14906,40 +15048,6 @@
             "pav:authoredOn": "2026-01-19 15:35:33.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/1/"
-            },
-            "pav:authoredOn": "2025-12-11 11:04:58.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/2/"
-            },
-            "dce:identifier": "SDN:R14::T000016",
-            "pav:version": "2",
-            "skos:notation": "SDN:R14::T000016",
-            "skos:altLabel": "16",
-            "dc:date": "2025-12-11 11:04:58.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "TEMP_MixedLayerInfimum_degC"
-            },
-            "dc:identifier": "SDN:R14::T000016",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Infimum of the mixed-layer median temperature since the last successful telemetry. Template_Values:{unit:[degC, mdegC]}."
-            },
-            "@type": "skos:Concept"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000263/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000263/1/"
@@ -16783,6 +16891,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200016/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200016/1/"
+            },
+            "dce:identifier": "SDN:R14::T200016",
+            "pav:version": "1",
+            "skos:notation": "SDN:R14::T200016",
+            "skos:altLabel": "16.2",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "TEMP_IceAvoidance_degC"
+            },
+            "dc:identifier": "SDN:R14::T200016",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Temperature when the float avoids (or is beneath) ice. Some floats report this temperature value along with the pressure value when the ice algorithm returns a positive result. Template_Values:{unit:[degC, mdegC]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000418/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000418/1/"
@@ -17970,40 +18109,6 @@
             "@type": "skos:Concept"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/1/"
-            },
-            "pav:authoredOn": "2025-12-11 11:04:39.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/2/"
-            },
-            "dce:identifier": "SDN:R14::T000274",
-            "pav:version": "2",
-            "skos:notation": "SDN:R14::T000274",
-            "skos:altLabel": "274",
-            "dc:date": "2025-12-11 11:04:39.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "FLAG_AscendingProfile_NUMBER"
-            },
-            "dc:identifier": "SDN:R14::T000274",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Status of profile upcast. 0=UPCAST_BUSY 1=UPCST_DONE 2=UPCAST_TIMEOUT 3=UPCAST_ICE_DETECTION. Template_Values:{unit:[NUMBER]}."
-            },
-            "@type": "skos:Concept"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000423/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000423/1/"
@@ -18107,37 +18212,42 @@
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T300407/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T300407/1/"
-            },
-            "pav:authoredOn": "2025-12-11 11:04:14.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T300407/2/"
-            },
-            "dce:identifier": "SDN:R14::T300407",
-            "pav:version": "2",
-            "skos:notation": "SDN:R14::T300407",
-            "skos:altLabel": "407.3",
-            "dc:date": "2025-12-11 11:04:14.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T300407/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T300407/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
                 "@language": "en",
-                "@value": "PRES_IceAvoidance_dbar"
+                "@value": "Pressure when the float avoids (or is beneath) ice. Help determining the pressure reached when the float either aborts ascent due to the ice algorithm or is unable to progress to the surface as the float is stuck beneath an ice cap. If more than one pressure value is reported by the float as part of the ice algorithm, the shallowest value is reported by DACs. Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
             },
-            "dc:identifier": "SDN:R14::T300407",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
             "skos:note": {
                 "@language": "en",
                 "@value": "accepted"
             },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
+            "dc:identifier": "SDN:R14::T300407",
+            "skos:prefLabel": {
                 "@language": "en",
-                "@value": "Pressure when float avoids ice. Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "PRES_IceAvoidance_dbar"
             },
-            "@type": "skos:Concept"
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "407.3",
+            "skos:notation": "SDN:R14::T300407",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R14::T300407",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T300407/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000084/",
@@ -22506,6 +22616,45 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Indicates whether the ice avoidance algorithm was triggered (or not). If units are COUNT then this value is the aborted profile count - increments by one for each profile where ice detection returns true. If units are bit then represents the Ice Evasion Record (IER) for the last 8 profiles with the latest profile in the least significant bit. If units are LOGICAL then this value is 1 when ice detection returns true, or 0 if not. Template_Values:{unit:[LOGICAL, bit, COUNT]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R14::T000292",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "FLAG_IceDetected_COUNT"
+            },
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "292",
+            "skos:notation": "SDN:R14::T000292",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R14::T000292",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R14/current/",
             "skos:member": [
                 {
@@ -22528,6 +22677,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000215/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000492/"
@@ -22645,6 +22797,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000384/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000552/"
@@ -22770,6 +22925,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000072/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200292/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000105/"
                 },
                 {
@@ -22813,6 +22971,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200112/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000018/"
@@ -23172,6 +23333,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T100271/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T100016/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200126/"
                 },
                 {
@@ -23287,9 +23451,6 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000045/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T100104/"
@@ -23547,9 +23708,6 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000456/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000015/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000391/"
                 },
                 {
@@ -23605,6 +23763,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000073/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T100292/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000351/"
@@ -23790,9 +23951,6 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000556/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000016/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000263/"
                 },
                 {
@@ -23952,6 +24110,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000459/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T200016/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000418/"
                 },
                 {
@@ -24052,9 +24213,6 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000346/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000274/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000423/"
@@ -24438,10 +24596,13 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000376/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000023/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000365/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000365/"
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000292/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R14/current/T000023/"
                 }
             ],
             "@type": "skos:Collection",
@@ -24449,8 +24610,8 @@
             "dc:description": "List of technical parameters reported by a float at every cycle. Technical parameter names are stored in the float 'tech.nc' file, under TECHNICAL_PARAMETER_NAME, which is populated by R14 prefLabel. Detailed information (incl. Template_Values explanation) is in the user manual (https://dx.doi.org/10.13155/29825), in the Reference Table 14 section.",
             "dc:title": "Argo technical parameter names",
             "skos:prefLabel": "Argo technical parameter names",
-            "owl:versionInfo": "8",
-            "dc:date": "2026-07-25 03:00:01.0",
+            "owl:versionInfo": "9",
+            "dc:date": "2026-11-20 02:00:01.0",
             "skos:altLabel": "TECHNICAL_PARAMETER_NAME",
             "dc:creator": "Argo Data Management Team",
             "dc:alternative": "TECHNICAL_PARAMETER_NAME",

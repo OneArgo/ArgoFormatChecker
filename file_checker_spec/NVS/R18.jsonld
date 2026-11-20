@@ -335,6 +335,51 @@
             "pav:authoredOn": "2025-12-11 09:34:56.0"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/4/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Never used on the GDAC. Last day of the year during which telemetry is attempted during the Surface phase. When the float surfaces on a day that is not specified, it does not attempt telemetry and immediately begins the Park Descent phase for the next profiling cycle. TelemetryDays are specified with a start day and an end day. The start day is the first day of the transmit season for the year. The end day is the last day of the transmit season for the year. A setting of 0 0 disables TelemetryDays, and the float attempts telemetry during each Surface Phase. Template_Values:{unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CC00093",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionEndTelemetryDay_NUMBER"
+            },
+            "owl:versionInfo": "5",
+            "dc:date": "2026-11-19 13:02:26.0",
+            "skos:altLabel": "Core Config 93",
+            "skos:notation": "SDN:R18::CC00093",
+            "pav:version": "5",
+            "dce:identifier": "SDN:R18::CC00093",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/5/"
+            },
+            "pav:authoredOn": "2026-11-19 13:02:26.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00064/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00064/1/"
@@ -704,6 +749,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Maximum transmission period for one telemetry session (if overcrossed, the float disconnects, starts a new cycle and will transmit the remaining stored data at the next transmission session). Template_Values:{unit:[hours, minutes, seconds]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000246/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000246/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000246",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000246",
+            "skos:altLabel": "Core Config 246",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceGuardManufacturer_NUMBER"
+            },
+            "dc:identifier": "SDN:R18::CC000246",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Ice Guard manufacturer name (1 = University of Washington, 2 = TWR, 3 = MRV, 4 = NKE). Template_Values:{unit:[NUMBER]}."
             },
             "@type": "skos:Concept"
         },
@@ -2242,40 +2318,6 @@
             "pav:authoredOn": "2026-03-09 09:11:24.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/1/"
-            },
-            "pav:authoredOn": "2025-12-12 11:41:04.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/2/"
-            },
-            "dce:identifier": "SDN:R18::CC00073",
-            "pav:version": "2",
-            "skos:notation": "SDN:R18::CC00073",
-            "skos:altLabel": "Core Config 73",
-            "dc:date": "2025-12-12 11:41:04.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_IceDetectionConsecutiveDetectionBeforeFloatSurfaceInhibition_Number"
-            },
-            "dc:identifier": "SDN:R18::CC00073",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Number of consecutive ISA detections before float surface inhibition. If fewer consecutive ice detections are made, then the float will immediately seek the surface if mixed layer temp is warm. Template_Values:{unit:[NUMBER]}."
-            },
-            "@type": "skos:Concept"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00099/",
             "pav:hasVersion": [
                 {
@@ -2692,37 +2734,42 @@
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00077/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00077/1/"
-            },
-            "pav:authoredOn": "2025-12-12 11:41:11.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00077/2/"
-            },
-            "dce:identifier": "SDN:R18::CC00077",
-            "pav:version": "2",
-            "skos:notation": "SDN:R18::CC00077",
-            "skos:altLabel": "Core Config 77",
-            "dc:date": "2025-12-12 11:41:11.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00077/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00077/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
                 "@language": "en",
-                "@value": "CONFIG_IceDetectionMixedLayerPMax_dbar"
+                "@value": "Maximum sampling pressure used by ice cover detection algorithm (i.e., deepest pressure threshold for ice detection algorithm). Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
             },
-            "dc:identifier": "SDN:R18::CC00077",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
             "skos:note": {
                 "@language": "en",
                 "@value": "accepted"
             },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
+            "dc:identifier": "SDN:R18::CC00077",
+            "skos:prefLabel": {
                 "@language": "en",
-                "@value": "Maximum sampling pressure used by ice cover detection algorithm (i.e., start pressure threshold for ice detection algorithm). Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "CONFIG_IceDetectionMixedLayerPMax_dbar"
             },
-            "@type": "skos:Concept"
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "Core Config 77",
+            "skos:notation": "SDN:R18::CC00077",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R18::CC00077",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00077/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00029/",
@@ -3014,6 +3061,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Maximum number of GPS location acquisition retries before it resets the GPS. Template_Values:{unit:[COUNT]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000252/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000252/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000252",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000252",
+            "skos:altLabel": "Core Config 252",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionIceDescentTimeout_minutes"
+            },
+            "dc:identifier": "SDN:R18::CC000252",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Amount of time allowed for the float to descend from its current depth by the number of decibars specified by CONFIG_IceDetectionIceDescentPressure. Should the float not reach this depth in this period, it will begin the Ice Ascent cycle. CONFIG_IceDetectionIceDescentTimeout is also used to manage the float's descent rate. The float will attempt to descend by CONFIG_IceDetectionIceDescentPressure just before CONFIG_IceDetectionIceDescentTimeout, which should be set to prevent the float from having to pull in an excess amount of oil to descend by CONFIG_IceDetectionIceDescentPressure too quickly and have to pump that extra oil back out, but not too long where the descent would not be completed. Template_Values:{unit:[minutes, seconds]}."
             },
             "@type": "skos:Concept"
         },
@@ -3911,48 +3989,6 @@
             "@type": "skos:Concept"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/1/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/3/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/2/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Never used on the GDAC. Last day of the year during which telemetry is attempted during the Surface phase. When the float surfaces on a day that is not specified, it does not attempt telemetry and immediately begins the Park Descent phase for the next profiling cycle. TelemetryDays are specified with a start day and an end day. The start day is the first day of the transmit season for the year. The end day is the last day of the transmit season for the year. A setting of 0 0 disables TelemetryDays, and the float attempts telemetry during each Surface Phase. Template_Values:{unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "true",
-            "skos:note": {
-                "@language": "en",
-                "@value": "deprecated"
-            },
-            "dc:identifier": "SDN:R18::CC00093",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_IceDetectionEndTelemetryDay_NUMBER"
-            },
-            "owl:versionInfo": "4",
-            "dc:date": "2026-03-09 09:11:25.0",
-            "skos:altLabel": "Core Config 93",
-            "skos:notation": "SDN:R18::CC00093",
-            "pav:version": "4",
-            "dce:identifier": "SDN:R18::CC00093",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/4/"
-            },
-            "pav:authoredOn": "2026-03-09 09:11:25.0"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00192/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00192/1/"
@@ -4199,6 +4235,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Float waiting period before the first cycle of its mission. Template_Values:{unit:[days, hours, minutes, seconds]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000250/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000250/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000250",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000250",
+            "skos:altLabel": "Core Config 250",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionIceDescentNudge_COUNT"
+            },
+            "dc:identifier": "SDN:R18::CC000250",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Number of counts to remove from the current buoyancy position so as to incrementally decrease the buoyancy of the float to descend by CONFIG_IceDetectionIceDescentPressure. Template_Values:{unit:[COUNT]}."
             },
             "@type": "skos:Concept"
         },
@@ -4454,48 +4521,6 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00003/3/"
             },
             "pav:authoredOn": "2025-12-11 09:34:55.0"
-        },
-        {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/",
-            "pav:hasVersion": [
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/1/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/3/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/2/"
-                }
-            ],
-            "@type": "skos:Concept",
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Never used on the GDAC. First day of the year during which telemetry is attempted during the Surface phase. When the float surfaces on a day that is not specified, it does not attempt telemetry and immediately begins the Park Descent phase for the next profiling cycle. TelemetryDays are specified with a start day and an end day. The start day is the first day of the transmit season for the year. The end day is the last day of the transmit season for the year. A setting of 0 0 disables TelemetryDays, and the float attempts telemetry during each Surface Phase. Template_Values:{unit:[NUMBER]}."
-            },
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "owl:deprecated": "true",
-            "skos:note": {
-                "@language": "en",
-                "@value": "deprecated"
-            },
-            "dc:identifier": "SDN:R18::CC00092",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_IceDetectionFirstTelemetryDay_NUMBER"
-            },
-            "owl:versionInfo": "4",
-            "dc:date": "2026-03-09 09:11:25.0",
-            "skos:altLabel": "Core Config 92",
-            "skos:notation": "SDN:R18::CC00092",
-            "pav:version": "4",
-            "dce:identifier": "SDN:R18::CC00092",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/4/"
-            },
-            "pav:authoredOn": "2026-03-09 09:11:25.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00145/",
@@ -5451,6 +5476,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000245/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000245/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000245",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000245",
+            "skos:altLabel": "Core Config 245",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceGuardType_NUMBER"
+            },
+            "dc:identifier": "SDN:R18::CC000245",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Ice Guard type attached to the float (only if present). Several types are available (1 = Pole/rod, 2 = Double loop - Eggbeater, 3 = Single loop, 4 = Cage). Template_Values:{unit:[NUMBER]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00039/",
             "pav:hasVersion": [
                 {
@@ -5706,6 +5762,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000247/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000247/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000247",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000247",
+            "skos:altLabel": "Core Config 247",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionDelta_degC"
+            },
+            "dc:identifier": "SDN:R18::CC000247",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Difference from the float calculated freezing point of water below which ascent is terminated because of the likelihood of the presence of ice above. The value of this configuration parameter will be greater than zero. The float will add this value to the calculated freezing point of water to create the threshold. This parameter is used by the Arctic SOLO. Template_Values:{unit:[degC, mdegC]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00034/",
             "pav:hasVersion": [
                 {
@@ -5937,6 +6024,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Similar to CONFIG_PumpActionMaxTimeAscent_csec but for a float in ice detection mode. Template_Values:{unit:[seconds, dsec, csec, msec, usec]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000249/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000249/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000249",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000249",
+            "skos:altLabel": "Core Config 249",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionIceAscentTimeout_minutes"
+            },
+            "dc:identifier": "SDN:R18::CC000249",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Amount of time allowed for the float to ascend from its current depth and reach the surface. Should the float not reach the surface in this period, it will begin the Surface Phase and retry telemetry. It is recommended that CONFIG_IceDetectionIceAscentTimeout be set to greater than CONFIG_IceDetectionIceDescentTimeout to allow the float to complete the ascent to the surface if there is no longer any ice. Template_Values:{unit:[minutes]}."
             },
             "@type": "skos:Concept"
         },
@@ -7021,6 +7139,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00083/3/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00083/4/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00083/1/"
                 },
                 {
@@ -7030,7 +7151,7 @@
             "@type": "skos:Concept",
             "skos:definition": {
                 "@language": "en",
-                "@value": "Sampling interval used by the float to collect T and S between CONFIG_IceDetectionMixedLayerPMax_dbar and CONFIG_IceDetectionMixedLayerPMin_dbar for the TEMP comparison, within the Ice Detection algorithm. Units can be dbar (e.g. PROVOR CTS5) or minutes (e.g. ARVOR). Template_Values:{unit:[bar, dbar, cbar, mbar, inHg, minutes]}."
+                "@value": "Sampling interval used by the float to collect T and S between CONFIG_IceDetectionMixedLayerPMax_dbar and CONFIG_IceDetectionMixedLayerPMin_dbar for the TEMP comparison, within the Ice Detection algorithm. Units can be dbar (e.g. PROVOR CTS5) or minutes (e.g. ARVOR) or seconds (e.g. SOLO). Template_Values:{unit:[bar, dbar, cbar, mbar, inHg, minutes, seconds]}."
             },
             "void:inDataset": {
                 "@id": "http://vocab.nerc.ac.uk/.well-known/void"
@@ -7045,16 +7166,16 @@
                 "@language": "en",
                 "@value": "CONFIG_IceDetectionPressureInterval_dbar"
             },
-            "owl:versionInfo": "4",
-            "dc:date": "2026-03-05 17:07:34.0",
+            "owl:versionInfo": "5",
+            "dc:date": "2026-11-19 13:01:11.0",
             "skos:altLabel": "Core Config 83",
             "skos:notation": "SDN:R18::CC00083",
-            "pav:version": "4",
+            "pav:version": "5",
             "dce:identifier": "SDN:R18::CC00083",
             "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00083/4/"
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00083/5/"
             },
-            "pav:authoredOn": "2026-03-05 17:07:34.0"
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00047/",
@@ -7201,6 +7322,51 @@
                 "@value": "Target depth interval between final CTD samples when in the spot sampling mode. Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
             },
             "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/3/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/4/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Never used on the GDAC. First day of the year during which telemetry is attempted during the Surface phase. When the float surfaces on a day that is not specified, it does not attempt telemetry and immediately begins the Park Descent phase for the next profiling cycle. TelemetryDays are specified with a start day and an end day. The start day is the first day of the transmit season for the year. The end day is the last day of the transmit season for the year. A setting of 0 0 disables TelemetryDays, and the float attempts telemetry during each Surface Phase. Template_Values:{unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CC00092",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionFirstTelemetryDay_NUMBER"
+            },
+            "owl:versionInfo": "5",
+            "dc:date": "2026-11-19 13:02:26.0",
+            "skos:altLabel": "Core Config 92",
+            "skos:notation": "SDN:R18::CC00092",
+            "pav:version": "5",
+            "dce:identifier": "SDN:R18::CC00092",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/5/"
+            },
+            "pav:authoredOn": "2026-11-19 13:02:26.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/",
@@ -7905,6 +8071,45 @@
             "pav:authoredOn": "2025-12-11 09:34:56.0"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Indicates for which months the ice detection algorithm is active (months in reverse order). Each month is one bit in a 12-bit binary string representing January (000000000001) to December (100000000000). The parameter in the metadata file is the integer number of the binary string. For example, for the Southern Hemisphere a common setting is to have the ice detection algorithm active for all months except February (111111111101) the number for the configuration parameter in the metafile would be bin2dec(111111111101)=4093; The complementary northern hemisphere setting would be all months active except for August (111101111111) the number for the configuration parameter in the metafile would be bin2dec(111101111111)=3967. Template_Values:{unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CC00013",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_BitMaskMonthsIceDetectionActive_NUMBER"
+            },
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "Core Config 13",
+            "skos:notation": "SDN:R18::CC00013",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R18::CC00013",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00029/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00029/1/"
@@ -8357,40 +8562,6 @@
             "pav:authoredOn": "2025-12-11 09:34:54.0"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/1/"
-            },
-            "pav:authoredOn": "2025-12-12 11:41:10.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/2/"
-            },
-            "dce:identifier": "SDN:R18::CC00013",
-            "pav:version": "2",
-            "skos:notation": "SDN:R18::CC00013",
-            "skos:altLabel": "Core Config 13",
-            "dc:date": "2025-12-12 11:41:10.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "CONFIG_BitMaskMonthsIceDetectionActive_NUMBER"
-            },
-            "dc:identifier": "SDN:R18::CC00013",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
-                "@language": "en",
-                "@value": "Indicates for which months the ice detection algorithm is active - months in reverse order. The bit mask is input as a 3 digit hexadecimal value in the mission file sent to the float. This parameter in the metadata file however is the decimal number of that hexadecimal value. For example for the Southern Hemisphere the default position is to have the ice detection algorithm active for all months except February: the hexadecimal value in the mission file is 'FFD' (or 1111 1111 1101 in binary representation), and the associated decimal value for the configuration parameter in the metafile would be 4093. The northern hemisphere default would be all months active except for August: the hexadecimal value is 'F7F' (or 1111 0111 1111 in binary representation) and the associated decimal value for the configuration parameter in the metafile would be 3967. Template_Values:{unit:[NUMBER]}."
-            },
-            "@type": "skos:Concept"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00113/",
             "pav:hasVersion": [
                 {
@@ -8468,37 +8639,42 @@
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00078/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00078/1/"
-            },
-            "pav:authoredOn": "2025-12-12 11:41:11.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00078/2/"
-            },
-            "dce:identifier": "SDN:R18::CC00078",
-            "pav:version": "2",
-            "skos:notation": "SDN:R18::CC00078",
-            "skos:altLabel": "Core Config 78",
-            "dc:date": "2025-12-12 11:41:11.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00078/1/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00078/2/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
                 "@language": "en",
-                "@value": "CONFIG_IceDetectionMixedLayerPMin_dbar"
+                "@value": "Minimum sampling pressure used by ice cover detection algorithm (i.e., shallowest pressure threshold for ice detection algorithm). Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
             },
-            "dc:identifier": "SDN:R18::CC00078",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
             "skos:note": {
                 "@language": "en",
                 "@value": "accepted"
             },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
+            "dc:identifier": "SDN:R18::CC00078",
+            "skos:prefLabel": {
                 "@language": "en",
-                "@value": "Minimum sampling pressure used by ice cover detection algorithm (i.e., end pressure threshold for ice detection algorithm). Template_Values:{unit:[bar, dbar, cbar, mbar, inHg]}."
+                "@value": "CONFIG_IceDetectionMixedLayerPMin_dbar"
             },
-            "@type": "skos:Concept"
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "Core Config 78",
+            "skos:notation": "SDN:R18::CC00078",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R18::CC00078",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00078/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00212/",
@@ -8531,6 +8707,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Perform a telemetry transmission at the end of the cycle (1 = YES, 0 = NO). Template_Values:{unit:[LOGICAL]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000248/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000248/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000248",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000248",
+            "skos:altLabel": "Core Config 248",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionIceDescent_COUNT"
+            },
+            "dc:identifier": "SDN:R18::CC000248",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "The delta buoyancy position in counts that will cause the float to descend by CONFIG_IceDetectionIceDescentPressure. The float moves the current buoyancy position by the amount specified. This configuration parameter is dynamically updated during each Ice Descent cycle in accordance with CONFIG_IceDetectionIceDescentNudge. Template_Values:{unit:[COUNT]}."
             },
             "@type": "skos:Concept"
         },
@@ -10490,6 +10697,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000244/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000244/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000244",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000244",
+            "skos:altLabel": "Core Config 244",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceGuardHeightOffsetFromPressureSensor_cm"
+            },
+            "dc:identifier": "SDN:R18::CC000244",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Ice Guard height, e.g. record of the height offset measured from the top of the ice guard to the pressure sensor on the float (measure from the base of the pressure sensor for consistency). Template_Values:{unit:[cm]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00080/",
             "pav:hasVersion": [
                 {
@@ -11077,6 +11315,37 @@
             "pav:authoredOn": "2025-12-11 09:34:57.0"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000251/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000251/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000251",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000251",
+            "skos:altLabel": "Core Config 251",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionIceDescentPressure_dbar"
+            },
+            "dc:identifier": "SDN:R18::CC000251",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Pressure associated with CONFIG_IceDetectionMaxCycles. The float descends from its current depth by the number of decibars specified, limited by the maximum descent depth which is 2000 dbar. For example, if CONFIG_IceDetectionIceDescentPressure is set to 100 dbar and the float starts descending from 1950 dbar, it would not descend to 2050 dbar. It would target 2000 dbar to avoid going below the maximum pressure. Template_Values:{unit:[dbar]}."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/",
             "pav:hasVersion": [
                 {
@@ -11268,6 +11537,45 @@
             "pav:authoredOn": "2025-12-11 09:34:52.0"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/",
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Number of consecutive ISA detections before float surface inhibition. If fewer consecutive ice detections are made, then the float will immediately seek the surface if mixed layer temp is warm. Template_Values:{unit:[NUMBER]}."
+            },
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "dc:identifier": "SDN:R18::CC00073",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionConsecutiveDetectionBeforeFloatSurfaceInhibition_NUMBER"
+            },
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "Core Config 73",
+            "skos:notation": "SDN:R18::CC00073",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R18::CC00073",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00004/",
             "pav:hasVersion": {
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00004/1/"
@@ -11451,6 +11759,37 @@
                 "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00172/3/"
             },
             "pav:authoredOn": "2026-02-11 18:06:22.0"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000253/",
+            "pav:authoredOn": "2026-11-19 13:01:11.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000253/1/"
+            },
+            "dce:identifier": "SDN:R18::CC000253",
+            "pav:version": "1",
+            "skos:notation": "SDN:R18::CC000253",
+            "skos:altLabel": "Core Config 253",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "CONFIG_IceDetectionIceDescentTimerInterval_seconds"
+            },
+            "dc:identifier": "SDN:R18::CC000253",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "The maximum interval in seconds between float samples of pressure to determine if the float has descended by the number of decibars specified by CONFIG_IceDetectionIceDescentPressure. The float may wake up at a different interval based on the current descent rate. Template_Values:{unit:[minutes, seconds]}."
+            },
+            "@type": "skos:Concept"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00063/",
@@ -12005,37 +12344,42 @@
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00069/",
-            "pav:hasVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00069/1/"
-            },
-            "pav:authoredOn": "2025-12-12 11:41:03.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00069/2/"
-            },
-            "dce:identifier": "SDN:R18::CC00069",
-            "pav:version": "2",
-            "skos:notation": "SDN:R18::CC00069",
-            "skos:altLabel": "Core Config 69",
-            "dc:date": "2025-12-12 11:41:03.0",
-            "owl:versionInfo": "2",
-            "skos:prefLabel": {
+            "pav:hasVersion": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00069/2/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00069/1/"
+                }
+            ],
+            "@type": "skos:Concept",
+            "skos:definition": {
                 "@language": "en",
-                "@value": "CONFIG_IceDetection_degC"
+                "@value": "Temperature threshold below which profiles are aborted because of the likelihood of the presence of ice above. Template_Values:{unit:[degC, mdegC]}."
             },
-            "dc:identifier": "SDN:R18::CC00069",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "owl:deprecated": "false",
             "skos:note": {
                 "@language": "en",
                 "@value": "accepted"
             },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
+            "dc:identifier": "SDN:R18::CC00069",
+            "skos:prefLabel": {
                 "@language": "en",
-                "@value": "Temperature threshold under which profiles are aborted (suspicion of ice formation conditions). Template_Values:{unit:[degC, mdegC]}."
+                "@value": "CONFIG_IceDetection_degC"
             },
-            "@type": "skos:Concept"
+            "owl:versionInfo": "3",
+            "dc:date": "2026-11-19 13:01:11.0",
+            "skos:altLabel": "Core Config 69",
+            "skos:notation": "SDN:R18::CC00069",
+            "pav:version": "3",
+            "dce:identifier": "SDN:R18::CC00069",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00069/3/"
+            },
+            "pav:authoredOn": "2026-11-19 13:01:11.0"
         },
         {
             "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00057/",
@@ -12144,6 +12488,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00062/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00064/"
                 },
                 {
@@ -12172,6 +12519,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00028/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000246/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00207/"
@@ -12300,9 +12650,6 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00023/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00099/"
                 },
                 {
@@ -12361,6 +12708,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00105/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000252/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00025/"
@@ -12435,9 +12785,6 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00044/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00093/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00192/"
                 },
                 {
@@ -12459,6 +12806,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00038/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000250/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00048/"
                 },
                 {
@@ -12478,9 +12828,6 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00003/"
-                },
-                {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00145/"
@@ -12561,6 +12908,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00190/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000245/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00039/"
                 },
                 {
@@ -12582,6 +12932,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00107/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000247/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00034/"
                 },
                 {
@@ -12598,6 +12951,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00084/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000249/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00119/"
@@ -12705,6 +13061,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00171/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00092/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00076/"
                 },
                 {
@@ -12762,6 +13121,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00042/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00029/"
                 },
                 {
@@ -12798,9 +13160,6 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00031/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00013/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00113/"
                 },
                 {
@@ -12811,6 +13170,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00212/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000248/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00179/"
@@ -12975,6 +13337,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00100/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000244/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00080/"
                 },
                 {
@@ -13023,6 +13388,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00051/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000251/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00009/"
                 },
                 {
@@ -13038,6 +13406,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00024/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00073/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00004/"
                 },
                 {
@@ -13051,6 +13422,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC00172/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CC000253/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R18/current/CB00063/"
@@ -13112,8 +13486,8 @@
             "dc:description": "List of float configuration settings selected by the float Principal Investigator (PI). Configuration parameters selected for a float are stored in the float 'meta.nc' file, under CONFIG_PARAMETER_NAME and LAUNCH_CONFIG_PARAMETER_NAME, which are populated by R18 prefLabel. Detailed information (incl. Template_Values explanation) is in the user manual (https://dx.doi.org/10.13155/29825), in the Reference Table 18 section.",
             "dc:title": "Argo configuration parameter names",
             "skos:prefLabel": "Argo configuration parameter names",
-            "owl:versionInfo": "13",
-            "dc:date": "2026-11-19 02:00:01.0",
+            "owl:versionInfo": "14",
+            "dc:date": "2026-11-20 02:00:01.0",
             "skos:altLabel": "CONFIG_PARAMETER_NAME",
             "dc:creator": "Argo Data Management Team",
             "dc:alternative": "CONFIG_PARAMETER_NAME",

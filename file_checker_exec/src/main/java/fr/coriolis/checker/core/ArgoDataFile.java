@@ -1425,13 +1425,12 @@ public class ArgoDataFile implements Closeable {
 	private static int[] readIntArr(NetcdfFile ncReader, String varName) {
 		Variable ncVar;
 		ArrayInt.D1 array;
-
+		
 		ncVar = ncReader.findVariable(varName);
 		if (ncVar == null) {
 			ValidationResult.lastMessage = "Variable '" + varName + "' not in Argo data file.";
 			return null;
 		}
-
 		array = null;
 		try {
 			array = (ArrayInt.D1) ncVar.read();
