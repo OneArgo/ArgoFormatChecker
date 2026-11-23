@@ -986,30 +986,50 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		int nSensor = arFile.getDimensionLength("N_SENSOR");
 		log.debug("N_SENSOR: '{}'", nSensor);
 
+		SkosConcept sensorModelTableEntry;
+		SkosConcept sensorTableEntry;
+		SkosConcept sensorMakerTableEntry;
+		
 		String sensorName = "SENSOR"; // ..ref table 25
 		String[] sensor = arFile.readStringArr(sensorName);
+		String snsr="";
+		String normalizedSensorName = "";
 
 		String sensorMakerName = "SENSOR_MAKER"; // ..ref table 26
 		String[] sensorMaker = arFile.readStringArr(sensorMakerName);
+		String snsrMaker =  "";
 
 		String sensorModelName = "SENSOR_MODEL"; // ..ref table 27
 		String[] sensorModel = arFile.readStringArr(sensorModelName);
+		String snsrModel = "";
 		
 		String sensorSerialNumberName = "SENSOR_SERIAL_NO";
 		String[] sensorSerialNumber = arFile.readStringArr(sensorSerialNumberName);
+		String sn="";
+		String str_launch_date = arFile.readString("LAUNCH_DATE");
+		Date launch_date=ArgoDate.get(str_launch_date);
+		Date launch_date_limit=ArgoDate.get("20260101000000"); //real threshold
+		Pattern pattern_sn = Pattern.compile(".*?(\\d)+.*?");
+		Matcher m_sn = pattern_sn.matcher(""); 
+		
+		String paramSnsrName = "PARAMETER_SENSOR";
+		String[] paramSnsr=arFile.readStringArr(paramSnsrName);
+		String strParamSnsr="";
+		boolean isInSensor = false;
+		boolean isInParamSensor = false;
+		
+		int i=0; // used to loop on parameter dimension
+		int n=0; // used to loop on sensor dimension
 
-		for (int n = 0; n < nSensor; n++) {
-			SkosConcept sensorModelTableEntry;
-			SkosConcept sensorTableEntry;
-			SkosConcept sensorMakerTableEntry;
-
+		for (n = 0; n < nSensor; n++) {
+			
 			// ..check SENSOR
 			// =================
 			// CK_0134
 			// CK_0135
 			// =================
-			String snsr = sensor[n].trim();
-			String normalizedSensorName = normalizeSensorName(snsr);
+			snsr = sensor[n].trim();
+			normalizedSensorName = normalizeSensorName(snsr);
 			boolean snsrValid = checkParameterValueAgainstRefTable(sensorName + "[" + (n + 1) + "]",
 					normalizedSensorName, argoNVSReferenceTable.getSENSOR_TABLE().getConceptMembersByAltLabelMap(), false);
 
@@ -1018,7 +1038,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			// CK_0136
 			// CK_0137
 			// =================
-			String snsrMaker = sensorMaker[n].trim();
+			snsrMaker = sensorMaker[n].trim();
 			boolean smkrValid = checkParameterValueAgainstRefTable(sensorMakerName + "[" + (n + 1) + "]", snsrMaker,
 					argoNVSReferenceTable.getSENSOR_MAKER_TABLE().getConceptMembersByAltLabelMap(), false);
 			log.debug(sensorMakerName + "[{}]: '{}'", n, snsrMaker);
@@ -1028,7 +1048,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			// CK_0138 
 			// CK_0139
 			// =================
-			String snsrModel = sensorModel[n].trim();
+			snsrModel = sensorModel[n].trim();
 			boolean mdlValid = checkParameterValueAgainstRefTable(sensorModelName + "[" + (n + 1) + "]", snsrModel,
 					argoNVSReferenceTable.getSENSOR_MODEL_TABLE().getConceptMembersByAltLabelMap(), false);
 
@@ -1081,16 +1101,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			// =======
 			// CK_0305
 			// =======
-			String str_launch_date = arFile.readString("LAUNCH_DATE");
-			Date launch_date=ArgoDate.get(str_launch_date);
-			//Date launch_date_limit=ArgoDate.get("19970101000000"); // for tests
-			Date launch_date_limit=ArgoDate.get("20260101000000"); //real threshold
-			Pattern pattern_sn = Pattern.compile(".*?(\\d)+.*?");
-			Matcher m_sn = pattern_sn.matcher(""); 
-			
 			if (!snsr.equals("FLOATCLOCK_MTIME")) {
 				if (launch_date.after(launch_date_limit)){
-					String sn=sensorSerialNumber[n];
+					sn=sensorSerialNumber[n];
 					m_sn=pattern_sn.matcher(sn);
 					if (sn.length() <= 0) {
 						validationResult.addWarning("SENSOR_SERIAL_NO is empty for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
@@ -1104,7 +1117,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			
 			
 		}
-		// check unicity in SENSOR entries :
+		// ..check unicity in SENSOR entries :
 		// =======
 		// CK_0140
 		// =======
@@ -1113,6 +1126,51 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			validationResult.addWarning(
 					"SENSOR variable contains duplicate values: [" + String.join(", ", duplicateSensors) + "]");
 		}
+		
+		
+		for (i = 0; i < nParam; i++) {
+			strParamSnsr = paramSnsr[i].trim();
+			
+			// =======
+			// CK_0306
+			// =======
+			// Check PARAMETER_SENSOR is in R25 table
+			String normalizedParamSnsrName = normalizeSensorName(strParamSnsr);
+			boolean snsrValid = checkParameterValueAgainstRefTable(paramSnsrName + "[" + (i + 1) + "]",
+					normalizedParamSnsrName, argoNVSReferenceTable.getSENSOR_TABLE().getConceptMembersByAltLabelMap(), false);
+					
+			// =======
+			// CK_0307
+			// =======
+			// Check PARAMETER_SENSOR is in SENSOR
+			isInSensor = false;
+			for (n = 0; n < nSensor; n++) {
+				snsr = sensor[n].trim();
+				if (strParamSnsr.equals(snsr)){isInSensor=true;}
+			}
+			if (!isInSensor){
+				validationResult.addError("PARAMETER_SENSOR[" + (i + 1) + "]: sensor '"+ strParamSnsr + "' is not present in SENSOR variable");
+			}
+			
+		}
+		
+		// =======
+		// CK_0308
+		// =======
+		// Check SENSOR is used in PARAMETER_SENSOR
+		for (n = 0; n < nSensor; n++) {
+			snsr = sensor[n].trim();
+			isInParamSensor=false;
+			for (i = 0; i < nParam; i++) {
+				strParamSnsr = paramSnsr[i].trim();
+				if (strParamSnsr.equals(snsr)){isInParamSensor=true;}
+			}
+			if (!isInParamSensor){
+				validationResult.addWarning("SENSOR[" + (n + 1) + "]: sensor '"+ snsr + "' is not used in PARAMETER_SENSOR variable");
+			}
+		}
+		
+		
 		
 		// =========
 		// CK_0301.1
@@ -1124,16 +1182,11 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		boolean SBEcpcor_check = false;
 		List<String> SBEcpcor_sensor = new ArrayList<>();
 		List<String> SBEcpcor_sensor_model = new ArrayList<>();
-		String snsr = "";
-		String snsrModel = "";
+		
 		Pattern patternCNDC = Pattern.compile("CTD_CNDC(_\\d)?"); // account for CTD_CNDC_2, CTD_CNDC_3 if required
 		Matcher m = patternCNDC.matcher("");
 		
-		int i=0;
-		int n=0;
-		
 		for (n = 0; n < nSensor; n++) {
-			
 			snsr = sensor[n].trim();
 			snsrModel = sensorModel[n].trim();
 			log.debug(name + "[{}]: '{}'", n, snsrModel);
@@ -1151,7 +1204,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		}
 		
 		if (SBEcpcor_check == true) {
-			String[] paramSnsr=arFile.readStringArr("PARAMETER_SENSOR");
+			
 			String[] paramName=arFile.readStringArr("PARAMETER");
 			
 			// =========
@@ -1186,7 +1239,6 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			
 			// some instantiation outside for loop
 			String result       = "";
-			String strParamSnsr = "";
 			String strParamName = "";
 			String strParamCoef = "";
 			String strDateCalib1= "";
@@ -1195,13 +1247,13 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			Matcher m3 = pattern_calib_date.matcher(""); 
 			Date dateCalib = ArgoDate.get("19700101000000");
 			
-			for (i = 0; i < SBEcpcor_sensor.size(); i++) {
-				snsr=SBEcpcor_sensor.get(i).trim();
-				snsrModel=SBEcpcor_sensor_model.get(i).trim();
+			for (n = 0; n < SBEcpcor_sensor.size(); n++) {
+				snsr=SBEcpcor_sensor.get(n).trim();
+				snsrModel=SBEcpcor_sensor_model.get(n).trim();
 				
-				for (n = 0; n < nParam; n++) {
-					strParamSnsr = paramSnsr[n].trim();
-					strParamName = paramName[n].trim();
+				for (i = 0; i < nParam; i++) {
+					strParamSnsr = paramSnsr[i].trim();
+					strParamName = paramName[i].trim();
 					m = patternPSAL.matcher(strParamName);
 					if (strParamSnsr.equals(snsr) && m.matches()) {
 						
@@ -1209,12 +1261,12 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 						// CK_0301.3
 						// =========
 						// Pressure compensation coefficient (Cpcor) check
-						strParamCoef = paramCoefVar[n].trim();
+						strParamCoef = paramCoefVar[i].trim();
 						m1 = pattern_cpcor.matcher(strParamCoef);
 						m1.matches();
 						
 						if (!m1.matches()){
-							validationResult.addWarning(pCalCoefName + "[" + (n + 1) + "]: does not contain the key-value pair 'CPCOR = value' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+							validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: does not contain the key-value pair 'CPCOR = value' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
 						}
 						else // compare the values
 						{
@@ -1223,7 +1275,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 							double ecart1=Math.abs(read_cpcor-dbl_cpcor_val1);
 							double ecart2=Math.abs(read_cpcor-dbl_cpcor_val2);
 							if (ecart1>eps && ecart2> eps){
-								validationResult.addWarning(pCalCoefName + "[" + (n + 1) + "]: CPCOR value '"+ result + "' not expected. Expected values are '" + dbl_cpcor_val1 + "' or '" + dbl_cpcor_val2 + "' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+								validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: CPCOR value '"+ result + "' not expected. Expected values are '" + dbl_cpcor_val1 + "' or '" + dbl_cpcor_val2 + "' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
 							}
 						}
 						
@@ -1231,13 +1283,13 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 						// CK_0302.3
 						// =========
 						// Calibration date check
-						strDateCalib1=pCalDateVar[n].trim();
+						strDateCalib1=pCalDateVar[i].trim();
 						strDateCalib=strDateCalib1;
 						if (pCalDateName.equals("PREDEPLOYMENT_CALIB_COMMENT")){
 							m3 = pattern_calib_date.matcher(strDateCalib1);
 							m3.matches();
 							if (!m3.matches()){
-								validationResult.addWarning(pCalDateName+ "[" + (n + 1) + "]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for " + snsr + " - " + snsrModel);
+								validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for " + snsr + " - " + snsrModel);
 								continue;
 							}else{
 								strDateCalib = m3.group(2); // see rules for parentheses in patterns and the corresponding index to fetch it using the group function.
@@ -1245,10 +1297,10 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 						}
 						dateCalib = ArgoDate.get(strDateCalib);
 						if (dateCalib==null){
-							validationResult.addWarning(pCalDateName+ "[" + (n + 1) + "]: '" + strDateCalib + "': Invalid calibration date or badly formed string for " + snsr + " - " + snsrModel);
+							validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: '" + strDateCalib + "': Invalid calibration date or badly formed string for " + snsr + " - " + snsrModel);
 						}else{
 							if (dateCalib.before(calDateMin)){
-								validationResult.addWarning(pCalDateName+ "[" + (n + 1) + "]: '" + strDateCalib + "': calibration date before earliest calibration date " + strCalDateMin + " for " + snsr + " - " + snsrModel);
+								validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: '" + strDateCalib + "': calibration date before earliest calibration date " + strCalDateMin + " for " + snsr + " - " + snsrModel);
 							}
 						}
 					}
@@ -1257,6 +1309,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			
 		
 		}
+		
+		
 
 		// ..........per-positioning_system checks
 		String[] positVar;
