@@ -921,7 +921,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		// =======
 		Set<String> duplicateParameters = checkForDuplicate(paramVar);
 		if (duplicateParameters.size() > 0) {
-			validationResult.addWarning(
+			validationResult.addError(
 					"PARAMETER variable contains duplicate values: [" + String.join(", ", duplicateParameters) + "]");
 		}
 
@@ -1123,7 +1123,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		// =======
 		Set<String> duplicateSensors = checkForDuplicate(sensor);
 		if (duplicateSensors.size() > 0) {
-			validationResult.addWarning(
+			validationResult.addError(
 					"SENSOR variable contains duplicate values: [" + String.join(", ", duplicateSensors) + "]");
 		}
 		
