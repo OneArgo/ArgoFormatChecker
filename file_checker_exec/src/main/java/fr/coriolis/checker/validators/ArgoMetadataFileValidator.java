@@ -1194,7 +1194,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			m = patternCNDC.matcher(snsr);
 			if (m.matches()) {
 				// This list should be consolidated
-				if (snsrModel.equals("SBE41") || snsrModel.equals("SBE41CP") || snsrModel.equals("DeepSBE41") || snsrModel.equals("SBE41N ") || 
+				if (snsrModel.equals("SBE41") || snsrModel.equals("SBE41CP") || snsrModel.equals("DeepSBE41") || snsrModel.equals("SBE41N") || 
 					snsrModel.equals("SBE61") || snsrModel.equals("SBS61")){
 					SBEcpcor_check = true;
 					SBEcpcor_sensor.add(snsr);
