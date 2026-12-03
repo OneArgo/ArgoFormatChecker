@@ -1193,9 +1193,10 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			
 			m = patternCNDC.matcher(snsr);
 			if (m.matches()) {
-				// This list should be consolidated
-				if (snsrModel.equals("SBE41") || snsrModel.equals("SBE41CP") || snsrModel.equals("DeepSBE41") || snsrModel.equals("SBE41N") || 
-					snsrModel.equals("SBE61") || snsrModel.equals("SBS61")){
+				// This list should be consolidated. Shall we use contains for firmware or update to Error deprecate snsr_mdl rule ?
+				if (snsrModel.equals("SBE41") || snsrModel.equals("SBE41CP") || snsrModel.equals("DeepSBE41") || snsrModel.equals("SBE41N ") || 
+					snsrModel.equals("SBE61") || snsrModel.equals("SBS61") || snsrModel.contains("SBE41_V") || snsrModel.contains("SBE41CP_V") || 
+					snsrModel.contains("SBE61_V") || snsrModel.contains("SBE41N_V")){
 					SBEcpcor_check = true;
 					SBEcpcor_sensor.add(snsr);
 					SBEcpcor_sensor_model.add(snsrModel);
