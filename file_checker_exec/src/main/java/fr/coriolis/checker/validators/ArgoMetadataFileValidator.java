@@ -1123,8 +1123,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		// =======
 		Set<String> duplicateSensors = checkForDuplicate(sensor);
 		if (duplicateSensors.size() > 0) {
-			validationResult.addError(
-					"SENSOR variable contains duplicate values: [" + String.join(", ", duplicateSensors) + "]");
+			validationResult.addWarning(
+					"SENSOR variable contains duplicate values: [" + String.join(", ", duplicateSensors) + "]" + " - THIS WILL BECOME AN ERROR");
 		}
 		
 		
@@ -1137,7 +1137,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			// Check PARAMETER_SENSOR is in R25 table
 			String normalizedParamSnsrName = normalizeSensorName(strParamSnsr);
 			boolean snsrValid = checkParameterValueAgainstRefTable(paramSnsrName + "[" + (i + 1) + "]",
-					normalizedParamSnsrName, argoNVSReferenceTable.getSENSOR_TABLE().getConceptMembersByAltLabelMap(), false);
+					normalizedParamSnsrName, argoNVSReferenceTable.getSENSOR_TABLE().getConceptMembersByAltLabelMap(), true);
 					
 			// =======
 			// CK_0307
@@ -1149,7 +1149,7 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 				if (strParamSnsr.equals(snsr)){isInSensor=true;}
 			}
 			if (!isInSensor){
-				validationResult.addError("PARAMETER_SENSOR[" + (i + 1) + "]: sensor '"+ strParamSnsr + "' is not present in SENSOR variable");
+				validationResult.addWarning("PARAMETER_SENSOR[" + (i + 1) + "]: sensor '"+ strParamSnsr + "' is not present in SENSOR variable" + " - THIS WILL BECOME AN ERROR");
 			}
 			
 		}
@@ -1193,10 +1193,10 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			
 			m = patternCNDC.matcher(snsr);
 			if (m.matches()) {
-				// This list should be consolidated. Shall we use contains for firmware or update to Error deprecate snsr_mdl rule ?
+				// Consolidated list of impacted SBS CTD.
 				if (snsrModel.equals("SBE41") || snsrModel.equals("SBE41CP") || snsrModel.equals("DeepSBE41") || snsrModel.equals("SBE41N ") || 
 					snsrModel.equals("SBE61") || snsrModel.equals("SBS61") || snsrModel.contains("SBE41_V") || snsrModel.contains("SBE41CP_V") || 
-					snsrModel.contains("SBE61_V") || snsrModel.contains("SBE41N_V")){
+					snsrModel.contains("SBE61_V") || snsrModel.contains("SBE41N_V") || snsrModel.equals("SBE")){
 					SBEcpcor_check = true;
 					SBEcpcor_sensor.add(snsr);
 					SBEcpcor_sensor_model.add(snsrModel);
@@ -1217,9 +1217,9 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 			Pattern pattern_cpcor = Pattern.compile(".*?(CPCOR[ ]?=[ ]?)((-)?(\\d)+(\\.(\\d)+)?([eE](-)?(\\d)+)?).*?"); 
 			Double eps=1e-15;
 			Double dbl_cpcor_val1=-9.57e-08; // real expected value
-			//Double dbl_cpcor_val1=-9.58e-08; // for testing purpose
 			Double dbl_cpcor_val2=-11.7e-08;
-			
+			String str_cpcor_val1="CPCOR=-9.57e-08";
+			String str_cpcor_val2="CPCOR=-1.17e-07";
 			
 			// =========
 			// CK_0302.2
@@ -1267,7 +1267,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 						m1.matches();
 						
 						if (!m1.matches()){
-							validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: does not contain the key-value pair 'CPCOR = value' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+							validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: does not contain the key-value pair 'CPCOR=value' for SENSOR=" + snsr + 
+														" - SENSOR_MODEL=" + snsrModel + " - THIS WILL BECOME AN ERROR");
 						}
 						else // compare the values
 						{
@@ -1276,7 +1277,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 							double ecart1=Math.abs(read_cpcor-dbl_cpcor_val1);
 							double ecart2=Math.abs(read_cpcor-dbl_cpcor_val2);
 							if (ecart1>eps && ecart2> eps){
-								validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: CPCOR value '"+ result + "' not expected. Expected values are '" + dbl_cpcor_val1 + "' or '" + dbl_cpcor_val2 + "' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+								validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: CPCOR value '"+ result + "' not expected. Expected values are '" + 
+														str_cpcor_val1 + "' or '" + str_cpcor_val2 + "' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel + " - THIS WILL BECOME AN ERROR");
 							}
 						}
 						
@@ -1290,7 +1292,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 							m3 = pattern_calib_date.matcher(strDateCalib1);
 							m3.matches();
 							if (!m3.matches()){
-								validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for " + snsr + " - " + snsrModel);
+								validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: 'PREDEPLOYMENT_CALIB_DATE = yyyymmddhhmmss' not found in PREDEPLOYMENT_CALIB_COMMENT for " + snsr +
+															" - " + snsrModel + " - THIS WILL BECOME AN ERROR");
 								continue;
 							}else{
 								strDateCalib = m3.group(2); // see rules for parentheses in patterns and the corresponding index to fetch it using the group function.
@@ -1298,10 +1301,12 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 						}
 						dateCalib = ArgoDate.get(strDateCalib);
 						if (dateCalib==null){
-							validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: '" + strDateCalib + "': Invalid calibration date or badly formed string for " + snsr + " - " + snsrModel);
+							validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: '" + strDateCalib + "': Invalid calibration date or badly formed string for " + snsr + " - " + snsrModel + 
+														" - THIS WILL BECOME AN ERROR");
 						}else{
 							if (dateCalib.before(calDateMin)){
-								validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: '" + strDateCalib + "': calibration date before earliest calibration date " + strCalDateMin + " for " + snsr + " - " + snsrModel);
+								validationResult.addWarning(pCalDateName+ "[" + (i + 1) + "]: '" + strDateCalib + "': calibration date before earliest calibration date " + strCalDateMin + " for " + 
+															snsr + " - " + snsrModel + " - THIS WILL BECOME AN ERROR");
 							}
 						}
 					}

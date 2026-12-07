@@ -32,8 +32,10 @@ class ValidateMultipleSensorIT {
 
 	@Tag(TEST_DIR_NAME2)
 	@ParameterizedTest(name = "{0} from dac {1} should have status {2} at phase {3}")
+	//@CsvSource({ "6990661_meta_DOXY_2.nc,coriolis,FILE-REJECTED,DATA-VALIDATION",
+	//		"6990661_meta_DOXY_2_SENSOR.nc,coriolis,FILE-REJECTED,DATA-VALIDATION" })
 	@CsvSource({ "6990661_meta_DOXY_2.nc,coriolis,FILE-REJECTED,DATA-VALIDATION",
-			"6990661_meta_DOXY_2_SENSOR.nc,coriolis,FILE-REJECTED,DATA-VALIDATION" })
+			"6990661_meta_DOXY_2_SENSOR.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION" })
 	void fileChecker_shouldRejectDuplicateMetaSENSOR_WhenIntegerNotSeparatedByUnderscore(String fileName, String dac,
 			String result, String phase) throws IOException, InterruptedException {
 

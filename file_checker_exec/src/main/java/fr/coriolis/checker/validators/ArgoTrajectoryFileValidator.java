@@ -1569,7 +1569,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			boolean only_first = false;
 			boolean only_last = false;
 			boolean fail = false;
-
+			
 			if (M_CODE > 10000) {
 				if (M_CODE % 100 == 01) {
 					only_first = true;
@@ -1582,6 +1582,12 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				M_CODE /= 100;
 
 				log.debug("flagged MC = {}:  first, last = {} {}", M_CODE, only_first, only_last);
+			}
+			
+			// Accomodate for Arctic SOLO floats that have 2 park periods (only the last one
+			// is recorded under JULD_*[N_CYCLE])
+			if ((M_CODE == 200) || (M_CODE == 250) || (M_CODE == 300)){
+				only_last = true;
 			}
 
 			// ..read the n_cycle data
@@ -1613,10 +1619,10 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 			for (int n = startNMeasureLoop; n < nMeasure; n++) {
 				int cycNum = finalNMVar[n].cycle_number;
 
+				
 				if (cycNum != prev_cycNum) {
 					if (do_onlylast) {
 						// ..we have to compare the last JULD iteration
-
 						juldCheck.check(last_n, finalNMVar[last_n].juld, finalNMVar[last_n].juld_status, last_index,
 								juldVar[last_index], juldVar_status[last_index]);
 
@@ -1638,6 +1644,7 @@ public class ArgoTrajectoryFileValidator extends BaseArgoFileValidator {
 				// CK_0288
 				// =======
 				if (mc == M_CODE) {
+
 					// ..this is the one we are validating
 					// ..find the index of this cycNum in N_CYCLE arrays
 
