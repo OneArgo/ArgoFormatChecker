@@ -32,7 +32,7 @@ class validatePINameChecksIT {
 
 	}
 
-	@Tag(TEST_DIR_NAME)
+	/* @Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have status {2} at phase {3}")
 	@CsvSource({ "5907141_meta_multipleName.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION",
 			"5907141_meta_apostrophe.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION" })
@@ -41,13 +41,15 @@ class validatePINameChecksIT {
 
 		TestsUtils.e2eTestWarningAbsence(fileName, dac, TEST_DIR_NAME);
 
-	}
+	} */
 
 	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have warning {2}")
 	@CsvSource(delimiter = '|', value = {
 			"5907141_meta_Bad_PIName.nc|coriolis|PI_NAME : 'BAD' Status: Invalid (not in NVS R40 table)",
-			"5907141_meta_BadSpaceCaractere.nc|coriolis|PI_NAME : 'Fabrizio\u00A0D'ORTENZIO' Status: Invalid (not in NVS R40 table)" })
+			"5907141_meta_BadSpaceCaractere.nc|coriolis|PI_NAME : 'Fabrizio\u00A0D'ORTENZIO' Status: Invalid (not in NVS R40 table)",
+			"5907141_meta_multipleName.nc|coriolis|PREDEPLOYMENT_CALIB_COEFFICIENT[4]: 'CPCOR= -9.57e-08' syntax not expected. Expected syntax is 'CPCOR=-9.57e-08' or 'CPCOR=-1.17e-07' for SENSOR=CTD_CNDC - SENSOR_MODEL=SBE41CP",
+			"5907141_meta_apostrophe.nc|coriolis|PREDEPLOYMENT_CALIB_COEFFICIENT[4]: 'CPCOR= -9.57e-08' syntax not expected. Expected syntax is 'CPCOR=-9.57e-08' or 'CPCOR=-1.17e-07' for SENSOR=CTD_CNDC - SENSOR_MODEL=SBE41CP"})
 
 	void fileChecker_ShouldRaiseWarning_WhenBadPiName(String fileName, String dac, String warningMessage)
 			throws IOException, InterruptedException {

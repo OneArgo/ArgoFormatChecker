@@ -1267,7 +1267,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 						m1.matches();
 						
 						if (!m1.matches()){
-							validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: does not contain the key-value pair 'CPCOR=value' for SENSOR=" + snsr + 
+							// There is no 'CPCOR=' 
+							validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: does not contain '"+ str_cpcor_val1 + "' or '" + str_cpcor_val2 + "' for SENSOR=" + snsr + 
 														" - SENSOR_MODEL=" + snsrModel + " - THIS WILL BECOME AN ERROR");
 						}
 						else // compare the values
@@ -1277,9 +1278,19 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 							double ecart1=Math.abs(read_cpcor-dbl_cpcor_val1);
 							double ecart2=Math.abs(read_cpcor-dbl_cpcor_val2);
 							if (ecart1>eps && ecart2> eps){
+								// the value is incorrect
 								validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: CPCOR value '"+ result + "' not expected. Expected values are '" + 
 														str_cpcor_val1 + "' or '" + str_cpcor_val2 + "' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel + " - THIS WILL BECOME AN ERROR");
 							}
+							else {
+								
+								if (!strParamCoef.contains(str_cpcor_val1) && !strParamCoef.contains(str_cpcor_val2)){
+									// the value is correct but the string syntax not as prescribed in the cookbook.
+									validationResult.addWarning(pCalCoefName + "[" + (i + 1) + "]: '" + m1.group(1) + result + "' syntax not expected. Expected syntax is '" + 
+														str_cpcor_val1 + "' or '" + str_cpcor_val2 + "' for SENSOR=" + snsr + " - SENSOR_MODEL=" + snsrModel);
+								}
+							}
+								
 						}
 						
 						// =========
