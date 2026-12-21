@@ -1,4 +1,4 @@
-netcdf argo-metadata-v3.0-spec {
+netcdf argo-metadata-v3.1-spec {
 
 //@ DATA_TYPE = "Argo meta-data"
 //@ FORMAT_VERSION   = "3.1"

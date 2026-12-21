@@ -11,15 +11,16 @@ LABEL org.opencontainers.image.vendor="OneArgo"
 
 WORKDIR /build
 
-COPY ./file_checker_exec/.mvn ./.mvn
-COPY ./file_checker_exec/mvnw ./mvnw
-COPY ./file_checker_exec/pom.xml ./pom.xml
-COPY ./file_checker_exec/src ./src
-
+COPY ./pom.xml ./pom.xml
+COPY ./file_checker_exec/.mvn ./file_checker_exec/.mvn
+COPY ./file_checker_exec/mvnw ./file_checker_exec/mvnw
+COPY ./file_checker_exec/pom.xml ./file_checker_exec/pom.xml
+COPY ./file_checker_exec/src ./file_checker_exec/src
+COPY file_checker_spec ./file_checker_spec
 
 # Ensure mvnw has execution permissions
-RUN chmod +x ./mvnw \
-&& ./mvnw clean package
+RUN chmod +x ./file_checker_exec/mvnw \
+&& ./file_checker_exec/mvnw clean package
 
 FROM eclipse-temurin:8-jre-alpine AS runtime
 
@@ -36,7 +37,7 @@ RUN set -e \
 && chmod 2755 /app/data /app/file_checker_spec
 
 # Copy the built jar file to the runtime stage
-COPY --from=builder --chown=root:gcontainer --chmod=750 /build/target/file_checker*.jar app.jar
+COPY --from=builder --chown=root:gcontainer --chmod=750 /build/file_checker_exec/target/file_checker*.jar app.jar
 # Copy the specs :
 COPY file_checker_spec /app/file_checker_spec
 

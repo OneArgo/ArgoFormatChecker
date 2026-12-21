@@ -1,14 +1,10 @@
 package fr.coriolis.checker.validators;
 
 import java.io.IOException;
-import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import fr.coriolis.checker.core.ArgoDataFile;
 import fr.coriolis.checker.core.ArgoDataFile.FileType;
@@ -16,12 +12,15 @@ import fr.coriolis.checker.specs.ArgoDate;
 import fr.coriolis.checker.specs.ArgoReferenceTable;
 import fr.coriolis.checker.tables.ArgoNVSReferenceTable;
 import fr.coriolis.checker.tables.SkosConcept;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
 import ucar.ma2.ArrayChar;
 import ucar.ma2.DataType;
 import ucar.ma2.Index;
 import ucar.ma2.InvalidRangeException;
 import ucar.nc2.Variable;
+import ucar.nc2.Dimension;
 
 /**
  * Extends ArgoDataFile with features specific to an Argo Profile file.
@@ -41,17 +40,14 @@ import ucar.nc2.Variable;
  *          $
  * @version $Id: ArgoProfileFile.java 1269 2021-06-14 20:34:45Z ignaszewski $
  */
-public class ArgoProfileFileValidator extends ArgoFileValidator {
+public class ArgoProfileFileValidator extends BaseArgoFileValidator {
 
 	// .........................................
 	// VARIABLES
 	// .........................................
 
 	// ..class variables
-	// ..standard i/o shortcuts
-	private static PrintStream stdout = new PrintStream(System.out);
-	private static PrintStream stderr = new PrintStream(System.err);
-	private static final Logger log = LogManager.getLogger("ArgoProfileFile");
+	private static final Logger log = LoggerFactory.getLogger("ArgoProfileFile");
 
 	private final static String goodJuldQC = new String("01258");
 
@@ -61,8 +57,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 	// CONSTRUCTORS
 	// .......................................
 
-	public ArgoProfileFileValidator(ArgoDataFile arFile) throws IOException {
-		super(arFile);
+	public ArgoProfileFileValidator(ArgoDataFile arFile, ArgoNVSReferenceTable argoNVSReferenceTable) {
+		super(arFile, argoNVSReferenceTable);
 	}
 
 //	protected ArgoProfileFileValidator(String specDir, String version) {
@@ -139,8 +135,9 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 	 *         reason).
 	 * @throws IOException If an I/O error occurs
 	 */
+  @Override
 	public boolean validateData(boolean singleCycle, String dacName, boolean ckNulls) throws IOException {
-		boolean basicsChecks = super.basicDataValidation(ckNulls);
+		boolean basicsChecks = basicDataValidation(ckNulls);
 		if (!basicsChecks) {
 			return false;
 		}
@@ -154,6 +151,17 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 		int nHistory = arFile.getDimensionLength("N_HISTORY");
 		int nParam = arFile.getDimensionLength("N_PARAM");
 		int nLevel = arFile.getDimensionLength("N_LEVELS");
+
+		// =======
+		// CK_0303
+		// =======
+		// Check whether N_HISTORY dimension is positioned as Unlimited.
+		// as per UM and avoir errors when generating multi-cycles profile files.
+		Dimension dim = arFile.findDimension("N_HISTORY");
+		if (!dim.isUnlimited()) {
+			validationResult.addError("Dimension N_HISTORY was not set as UNLIMITED.");
+		}
+
 
 		validateHighlyDesirable(nProf);
 
@@ -172,7 +180,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 		return true;
 	}// ..end validate
 
-	/**
+  /**
 	 * Validates the dates in the profile file.
 	 * 
 	 * Date Checks
@@ -195,7 +203,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 	 * @param nHistory the number of history records in the file
 	 * @throws IOException If an I/O error occurs
 	 */
-	public void validateDates(int nProf, int nParam, int nCalib, int nHistory) throws IOException {
+	private void validateDates(int nProf, int nParam, int nCalib, int nHistory) throws IOException {
 		log.debug(".....validateDates: start.....");
 
 		// ..check Reference_Date
@@ -214,13 +222,27 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 
 		// ..read other times
 
+		// ... read dates and associated QC
 		double[] juld = arFile.readDoubleArr("JULD");
-		String juld_qc = arFile.readString("JULD_QC", true); // ..true -> return NULLs if present
 		double[] juld_loc = arFile.readDoubleArr("JULD_LOCATION");
+		String str1 = arFile.readString("JULD_QC", true); // ..true -> include any NULLs
+		char[] juld_qc = new char[nProf];
+		for (int n = 0; n < nProf; n++) {
+			juld_qc[n] = str1.charAt(n);
+		}
 //		String creation = arFile.readString("DATE_CREATION");
 //		String update = arFile.readString("DATE_UPDATE");
 		Date fileTime = new Date(arFile.getFile().lastModified());
 		long fileSec = fileTime.getTime();
+		
+		// ... read positions and associated QC
+		double lat[] = arFile.readDoubleArr("LATITUDE");
+		double lon[] = arFile.readDoubleArr("LONGITUDE");
+		String str2 = arFile.readString("POSITION_QC", true); // ..true -> include any NULLs
+		char[] pos_qc = new char[nProf];
+		for (int n = 0; n < nProf; n++) {
+			pos_qc[n] = str2.charAt(n);
+		}
 
 		if (log.isDebugEnabled()) {
 			log.debug("earliestDate:  " + ArgoDate.format(earliestDate));
@@ -230,13 +252,13 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 		}
 
 		// ...........initial creation & update dates checks:.............
-		super.validateCreationUpdateDates(fileTime);
+		validateCreationUpdateDates(fileTime);
 
 		// ............check per-profile dates.............
 		// String posQC = readString("POSITION_QC");
 		for (int n = 0; n < nProf; n++) {
 			// ..all of the JULD checks must be contingent on JULD_QC
-			char qc = juld_qc.charAt(n);
+			char qc = juld_qc[n];
 			int qc_index = goodJuldQC.indexOf(qc);
 
 			if (qc_index >= 0) {
@@ -302,12 +324,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					// ..if this is missing, position better be missing
 					// ..this is very rare -- spend the overhead to do it
 					// .. here each time
-					double lat = arFile.readDouble("LATITUDE", n);
-					double lon = arFile.readDouble("LONGITUDE", n);
-
-					// if ((posQC.charAt(n) == '1' || posQC.charAt(n) == '2') &&
-					// (lat < 99990.d || lon < 99990.d)) {
-					if (lat < 99990.d || lon < 99990.d) {
+					
+					if (lat[n] < 99990.d || lon[n] < 99990.d) {
 						validationResult.addError("JULD_LOCATION[" + (n + 1) + "]: Missing when "
 								+ "LATITUDE and/or LONGITUDE are not missing.");
 					}
@@ -317,6 +335,23 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 				log.debug("JULD[{}]: {}. qc = {}. checks skipped", n, juld[n], qc);
 			} // ..end if (qc_index >= 0) ---> position is "good"
 		} // ..end per-profile date checks
+		
+		
+		// ............check per-profile position.............
+		for (int n = 0; n < nProf; n++) {
+			// =========
+			// CK_0108.3
+			// =========
+			if ((pos_qc[n] == '1' || pos_qc[n] == '2' || pos_qc[n] == '5' || pos_qc[n] == '8') && (lat[n] < -90.d || lat[n] > 90.d)){
+				validationResult.addWarning("LATITUDE[" + (n + 1) + "]: not within [-90, 90] but with QC in 1,2,5,8");
+			}
+			// =========
+			// CK_0109.3
+			// =========
+			if ((pos_qc[n] == '1' || pos_qc[n] == '2' || pos_qc[n] == '5' || pos_qc[n] == '8') && (lon[n] < -180.d || lon[n] > 180.d)){
+				validationResult.addWarning("LONGITUDE[" + (n + 1) + "]: not within [-180, 180] but with QC in 1,2,5,8");
+			}
+		}
 
 		// ...................history date checks...................
 		// ..if set, after DATE_CREATION, before DATE_UPDATE
@@ -434,7 +469,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 	 * @param nHist  the number of history records in the file
 	 * @throws IOException If an I/O error occurs
 	 */
-	public void validateDMode(int nProf, int nParam, int nCalib, int nHist) throws IOException {
+	private void validateDMode(int nProf, int nParam, int nCalib, int nHist) throws IOException {
 		log.debug(".....validateDMode: start.....");
 
 		String dMode = arFile.readString("DATA_MODE", true); // ..true -> return NULLs if present
@@ -622,7 +657,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 	 * @param nProf the number of profiles in the file
 	 * @throws IOException If an I/O error occurs
 	 */
-	public void validateHighlyDesirable(int nProf) throws IOException {
+	private void validateHighlyDesirable(int nProf) throws IOException {
 		log.debug(".....validateHighlyDesirable: start.....");
 		// get NVS tables :
 
@@ -652,7 +687,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			for (int n = 0; n < nProf; n++) {
 				log.debug("POSITIONING_SYSTEM[" + n + "]: '" + str[n] + "'");
 
-				tableEntry = ArgoNVSReferenceTable.POSITIONING_SYSTEM_TABLE.getConceptMembersByAltLabelMap()
+				tableEntry = argoNVSReferenceTable.getPOSITIONING_SYSTEM_TABLE().getConceptMembersByAltLabelMap()
 						.get(str[n].trim());
 				if (tableEntry == null) {
 					validationResult.addWarning("POSITIONING_SYSTEM[" + (n + 1) + "]: '" + str[n] + "' Status: "
@@ -689,7 +724,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 	 *                    multi-cycle files validated.
 	 * @throws IOException If an I/O error occurs
 	 */
-	public boolean validateMetaData(int nProf, ArgoReferenceTable.DACS dac, boolean singleCycle) throws IOException {
+	private boolean validateMetaData(int nProf, ArgoReferenceTable.DACS dac, boolean singleCycle) throws IOException {
 		log.debug(".....validateMetaData: start.....");
 
 		String[] plNum = arFile.readStringArr("PLATFORM_NUMBER");
@@ -714,7 +749,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			log.debug("PLATFORM_NUMBER[{}]: '{}'", n, plNum[n]);
 
 			String s = plNum[n].trim();
-			if (!super.validatePlatfomNumber(s)) {
+			if (!validatePlatfomNumber(s)) {
 				validationResult.addError("PLATFORM_NUMBER[" + (n + 1) + "]: '" + s + "': Invalid");
 			}
 			// =======
@@ -755,7 +790,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			log.debug("DATA_STATE_INDICATOR[{}]: '{}'", n, ds[n]);
 
 			s = ds[n].trim();
-			tableEntry = ArgoNVSReferenceTable.DATA_STATE_INDICATOR_TABLE.getConceptMembersByAltLabelMap().get(s);
+			tableEntry = argoNVSReferenceTable.getDATA_STATE_INDICATOR_TABLE().getConceptMembersByAltLabelMap().get(s);
 			if (s.length() == 0) {
 				// =======
 				// CK_0043
@@ -770,7 +805,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 				float[] pres = arFile.readFloatArr("PRES", n);
 				if (pres != null) {
 					for (float d : pres) {
-						if (!ArgoFileValidator.is_99_999_FillValue(d)) {
+						if (!is_99_999_FillValue(d)) {
 							has_data = true;
 							break;
 						}
@@ -796,18 +831,18 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 
 			log.debug("DATA_CENTRE[{}]: '{}'   DAC: '{}'", n, dc[n], dac);
 			if (dac != null) {
-				// =======
-				// CK_0039
-				// =======
+				// =========
+				// CK_0039.1
+				// =========
 				if (!ArgoReferenceTable.DacCenterCodes.get(dac).contains(dc[n].trim())) {
 					validationResult
 							.addError("DATA_CENTRE[" + (n + 1) + "]: '" + dc[n] + "': Invalid for DAC '" + dac + "'");
 				}
 
 			} else { // ..incoming DAC not set
-				// =======
-				// CK_0038
-				// =======
+				// =========
+				// CK_0038.1
+				// =========
 				if (!ArgoReferenceTable.DacCenterCodes.containsValue(dc[n].trim())) {
 					validationResult.addError("DATA_CENTRE[" + (n + 1) + "]: '" + dc[n] + "': Invalid (for all DACs)");
 				}
@@ -821,11 +856,13 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 				validationResult.addError("WMO_INST_TYPE[" + (n + 1) + "]: Not set");
 			} else {
 				try {
-					// ===========================
-					// CK_0089 & CK_0090 & CK_0091
-					// ===========================
+					// =======
+					// CK_0089
+					// CK_0090
+					// CK_0091
+					// =======
 					int N = Integer.valueOf(s);
-					tableEntry = ArgoNVSReferenceTable.ARGO_WMO_INST_TYPE_TABLE.getConceptMembersByAltLabelMap().get(s);
+					tableEntry = argoNVSReferenceTable.getARGO_WMO_INST_TYPE_TABLE().getConceptMembersByAltLabelMap().get(s);
 					if (tableEntry != null) {
 						if (tableEntry.isDeprecated()) {
 							validationResult.addWarning("WMO_INST_TYPE[" + (n + 1) + "]: '" + s + "' Status: "
@@ -859,7 +896,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					float[] pres = arFile.readFloatArr("PRES", n);
 					if (pres != null) {
 						for (float d : pres) {
-							if (!ArgoFileValidator.is_99_999_FillValue(d)) {
+							if (!is_99_999_FillValue(d)) {
 								has_data = true;
 								break;
 							}
@@ -882,7 +919,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 				// need to delete optionnal free text ([free text]) :
 				s = s.replaceAll("\\s*\\[.*\\]\\s*", "").trim();
 
-				tableEntry = ArgoNVSReferenceTable.VERTICAL_SAMPLING_SCHEME_TABLE.getConceptMembersByPrefLabelMap()
+				tableEntry = argoNVSReferenceTable.getVERTICAL_SAMPLING_SCHEME_TABLE().getConceptMembersByPrefLabelMap()
 						.get(s);
 				// =======
 				// CK_0176
@@ -980,7 +1017,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 	 * @param nLevel number of levels in the file
 	 * @throws IOException If an I/O error occurs
 	 */
-	public void validateParams(int nProf, int nParam, int nLevel) throws IOException {
+	private void validateParams(int nProf, int nParam, int nLevel) throws IOException {
 		log.debug(".....validateParams: start.....");
 
 		ArrayList<String> allowedParam = arFile.getFileSpec().getPhysicalParamNames(); // ..allowed <param>
@@ -995,17 +1032,48 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 		// ..need orgin/shape for 2-dim variables multiple time
 		int[] origin2 = { 0, 0 }; // ..will anchor read to {profNum, level=0}
 		int[] shape2 = { 1, nLevel }; // ..will read {1 profile, nLevel levels}
+		
+		boolean fatalError = false;
+		char mode= ' ';
+		char final_mode = ' ';
+		char md = ' ';
+		int final_nparam = 0 ;
+		int paramNum = 0;
+		String paramOnboardCorrection = "";
 
 		// ...........MAIN LOOP: over each profile in the file.............
 		for (int profNum = 0; profNum < nProf; profNum++) {
 
 			String[] stParam = arFile.readStringArr("STATION_PARAMETERS", profNum);
 
-			boolean fatalError = false;
+			fatalError = false;
+			
+			// check optional PARAMETER_ONBOARD_CORRECTION
+			// =======
+			// CK_0300
+			// =======
+			String[] stParamOnboardCorrection = arFile.readStringArr("PARAMETER_ONBOARD_CORRECTION", profNum);
+			if (stParamOnboardCorrection != null) {
+				for (paramNum = 0; paramNum < nParam; paramNum++) {
+					paramOnboardCorrection = stParamOnboardCorrection[paramNum].trim();
+					if (paramOnboardCorrection != null && !paramOnboardCorrection.isEmpty()) {
+						SkosConcept paramOnboardCorrectionTableEntry = argoNVSReferenceTable.getPARAMETER_ONBOARD_CORRECTION_TABLE().getConceptMembersByAltLabelMap()
+						.get(paramOnboardCorrection);
+						if (paramOnboardCorrectionTableEntry != null) {
+							if (paramOnboardCorrectionTableEntry.isDeprecated()) {
+								validationResult.addWarning("PARAMETER_ONBOARD_CORRECTION : '" + paramOnboardCorrection + "' Status: " + SkosConcept.DEPRECATED_CONCEPT);
+							}
+						} else {
+							validationResult.addError("PARAMETER_ONBOARD_CORRECTION : '" + paramOnboardCorrection + "' Status: "
+									+ SkosConcept.INVALID_ALTLABEL_MESSAGE + " (not in Reference table 43)");
+						}
+					}
+				}
+			}
 
 			// ................check DATA_MODE.................
 
-			char mode = dMode.charAt(profNum);
+			mode = dMode.charAt(profNum);
 
 			if (log.isDebugEnabled()) {
 				log.debug("...profile #" + profNum);
@@ -1026,11 +1094,11 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 				// ..is included in this file: optional variable
 				log.debug("PARAMETER_DATA_MODE[{}]: '{}'", profNum, param_mode);
 
-				char final_mode = ' ';
-				int final_nparam = -2;
+				final_mode = ' ';
+				final_nparam = -2;
 
-				for (int paramNum = 0; paramNum < nParam; paramNum++) {
-					char md = param_mode.charAt(paramNum);
+				for (paramNum = 0; paramNum < nParam; paramNum++) {
+					md = param_mode.charAt(paramNum);
 
 					// =======
 					// CK_0170
@@ -1071,9 +1139,10 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					}
 				} // ..end for (paramNum)
 
-				// =================
-				// CK_0171 & CK_0172
-				// =================
+				// =======
+				// CK_0171
+				// CK_0172
+				// =======
 				// ..check for conformity of DATA_MODE and PARAMETER_DATA_MODE
 				if (final_mode == ' ') {
 					// ..all param_data_mode = ' '. data_mode better be 'R'
@@ -1121,7 +1190,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			int nParamUsed = 0; // ..number of PARAMs used for this profile
 			StringBuilder paramList = new StringBuilder();
 
-			for (int paramNum = 0; paramNum < nParam; paramNum++) {
+			for (paramNum = 0; paramNum < nParam; paramNum++) {
 				// ..get the PARAM name[profNum,paramNum]
 				String param = stParam[paramNum].trim();
 				if (log.isDebugEnabled()) {
@@ -1187,7 +1256,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 						log.debug("mode set from DATA_MODE (no PARAM_DATA_MODE): '{}'", mode);
 
 					} else {
-						char md = param_mode.charAt(paramNum);
+						md = param_mode.charAt(paramNum);
 						if (md == ' ') {
 							pDMode.put(param, Character.valueOf(mode));
 							log.debug("mode set from DATA_MODE (PARAM_DATA_MODE blank): '{}'", mode);
@@ -1292,8 +1361,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 							array = var.read(origin, shape);
 
 						} catch (Exception e) {
-							stderr.println(e.getMessage());
-							e.printStackTrace(stderr);
+							System.err.println(e.getMessage());
+							e.printStackTrace(System.err);
 							throw new IOException("Unable to read '" + p + "'");
 						}
 
@@ -1318,7 +1387,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 							double fVal = fillValue.doubleValue();
 
 							for (double d : data) {
-								if (!ArgoFileValidator.is_FillValue(fVal, d)) {
+								if (!is_FillValue(fVal, d)) {
 									hasData = true;
 									break;
 								}
@@ -1329,7 +1398,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 							float fVal = fillValue.floatValue();
 
 							for (float d : data) {
-								if (!ArgoFileValidator.is_FillValue(fVal, d)) {
+								if (!is_FillValue(fVal, d)) {
 									hasData = true;
 									break;
 								}
@@ -1459,8 +1528,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 				array = var.read(origin, shape);
 
 			} catch (Exception e) {
-				stderr.println(e.getMessage());
-				e.printStackTrace(stderr);
+        System.err.println(e.getMessage());
+				e.printStackTrace(System.err);
 				throw new IOException("Unable to read '" + param + "'");
 			}
 
@@ -1546,7 +1615,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 
 						if (Float.isNaN(f)) {
 							is_nan = true;
-						} else if (!ArgoFileValidator.is_FillValue(fValue, f)) {
+						} else if (!is_FillValue(fValue, f)) {
 							data = f;
 						}
 					}
@@ -1569,14 +1638,14 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			try {
 				prm_qc = (char[]) varQC.read(origin2, shape2).copyTo1DJavaArray();
 			} catch (InvalidRangeException e) {
-				stderr.println("validateParams: Invalid range in read");
-				stderr.println(e.getMessage());
-				e.printStackTrace(stderr);
+        System.err.println("validateParams: Invalid range in read");
+        System.err.println(e.getMessage());
+				e.printStackTrace(System.err);
 				throw new IOException("Unable to read " + varName + "_QC[" + profNum + "]: InvalidRangeException");
 
 			} catch (IOException e) {
-				stderr.println(e.getMessage());
-				e.printStackTrace(stderr);
+        System.err.println(e.getMessage());
+				e.printStackTrace(System.err);
 				throw new IOException("Unable to read " + varName + "_QC[" + profNum + "]: InvalidRangeException");
 			}
 
@@ -1597,9 +1666,10 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			for (int k = 0; k < prm.length; k++) {
 				// if (! ArgoDataFile.is_99_999_FillValue(prm[k]) && k > maxLevelUsed)
 				// maxLevelUsed = k;
-				// =================
-				// CK_0064 & CK_0065
-				// =================
+				// =======
+				// CK_0064
+				// CK_0065
+				// =======
 				if (Float.isNaN(prm[k])) {
 					nan++;
 				}
@@ -1608,7 +1678,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					inf++;
 				}
 
-				SkosConcept qcFlagsTableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
+				SkosConcept qcFlagsTableEntry = argoNVSReferenceTable.getDM_QC_FLAG_TABLE().getConceptMembersByAltLabelMap()
 						.get(String.valueOf(prm_qc[k]));
 
 				// =======
@@ -1625,7 +1695,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					// =======
 					// CK_0074
 					// =======
-					if (ArgoFileValidator.is_FillValue(fValue, prm[k])) {
+					if (is_FillValue(fValue, prm[k])) {
 						// ..data is missing - QC better be too
 						if (prm_qc[k] != '9' && prm_qc[k] != '0') {
 							notMiss++;
@@ -1665,7 +1735,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					if (prm_qc[k] == ' ') {
 
 						// ..qc set to NOT MEASURED, data better be missing
-						if (!ArgoFileValidator.is_FillValue(fValue, prm[k])) {
+						if (!is_FillValue(fValue, prm[k])) {
 							notNotMeas++;
 						}
 					} else {
@@ -1785,8 +1855,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					array = var.read(origin, shape);
 
 				} catch (Exception e) {
-					stderr.println(e.getMessage());
-					e.printStackTrace(stderr);
+          System.err.println(e.getMessage());
+					e.printStackTrace(System.err);
 					throw new IOException("Unable to read " + varName + "[" + profNum + "]  (validateParams)");
 				}
 
@@ -1875,7 +1945,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 
 							if (Float.isNaN(f)) {
 								is_nan = true;
-							} else if (!ArgoFileValidator.is_FillValue(fValue, f)) {
+							} else if (!is_FillValue(fValue, f)) {
 								data = f;
 							}
 						}
@@ -1899,8 +1969,8 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					array = varErr.read(origin2, shape2);
 
 				} catch (Exception e) {
-					stderr.println(e.getMessage());
-					e.printStackTrace(stderr);
+          System.err.println(e.getMessage());
+					e.printStackTrace(System.err);
 					throw new IOException("Unable to read " + varName + "[" + profNum + "]  (validateParams)");
 				}
 
@@ -1980,9 +2050,10 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 					 */
 
 					for (int k = 0; k < prm_adj.length; k++) {
-						// =================
-						// CK_0187 & CK_0188
-						// =================
+						// =======
+						// CK_0187
+						// CK_0188
+						// =======
 						if (Float.isNaN(prm_adj[k])) {
 							nan++;
 						}
@@ -2001,7 +2072,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 						// CK_0077
 						// ========
 						// ..check the per level QC flag
-						SkosConcept qcFlagsTableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE
+						SkosConcept qcFlagsTableEntry = argoNVSReferenceTable.getDM_QC_FLAG_TABLE()
 								.getConceptMembersByAltLabelMap().get(String.valueOf(prm_adj_qc[k]));
 
 						if (qcFlagsTableEntry != null) {
@@ -2019,9 +2090,10 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 							}
 						}
 
-						// =================
-						// CK_0078 & CK_0079
-						// =================
+						// =======
+						// CK_0078
+						// CK_0079
+						// =======
 						// ..check special case of adj_qc = ' '
 						if (prm_qc[k] == ' ' || prm_adj_qc[k] == ' ') {
 							// ..one is missing, both must be
@@ -2029,7 +2101,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 								incNotMeas++;
 							} else {
 
-								if (!ArgoFileValidator.is_FillValue(fValue, prm_adj[k])) {
+								if (!is_FillValue(fValue, prm_adj[k])) {
 									notNotMeas++;
 								}
 							}
@@ -2039,14 +2111,14 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 							// CK_0081
 							// =======
 							// ..check if param (not param_adj!) is missing
-							if (ArgoFileValidator.is_FillValue(fValue, prm[k])) {
+							if (is_FillValue(fValue, prm[k])) {
 								// .....param is missing.....
 
-								if (!ArgoFileValidator.is_FillValue(fValue, prm_adj[k])) {
+								if (!is_FillValue(fValue, prm_adj[k])) {
 									// ..param_adjusted is NOT missing - error
 									missPrm++;
 								}
-								if (!ArgoFileValidator.is_FillValue(fValue, prm_adj_err[k])) {
+								if (!is_FillValue(fValue, prm_adj_err[k])) {
 									// ..param_adjusted_error is NOT missing - error
 									errNotMiss++;
 								}
@@ -2058,7 +2130,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 							} else {
 								// .....param is NOT missing......
 
-								if (ArgoFileValidator.is_FillValue(fValue, prm_adj[k])) {
+								if (is_FillValue(fValue, prm_adj[k])) {
 									// =======
 									// CK_0082
 									// =======
@@ -2081,24 +2153,26 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 									// =======
 									// CK_0087
 									// =======
-									if (!ArgoFileValidator.is_FillValue(fValue, prm_adj_err[k])) {
+									if (!is_FillValue(fValue, prm_adj_err[k])) {
 										errNotMiss++;
 									}
 
 								} else {
 									// ..param_adj is NOT missing
 
-									// =================
-									// CK_0084 & CK_0085
-									// =================
+									// =======
+									// CK_0084
+									// CK_0085
+									// =======
 									if ((prm_adj_qc[k] == '4' && mode == 'D') || prm_adj_qc[k] == '9') {
 										missNot++;
 
 									} else {
 										if (mode == 'D') {
-											// =====================
-											// CK_0086 & CK_0087 2/2
-											// =====================
+											// =========
+											// CK_0086
+											// CK_0087.2
+											// =========
 											if (is_99_999_FillValue(prm_adj_err[k])) {
 												errMiss++;
 											}
@@ -2249,7 +2323,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			char profileQCFillValue = ' ';
 
 			SkosConcept tableEntry;
-			tableEntry = ArgoNVSReferenceTable.PROF_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
+			tableEntry = argoNVSReferenceTable.getPROF_QC_FLAG_TABLE().getConceptMembersByAltLabelMap()
 					.get(String.valueOf(profQC));
 			// =======
 			// CK_0058
@@ -2260,7 +2334,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 
 			} else {
 				// =======
-				// CK_190
+				// CK_0190
 				// =======
 				if (tableEntry != null && tableEntry.isDeprecated()) {
 					validationResult.addWarning("PROFILE_" + param + "_QC[" + (profNum + 1) + "]: '" + profQC + "': "
@@ -2332,10 +2406,10 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 		// CK_0062
 		// =======
 		for (int k = 0; k < prm_adj.length; k++) {
-			if (!ArgoFileValidator.is_FillValue(fValue, prm_adj[k])) {
+			if (!is_FillValue(fValue, prm_adj[k])) {
 				missNot++;
 			}
-			if (!ArgoFileValidator.is_FillValue(fValue, prm_adj_err[k])) {
+			if (!is_FillValue(fValue, prm_adj_err[k])) {
 				errNotMiss++;
 			}
 			if (prm_adj_qc[k] != ' ') {
@@ -2379,7 +2453,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 	 * @param nLevel number of levels in the file
 	 * @throws IOException If an I/O error occurs
 	 */
-	public void validateQC(int nProf, int nParam, int nLevel) throws IOException {
+	private void validateQC(int nProf, int nParam, int nLevel) throws IOException {
 		if (log.isDebugEnabled()) {
 			log.debug(".....validateQC.....");
 		}
@@ -2393,7 +2467,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			Character ch;
 			ch = juldQC.charAt(n);
 
-			tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
+			tableEntry = argoNVSReferenceTable.getDM_QC_FLAG_TABLE().getConceptMembersByAltLabelMap()
 					.get(String.valueOf(ch));
 
 			// =======
@@ -2417,7 +2491,7 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			// CK_0055
 			// =======
 			ch = posQC.charAt(n);
-			tableEntry = ArgoNVSReferenceTable.DM_QC_FLAG_TABLE.getConceptMembersByAltLabelMap()
+			tableEntry = argoNVSReferenceTable.getDM_QC_FLAG_TABLE().getConceptMembersByAltLabelMap()
 					.get(String.valueOf(ch));
 			if (tableEntry != null) {
 				// =======
@@ -2434,5 +2508,15 @@ public class ArgoProfileFileValidator extends ArgoFileValidator {
 			}
 		}
 	}
+
+  @Override
+  public boolean validateData(boolean ckNulls) throws IOException {
+    return validateData(true, null, ckNulls);
+  }
+
+  @Override
+  public boolean validateData(String dacName, boolean ckNulls) throws IOException {
+    return validateData(true, dacName, ckNulls);
+  }
 
 } // ..end class

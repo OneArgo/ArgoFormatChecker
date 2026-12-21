@@ -410,6 +410,11 @@ variables:
 		DATA_MODE:long_name = "Delayed mode or real time data";
 		DATA_MODE:conventions = "R : real time; D : delayed mode; A : real time with adjustment";
 		DATA_MODE:_FillValue = " ";
+	int ICE_ALGORITHM_STATUS(N_CYCLE);
+		ICE_ALGORITHM_STATUS:long_name="Status of the results of the on-board ice avoidance algorithm mapped to standardised categories";
+		ICE_ALGORITHM_STATUS:conventions="Argo reference table 42";
+		ICE_ALGORITHM_STATUS:_FillValue= 99999;
+
 
 //	Scientific calibration information
 
@@ -497,5 +502,4 @@ variables:
 		HISTORY_QCTEST:long_name = "Documentation of tests performed, tests failed (in hex form)";
 		HISTORY_QCTEST:conventions = "Write tests performed when ACTION=QCP$; tests failed when ACTION=QCF$";
 		HISTORY_QCTEST:_FillValue = " ";
-
 }

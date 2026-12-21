@@ -1,0 +1,119 @@
+{
+    "@graph": [
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R43/current/R4300001/",
+            "pav:authoredOn": "2026-03-19 11:04:26.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R43/current/R4300001/1/"
+            },
+            "dce:identifier": "SDN:R43::R4300001",
+            "pav:version": "1",
+            "skos:notation": "SDN:R43::R4300001",
+            "skos:altLabel": "RBR onboard thermal inertia correction",
+            "dc:date": "2026-03-19 11:04:26.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "RBR onboard thermal inertia correction"
+            },
+            "dc:identifier": "SDN:R43::R4300001",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RBR onboard thermal inertia correction."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R43/current/R4300002/",
+            "pav:hasVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R43/current/R4300002/1/"
+            },
+            "pav:authoredOn": "2026-04-29 13:56:19.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R43/current/R4300002/2/"
+            },
+            "dce:identifier": "SDN:R43::R4300002",
+            "pav:version": "2",
+            "skos:notation": "SDN:R43::R4300002",
+            "skos:altLabel": "Surface pressure correction",
+            "dc:date": "2026-04-29 13:56:19.0",
+            "owl:versionInfo": "2",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "Surface pressure correction"
+            },
+            "dc:identifier": "SDN:R43::R4300002",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "Surface pressure correction."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R43/current/",
+            "skos:member": [
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R43/current/R4300001/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R43/current/R4300002/"
+                }
+            ],
+            "@type": "skos:Collection",
+            "dc:publisher": "Natural Environment Research Council",
+            "dc:description": "List of Argo floats managed under the same lead agency. A program is bound to one country, one or several agencies with defined roles, and has contact points with defined roles. The same agency can implement multiple programs. Some cases such as EuroArgo (European Research Infrastructure Consortium) use a multinational agency and \"Europe\" as country. Argo netCDF variable PROGRAM_NAME is populated by R41 prefLabel.",
+            "dc:title": "Argo on-board correction",
+            "skos:prefLabel": "Argo on-board correction",
+            "owl:versionInfo": "5",
+            "dc:date": "2026-05-01 03:00:00.0",
+            "skos:altLabel": "PARAMETER_ONBOARD_CORRECTION",
+            "dc:creator": "ADMT",
+            "dc:alternative": "PARAMETER_ONBOARD_CORRECTION",
+            "rdfs:comment": "",
+            "grg:RE_RegisterOwner": "GOOS/OceanOPS Vocabulary Governance",
+            "grg:RE_RegisterManager": "British Oceanographic Data Centre",
+            "rdfs:seeAlso": {
+                "@id": "https://github.com/OneArgo/ArgoVocabs"
+            }
+        }
+    ],
+    "@context": {
+        "cpm": "http://purl.org/voc/cpm#",
+        "qudt": "https://qudt.org/2.1/schema/qudt#",
+        "void": "http://rdfs.org/ns/void#",
+        "pav": "http://purl.org/pav/",
+        "owl": "http://www.w3.org/2002/07/owl#",
+        "dce": "http://purl.org/dc/elements/1.1/",
+        "skos": "http://www.w3.org/2004/02/skos/core#",
+        "ns0": "http://www.w3.org/ns/dx/conneg/altr#",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "iop": "https://w3id.org/iadopt/ont#",
+        "ns1": "http://www.w3.org/ns/dx/prof/",
+        "puv": "https://w3id.org/env/puv#",
+        "semapv": "http://w3id.org/semapv/vocab/",
+        "dct": "http://purl.org/dc/terms/",
+        "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "reg": "http://purl.org/linked-data/registry#",
+        "sssom": "https://w3id.org/sssom/schema/",
+        "dcat": "http://www.w3.org/ns/dcat#",
+        "grg": "http://www.isotc211.org/schemas/grg/",
+        "prov": "https://www.w3.org/ns/prov#",
+        "dc": "http://purl.org/dc/terms/"
+    }
+}
