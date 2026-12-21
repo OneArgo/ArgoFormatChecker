@@ -21,7 +21,7 @@ class ValidateMetaDuplicateSensorParameterIT {
 
 	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have status {2} at phase {3}")
-	@CsvSource({ "2903795_meta_duplicate_PARAMETER.nc,coriolis,FILE-REJECTED,DATA-VALIDATION" })
+	@CsvSource({ "2903795_meta_duplicate_PARAMETER.nc,coriolis,FILE-ACCEPTED,DATA-VALIDATION" })
 	void fileChecker_shouldAcceptMetaFile_WhenDuplicateInSensorOrParameter(String fileName, String dac, String result,
 			String phase) throws IOException, InterruptedException {
 
@@ -29,14 +29,14 @@ class ValidateMetaDuplicateSensorParameterIT {
 
 	}
 
-	/* @Tag(TEST_DIR_NAME)
+	@Tag(TEST_DIR_NAME)
 	@ParameterizedTest(name = "{0} from dac {1} should have warning {2}")
 	@CsvSource(delimiter = '|', value = {
 			"2903795_meta_duplicate_PARAMETER.nc|coriolis|PARAMETER variable contains duplicate values: [PPOX_DOXY, DOXY]",
 			"5902129_meta_duplicate_PARAMETER_SENSOR.nc|coriolis|SENSOR variable contains duplicate values: [CTD_TEMP, CTD_PRES]" })
-	void fileChecker_ShouldRaiseError_WhenDuplicateInSensorOrParamete(String fileName, String dac,
+	void fileChecker_ShouldRaiseWarning_WhenDuplicateInSensorOrParamete(String fileName, String dac,
 			String warningMessage) throws IOException, InterruptedException {
 		TestsUtils.e2eTestWarningPresence(fileName, dac, warningMessage, TEST_DIR_NAME);
-	} */
+	}
 
 }

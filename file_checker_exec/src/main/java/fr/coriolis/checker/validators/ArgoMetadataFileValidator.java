@@ -921,8 +921,8 @@ public class ArgoMetadataFileValidator extends BaseArgoFileValidator {
 		// =======
 		Set<String> duplicateParameters = checkForDuplicate(paramVar);
 		if (duplicateParameters.size() > 0) {
-			validationResult.addError(
-					"PARAMETER variable contains duplicate values: [" + String.join(", ", duplicateParameters) + "]");
+			validationResult.addWarning(
+					"PARAMETER variable contains duplicate values: [" + String.join(", ", duplicateParameters) + "]" + " - THIS WILL BECOME AN ERROR");
 		}
 
 		// =======
