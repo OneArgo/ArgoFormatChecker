@@ -531,6 +531,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/225/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/225/1/"
+            },
+            "dce:identifier": "SDN:R15::225",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::225",
+            "skos:altLabel": "225",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "PST-25"
+            },
+            "dc:identifier": "SDN:R15::225",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during PST."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R15/current/394/",
             "pav:authoredOn": "2021-11-30 09:53:34.0",
             "pav:hasCurrentVersion": {
@@ -872,6 +903,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/125/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/125/1/"
+            },
+            "dce:identifier": "SDN:R15::125",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::125",
+            "skos:altLabel": "125",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "FST-25"
+            },
+            "dc:identifier": "SDN:R15::125",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during FST."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R15/current/550/",
             "pav:authoredOn": "2021-11-30 09:53:34.0",
             "pav:hasCurrentVersion": {
@@ -1163,37 +1225,6 @@
             "@type": "skos:Concept"
         },
         {
-            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/275/",
-            "pav:authoredOn": "2021-11-30 09:53:34.0",
-            "pav:hasCurrentVersion": {
-                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/275/1/"
-            },
-            "dce:identifier": "SDN:R15::275",
-            "pav:version": "1",
-            "skos:notation": "SDN:R15::275",
-            "skos:altLabel": "275",
-            "dc:date": "2021-11-30 09:53:34.0",
-            "owl:versionInfo": "1",
-            "skos:prefLabel": {
-                "@language": "en",
-                "@value": "RAFOS"
-            },
-            "dc:identifier": "SDN:R15::275",
-            "skos:note": {
-                "@language": "en",
-                "@value": "accepted"
-            },
-            "owl:deprecated": "false",
-            "void:inDataset": {
-                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
-            },
-            "skos:definition": {
-                "@language": "en",
-                "@value": "RAFOS positions and times determined during drift."
-            },
-            "@type": "skos:Concept"
-        },
-        {
             "@id": "http://vocab.nerc.ac.uk/collection/R15/current/697/",
             "pav:authoredOn": "2021-11-30 09:53:34.0",
             "pav:hasCurrentVersion": {
@@ -1286,6 +1317,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Any averaged measurements made during transition to DET."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/775/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/775/1/"
+            },
+            "dce:identifier": "SDN:R15::775",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::775",
+            "skos:altLabel": "775",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "TET-25"
+            },
+            "dc:identifier": "SDN:R15::775",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during TET."
             },
             "@type": "skos:Concept"
         },
@@ -2107,6 +2169,37 @@
             }
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/175/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/175/1/"
+            },
+            "dce:identifier": "SDN:R15::175",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::175",
+            "skos:altLabel": "175",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "DET-25"
+            },
+            "dc:identifier": "SDN:R15::175",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during DET."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R15/current/595/",
             "pav:authoredOn": "2021-11-30 09:53:34.0",
             "pav:hasCurrentVersion": {
@@ -2358,6 +2451,40 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/275/",
+            "pav:hasVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/275/1/"
+            },
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/275/2/"
+            },
+            "dce:identifier": "SDN:R15::275",
+            "pav:version": "2",
+            "skos:notation": "SDN:R15::275",
+            "skos:altLabel": "275",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "2",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "RAFOS"
+            },
+            "dc:identifier": "SDN:R15::275",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during PET."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R15/current/496/",
             "pav:authoredOn": "2021-11-30 09:53:34.0",
             "pav:hasCurrentVersion": {
@@ -2385,6 +2512,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Any averaged measurements made during transition to AST."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/525/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/525/1/"
+            },
+            "dce:identifier": "SDN:R15::525",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::525",
+            "skos:altLabel": "525",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "DAST-25"
+            },
+            "dc:identifier": "SDN:R15::525",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during DAST."
             },
             "@type": "skos:Concept"
         },
@@ -2478,6 +2636,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Used to report PMEAN (Mean of pressure differences of park-level PT samples)."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/375/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/375/1/"
+            },
+            "dce:identifier": "SDN:R15::375",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::375",
+            "skos:altLabel": "375",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "DDET-25"
+            },
+            "dc:identifier": "SDN:R15::375",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during DDET."
             },
             "@type": "skos:Concept"
         },
@@ -2664,6 +2853,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Minimum value while float is transitioning towards FST (e.g. pressure)."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/75/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/75/1/"
+            },
+            "dce:identifier": "SDN:R15::75",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::75",
+            "skos:altLabel": "75",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "DST-25"
+            },
+            "dc:identifier": "SDN:R15::75",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during DST."
             },
             "@type": "skos:Concept"
         },
@@ -4109,6 +4329,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/575/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/575/1/"
+            },
+            "dce:identifier": "SDN:R15::575",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::575",
+            "skos:altLabel": "575",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "AET-25"
+            },
+            "dc:identifier": "SDN:R15::575",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during AET."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R15/current/587/",
             "pav:authoredOn": "2021-11-30 09:53:34.0",
             "pav:hasCurrentVersion": {
@@ -4608,6 +4859,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/475/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/475/1/"
+            },
+            "dce:identifier": "SDN:R15::475",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::475",
+            "skos:altLabel": "475",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "AST-25"
+            },
+            "dc:identifier": "SDN:R15::475",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during AST."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R15/current/388/",
             "pav:authoredOn": "2021-11-30 09:53:34.0",
             "pav:hasCurrentVersion": {
@@ -4986,6 +5268,37 @@
             "@type": "skos:Concept"
         },
         {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/675/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/675/1/"
+            },
+            "dce:identifier": "SDN:R15::675",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::675",
+            "skos:altLabel": "675",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "TST-25"
+            },
+            "dc:identifier": "SDN:R15::675",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during TST."
+            },
+            "@type": "skos:Concept"
+        },
+        {
             "@id": "http://vocab.nerc.ac.uk/collection/R15/current/796/",
             "pav:authoredOn": "2021-11-30 09:53:34.0",
             "pav:hasCurrentVersion": {
@@ -5044,6 +5357,37 @@
             "skos:definition": {
                 "@language": "en",
                 "@value": "Any averaged measurements made during transition to AET."
+            },
+            "@type": "skos:Concept"
+        },
+        {
+            "@id": "http://vocab.nerc.ac.uk/collection/R15/current/425/",
+            "pav:authoredOn": "2026-10-28 11:22:49.0",
+            "pav:hasCurrentVersion": {
+                "@id": "http://vocab.nerc.ac.uk/collection/R15/current/425/1/"
+            },
+            "dce:identifier": "SDN:R15::425",
+            "pav:version": "1",
+            "skos:notation": "SDN:R15::425",
+            "skos:altLabel": "425",
+            "dc:date": "2026-10-28 11:22:49.0",
+            "owl:versionInfo": "1",
+            "skos:prefLabel": {
+                "@language": "en",
+                "@value": "DPST-25"
+            },
+            "dc:identifier": "SDN:R15::425",
+            "skos:note": {
+                "@language": "en",
+                "@value": "accepted"
+            },
+            "owl:deprecated": "false",
+            "void:inDataset": {
+                "@id": "http://vocab.nerc.ac.uk/.well-known/void"
+            },
+            "skos:definition": {
+                "@language": "en",
+                "@value": "RAFOS positions and times determined during DPST."
             },
             "@type": "skos:Concept"
         },
@@ -5787,6 +6131,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/538/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/225/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/394/"
                 },
                 {
@@ -5820,6 +6167,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/96/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/125/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/550/"
                 },
                 {
@@ -5847,9 +6197,6 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/436/"
                 },
                 {
-                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/275/"
-                },
-                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/697/"
                 },
                 {
@@ -5857,6 +6204,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/196/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/775/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/189/"
@@ -5937,6 +6287,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/703/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/175/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/595/"
                 },
                 {
@@ -5961,7 +6314,13 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/199/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/275/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/496/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/525/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/794/"
@@ -5971,6 +6330,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/293/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/375/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/797/"
@@ -5989,6 +6351,9 @@
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/147/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/75/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/685/"
@@ -6129,6 +6494,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/244/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/575/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/587/"
                 },
                 {
@@ -6177,6 +6545,9 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/136/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/475/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/388/"
                 },
                 {
@@ -6213,10 +6584,16 @@
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/99/"
                 },
                 {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/675/"
+                },
+                {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/796/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/596/"
+                },
+                {
+                    "@id": "http://vocab.nerc.ac.uk/collection/R15/current/425/"
                 },
                 {
                     "@id": "http://vocab.nerc.ac.uk/collection/R15/current/599/"
@@ -6290,8 +6667,8 @@
             "dc:description": "Measurement code IDs used in Argo Trajectory netCDF files. Argo netCDF variable MEASUREMENT_CODE is populated by R15 altLabel.",
             "dc:title": "Argo trajectory measurement code identifiers",
             "skos:prefLabel": "Argo trajectory measurement code identifiers",
-            "owl:versionInfo": "3",
-            "dc:date": "2025-09-30 03:00:01.0",
+            "owl:versionInfo": "4",
+            "dc:date": "2026-10-29 02:00:01.0",
             "skos:altLabel": "MEASUREMENT_CODE_ID",
             "dc:creator": "Argo Data Management Team",
             "dc:alternative": "MEASUREMENT_CODE_ID",
